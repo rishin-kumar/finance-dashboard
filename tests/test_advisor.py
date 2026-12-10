@@ -20,6 +20,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from finance_app import netguard
 from finance_app.advisor.claude_advisor import ClaudeAdvisor, scrub
 from finance_app.advisor.local_advisor import LocalAdvisor
 from finance_app.advisor.tools import AdvisorTools
@@ -83,7 +84,8 @@ class FakeMessages:
         return SimpleNamespace(stop_reason='end_turn', content=[_block(type='text', text='Your net worth is about $1.2M.')])
 
 
-def test_claude_loop_runs_tools_and_keeps_assistant_turns(demo):
+def test_claude_loop_runs_tools_and_keeps_assistant_turns(demo, monkeypatch):
+    monkeypatch.setattr(netguard, 'is_offline', lambda: False)  # a fake client below: nothing is really sent
     advisor = ClaudeAdvisor(demo, api_key='test')
     fake = FakeMessages()
     advisor._client = SimpleNamespace(beta=SimpleNamespace(messages=fake))

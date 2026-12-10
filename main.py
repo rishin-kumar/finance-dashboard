@@ -37,6 +37,13 @@ if FROZEN:
         sys.stdout = sys.stdout if sys.stdout is not None and sys.stdout.isatty() else _log
         sys.stderr = sys.stderr if sys.stderr is not None and sys.stderr.isatty() else _log
 
+# Offline mode, first thing: from here on the process can only talk to this computer until the
+# owner turns offline mode off after signing in (finance_app/netguard.py). The window process the
+# app starts re-runs this file, so it is guarded too.
+from finance_app import netguard  # noqa: E402
+
+netguard.install()
+
 import argparse  # noqa: E402
 import logging  # noqa: E402
 import secrets  # noqa: E402
@@ -45,7 +52,8 @@ from datetime import date  # noqa: E402
 
 from nicegui import app, ui  # noqa: E402
 from starlette.middleware.base import BaseHTTPMiddleware  # noqa: E402
-from starlette.responses import PlainTextResponse  # noqa: E402
+from starlette.requests import Request  # noqa: E402
+from starlette.responses import PlainTextResponse, Response  # noqa: E402
 
 from finance_app import __version__  # noqa: E402
 from finance_app.config import DataPaths, resolve_data_dir  # noqa: E402
@@ -63,7 +71,21 @@ async def local_only(request, call_next):
     host = (request.headers.get('host') or '').rsplit(':', 1)[0].strip('[]')
     if host not in ALLOWED_HOSTS:
         return PlainTextResponse('Forbidden', status_code=403)
-    return await call_next(request)
+    response = await call_next(request)
+    # The window may load only from this computer (bank linking is allowed only with offline mode off).
+    response.headers['Content-Security-Policy'] = netguard.content_security_policy(online=not netguard.is_offline())
+    return response
+
+
+async def csp_report(request: Request) -> Response:
+    """Receives the window's report of a load its policy refused, so it shows up as a blocked attempt."""
+    try:
+        body = await request.json()
+        report = body.get('csp-report', body) if isinstance(body, dict) else {}
+        netguard.record_window_block(str(report.get('blocked-uri') or 'unknown'), str(report.get('violated-directive') or ''))
+    except Exception:
+        pass
+    return Response(status_code=204)
 
 
 def prepare_demo(reset: bool) -> DataPaths:
@@ -91,11 +113,16 @@ def main() -> None:
     parser.add_argument('--data-dir', help=f'Folder for your inbox and encrypted vault (default: {resolve_data_dir().root})')
     parser.add_argument('--demo', action='store_true', help=f'Run with a fictional demo household ({DEMO_DIR})')
     parser.add_argument('--reset-demo', action='store_true', help='Recreate the demo data from scratch')
+    parser.add_argument('--offline', action='store_true',
+                        help='Force offline mode: the app can never connect to anything, and the setting cannot be '
+                             'changed in the app (same as FINANCE_APP_OFFLINE=1)')
     parser.add_argument('--browser', action='store_true',
                         help='Troubleshooting only: open in a browser tab instead of a desktop window')
     parser.add_argument('--port', type=int, default=None)
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format='%(levelname)s %(name)s: %(message)s')
+    if args.offline or os.environ.get('FINANCE_APP_OFFLINE', '').lower() in ('1', 'true', 'yes'):
+        netguard.set_forced(True)
 
     if args.demo or args.reset_demo:
         paths = prepare_demo(args.reset_demo)
@@ -109,6 +136,7 @@ def main() -> None:
     state.vault = Vault(paths.vault_header)
 
     app.add_middleware(BaseHTTPMiddleware, dispatch=local_only)
+    app.post('/csp-report')(csp_report)
     app.on_shutdown(state.lock)
     register_pages()
 

@@ -27,6 +27,7 @@ from datetime import date
 
 from nicegui import app
 
+from .. import netguard
 from ..config import DataPaths
 from ..services.analytics import Analytics, get_analytics
 from ..storage.db import Store
@@ -56,6 +57,11 @@ class AppState:
         self.session = secrets.token_urlsafe(32)
         app.storage.user['session'] = self.session
         self.last_activity = time.monotonic()
+        self.apply_offline_setting()
+
+    def apply_offline_setting(self) -> None:
+        """Offline unless the signed-in owner has turned offline mode off."""
+        netguard.set_offline(self.store is None or self.store.get_setting('offline_mode') is not False)
 
     def lock(self) -> None:
         if self.store is not None:
@@ -67,6 +73,7 @@ class AppState:
                 pass
         self.store = None
         self.session = None
+        netguard.set_offline(True)          # locked = nothing may connect
         self.claude = None
         self.local_chat = []
         try:

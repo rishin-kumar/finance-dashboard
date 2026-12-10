@@ -31,6 +31,7 @@
   'finance_app.ingest.scanner',
   'finance_app.ingest.tabular',
   'finance_app.ingest.templates',
+  'finance_app.netguard',
   'finance_app.services',
   'finance_app.services.analytics',
   'finance_app.services.insights',
@@ -3635,13 +3636,13 @@
    '/.venv/lib/python3.14/site-packages/nicegui/welcome.py',
    'DATA')],
  '3.14.11 (main, Dec  8 2026, 12:24:15) [Clang 21.0.0 (clang-2100.4.1.1)]',
- [('pyi_rth_inspect',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_inspect.py',
-   'PYSOURCE'),
-  ('pyi_rth_pkgutil',
+ [('pyi_rth_pkgutil',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_pkgutil.py',
+   'PYSOURCE'),
+  ('pyi_rth_inspect',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_inspect.py',
    'PYSOURCE'),
   ('pyi_rth_setuptools',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -5040,427 +5041,6 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/nicegui/helpers/network.py',
    'PYMODULE'),
-  ('starlette.requests',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/requests.py',
-   'PYMODULE'),
-  ('multipart.multipart',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/multipart/multipart.py',
-   'PYMODULE'),
-  ('multipart',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/multipart/__init__.py',
-   'PYMODULE'),
-  ('python_multipart',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/python_multipart/__init__.py',
-   'PYMODULE'),
-  ('starlette.routing',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/routing.py',
-   'PYMODULE'),
-  ('starlette.websockets',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/websockets.py',
-   'PYMODULE'),
-  ('starlette.middleware.body_limit',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/middleware/body_limit.py',
-   'PYMODULE'),
-  ('starlette.middleware',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/middleware/__init__.py',
-   'PYMODULE'),
-  ('starlette.convertors',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/convertors.py',
-   'PYMODULE'),
-  ('uuid',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/uuid.py',
-   'PYMODULE'),
-  ('starlette.concurrency',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/concurrency.py',
-   'PYMODULE'),
-  ('anyio.to_thread',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/to_thread.py',
-   'PYMODULE'),
-  ('anyio._core._synchronization',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_synchronization.py',
-   'PYMODULE'),
-  ('anyio._core._testing',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_testing.py',
-   'PYMODULE'),
-  ('anyio._core._tasks',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_tasks.py',
-   'PYMODULE'),
-  ('anyio.abc',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/abc/__init__.py',
-   'PYMODULE'),
-  ('anyio.abc._testing',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/abc/_testing.py',
-   'PYMODULE'),
-  ('anyio.abc._tasks',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/abc/_tasks.py',
-   'PYMODULE'),
-  ('anyio.abc._subprocesses',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/abc/_subprocesses.py',
-   'PYMODULE'),
-  ('anyio.abc._streams',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/abc/_streams.py',
-   'PYMODULE'),
-  ('anyio._core._typedattr',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_typedattr.py',
-   'PYMODULE'),
-  ('anyio.abc._sockets',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/abc/_sockets.py',
-   'PYMODULE'),
-  ('anyio._core._sockets',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_sockets.py',
-   'PYMODULE'),
-  ('idna',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/idna/__init__.py',
-   'PYMODULE'),
-  ('idna.package_data',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/idna/package_data.py',
-   'PYMODULE'),
-  ('idna.intranges',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/idna/intranges.py',
-   'PYMODULE'),
-  ('idna.core',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/idna/core.py',
-   'PYMODULE'),
-  ('idna.uts46data',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/idna/uts46data.py',
-   'PYMODULE'),
-  ('idna.idnadata',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/idna/idnadata.py',
-   'PYMODULE'),
-  ('anyio._core._resources',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_resources.py',
-   'PYMODULE'),
-  ('anyio.streams.tls',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/streams/tls.py',
-   'PYMODULE'),
-  ('anyio.streams',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/streams/__init__.py',
-   'PYMODULE'),
-  ('anyio.streams.stapled',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/streams/stapled.py',
-   'PYMODULE'),
-  ('anyio.abc._resources',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/abc/_resources.py',
-   'PYMODULE'),
-  ('anyio.abc._eventloop',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/abc/_eventloop.py',
-   'PYMODULE'),
-  ('anyio._lazyimport',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_lazyimport.py',
-   'PYMODULE'),
-  ('anyio._core',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/__init__.py',
-   'PYMODULE'),
-  ('anyio._core._exceptions',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_exceptions.py',
-   'PYMODULE'),
-  ('anyio.lowlevel',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/lowlevel.py',
-   'PYMODULE'),
-  ('anyio._core._eventloop',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_eventloop.py',
-   'PYMODULE'),
-  ('sniffio',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/sniffio/__init__.py',
-   'PYMODULE'),
-  ('sniffio._impl',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/sniffio/_impl.py',
-   'PYMODULE'),
-  ('sniffio._version',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/sniffio/_version.py',
-   'PYMODULE'),
-  ('starlette._exception_handler',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/_exception_handler.py',
-   'PYMODULE'),
-  ('starlette.middleware.sessions',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/middleware/sessions.py',
-   'PYMODULE'),
-  ('itsdangerous.exc',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous/exc.py',
-   'PYMODULE'),
-  ('itsdangerous',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous/__init__.py',
-   'PYMODULE'),
-  ('itsdangerous.url_safe',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous/url_safe.py',
-   'PYMODULE'),
-  ('itsdangerous._json',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous/_json.py',
-   'PYMODULE'),
-  ('itsdangerous.timed',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous/timed.py',
-   'PYMODULE'),
-  ('itsdangerous.signer',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous/signer.py',
-   'PYMODULE'),
-  ('itsdangerous.serializer',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous/serializer.py',
-   'PYMODULE'),
-  ('itsdangerous.encoding',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous/encoding.py',
-   'PYMODULE'),
-  ('starlette.applications',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/applications.py',
-   'PYMODULE'),
-  ('starlette.middleware.exceptions',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py',
-   'PYMODULE'),
-  ('starlette.middleware.errors',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py',
-   'PYMODULE'),
-  ('starlette',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/__init__.py',
-   'PYMODULE'),
-  ('starlette.status',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/status.py',
-   'PYMODULE'),
-  ('python_multipart.multipart',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/python_multipart/multipart.py',
-   'PYMODULE'),
-  ('python_multipart.exceptions',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/python_multipart/exceptions.py',
-   'PYMODULE'),
-  ('python_multipart.decoders',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/python_multipart/decoders.py',
-   'PYMODULE'),
-  ('starlette.types',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/types.py',
-   'PYMODULE'),
-  ('starlette.formparsers',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/formparsers.py',
-   'PYMODULE'),
-  ('multipart.exceptions',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/multipart/exceptions.py',
-   'PYMODULE'),
-  ('starlette.exceptions',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/exceptions.py',
-   'PYMODULE'),
-  ('starlette.datastructures',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/datastructures.py',
-   'PYMODULE'),
-  ('starlette._utils',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/starlette/_utils.py',
-   'PYMODULE'),
-  ('anyio',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/__init__.py',
-   'PYMODULE'),
-  ('anyio._backends._trio',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_backends/_trio.py',
-   'PYMODULE'),
-  ('anyio.streams.memory',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/streams/memory.py',
-   'PYMODULE'),
-  ('anyio._backends._asyncio',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py',
-   'PYMODULE'),
-  ('anyio._core._asyncio_selector_thread',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_asyncio_selector_thread.py',
-   'PYMODULE'),
-  ('_pytest.outcomes',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/_pytest/outcomes.py',
-   'PYMODULE'),
-  ('_pytest',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/_pytest/__init__.py',
-   'PYMODULE'),
-  ('_pytest._version',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/_pytest/_version.py',
-   'PYMODULE'),
-  ('uvloop',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/uvloop/__init__.py',
-   'PYMODULE'),
-  ('uvloop._testbase',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/uvloop/_testbase.py',
-   'PYMODULE'),
-  ('unittest',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/__init__.py',
-   'PYMODULE'),
-  ('unittest.async_case',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/async_case.py',
-   'PYMODULE'),
-  ('unittest.signals',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/signals.py',
-   'PYMODULE'),
-  ('unittest.main',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/main.py',
-   'PYMODULE'),
-  ('unittest.runner',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/runner.py',
-   'PYMODULE'),
-  ('unittest.loader',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py',
-   'PYMODULE'),
-  ('unittest.suite',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py',
-   'PYMODULE'),
-  ('unittest.case',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py',
-   'PYMODULE'),
-  ('unittest._log',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/_log.py',
-   'PYMODULE'),
-  ('difflib',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/difflib.py',
-   'PYMODULE'),
-  ('unittest.result',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/result.py',
-   'PYMODULE'),
-  ('unittest.util',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/util.py',
-   'PYMODULE'),
-  ('uvloop._noop',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/uvloop/_noop.py',
-   'PYMODULE'),
-  ('uvloop._version',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/uvloop/_version.py',
-   'PYMODULE'),
-  ('uvloop.includes',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/uvloop/includes/__init__.py',
-   'PYMODULE'),
-  ('anyio._backends',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_backends/__init__.py',
-   'PYMODULE'),
-  ('anyio.to_process',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/to_process.py',
-   'PYMODULE'),
-  ('anyio.streams.buffered',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/streams/buffered.py',
-   'PYMODULE'),
-  ('anyio.to_interpreter',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/to_interpreter.py',
-   'PYMODULE'),
-  ('anyio.itertools',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/itertools.py',
-   'PYMODULE'),
-  ('anyio.functools',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/functools.py',
-   'PYMODULE'),
-  ('anyio.from_thread',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/from_thread.py',
-   'PYMODULE'),
-  ('anyio._core._tempfile',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_tempfile.py',
-   'PYMODULE'),
-  ('anyio._core._subprocesses',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_subprocesses.py',
-   'PYMODULE'),
-  ('anyio._core._streams',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_streams.py',
-   'PYMODULE'),
-  ('anyio._core._signals',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_signals.py',
-   'PYMODULE'),
-  ('anyio._core._futures',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_futures.py',
-   'PYMODULE'),
-  ('anyio._core._fileio',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_fileio.py',
-   'PYMODULE'),
-  ('pathlib.types',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/types.py',
-   'PYMODULE'),
-  ('anyio._core._contextmanagers',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_contextmanagers.py',
-   'PYMODULE'),
-  ('anyio._core._concurrency_utils',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/anyio/_core/_concurrency_utils.py',
-   'PYMODULE'),
-  ('http.cookies',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/cookies.py',
-   'PYMODULE'),
   ('nicegui.helpers.functions',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/nicegui/helpers/functions.py',
@@ -6047,9 +5627,24 @@
   ('cmd',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/cmd.py',
    'PYMODULE'),
+  ('difflib',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/difflib.py',
+   'PYMODULE'),
   ('numpy._typing._ufunc',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/numpy/_typing/_ufunc.py',
+   'PYMODULE'),
+  ('unittest.case',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py',
+   'PYMODULE'),
+  ('unittest._log',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/_log.py',
+   'PYMODULE'),
+  ('unittest.util',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/util.py',
+   'PYMODULE'),
+  ('unittest.result',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/result.py',
    'PYMODULE'),
   ('numpy.testing._private.extbuild',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -6074,6 +5669,27 @@
   ('numpy.testing._private',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/numpy/testing/_private/__init__.py',
+   'PYMODULE'),
+  ('unittest',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/__init__.py',
+   'PYMODULE'),
+  ('unittest.async_case',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/async_case.py',
+   'PYMODULE'),
+  ('unittest.signals',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/signals.py',
+   'PYMODULE'),
+  ('unittest.main',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/main.py',
+   'PYMODULE'),
+  ('unittest.runner',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/runner.py',
+   'PYMODULE'),
+  ('unittest.loader',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py',
+   'PYMODULE'),
+  ('unittest.suite',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py',
    'PYMODULE'),
   ('numpy.exceptions',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -6573,6 +6189,301 @@
   ('nicegui.page_arguments',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/nicegui/page_arguments.py',
+   'PYMODULE'),
+  ('starlette.datastructures',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/datastructures.py',
+   'PYMODULE'),
+  ('starlette.types',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/types.py',
+   'PYMODULE'),
+  ('starlette.websockets',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/websockets.py',
+   'PYMODULE'),
+  ('starlette.concurrency',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/concurrency.py',
+   'PYMODULE'),
+  ('starlette.exceptions',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/exceptions.py',
+   'PYMODULE'),
+  ('anyio.to_thread',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/to_thread.py',
+   'PYMODULE'),
+  ('anyio',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/__init__.py',
+   'PYMODULE'),
+  ('anyio._backends._trio',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_backends/_trio.py',
+   'PYMODULE'),
+  ('anyio.streams.memory',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/streams/memory.py',
+   'PYMODULE'),
+  ('anyio.streams',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/streams/__init__.py',
+   'PYMODULE'),
+  ('anyio.abc._tasks',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/abc/_tasks.py',
+   'PYMODULE'),
+  ('anyio.abc._eventloop',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/abc/_eventloop.py',
+   'PYMODULE'),
+  ('anyio.abc._testing',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/abc/_testing.py',
+   'PYMODULE'),
+  ('anyio.abc._subprocesses',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/abc/_subprocesses.py',
+   'PYMODULE'),
+  ('anyio.abc._streams',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/abc/_streams.py',
+   'PYMODULE'),
+  ('anyio.abc._resources',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/abc/_resources.py',
+   'PYMODULE'),
+  ('anyio.abc._sockets',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/abc/_sockets.py',
+   'PYMODULE'),
+  ('anyio._backends._asyncio',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py',
+   'PYMODULE'),
+  ('anyio._core._asyncio_selector_thread',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_asyncio_selector_thread.py',
+   'PYMODULE'),
+  ('anyio._core',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/__init__.py',
+   'PYMODULE'),
+  ('_pytest.outcomes',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/_pytest/outcomes.py',
+   'PYMODULE'),
+  ('_pytest',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/_pytest/__init__.py',
+   'PYMODULE'),
+  ('_pytest._version',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/_pytest/_version.py',
+   'PYMODULE'),
+  ('uvloop',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/uvloop/__init__.py',
+   'PYMODULE'),
+  ('uvloop._testbase',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/uvloop/_testbase.py',
+   'PYMODULE'),
+  ('uvloop._noop',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/uvloop/_noop.py',
+   'PYMODULE'),
+  ('uvloop._version',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/uvloop/_version.py',
+   'PYMODULE'),
+  ('uvloop.includes',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/uvloop/includes/__init__.py',
+   'PYMODULE'),
+  ('anyio._backends',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_backends/__init__.py',
+   'PYMODULE'),
+  ('anyio.to_process',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/to_process.py',
+   'PYMODULE'),
+  ('anyio.streams.buffered',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/streams/buffered.py',
+   'PYMODULE'),
+  ('anyio.to_interpreter',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/to_interpreter.py',
+   'PYMODULE'),
+  ('anyio.lowlevel',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/lowlevel.py',
+   'PYMODULE'),
+  ('anyio.itertools',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/itertools.py',
+   'PYMODULE'),
+  ('anyio.functools',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/functools.py',
+   'PYMODULE'),
+  ('anyio.from_thread',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/from_thread.py',
+   'PYMODULE'),
+  ('anyio.abc',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/abc/__init__.py',
+   'PYMODULE'),
+  ('anyio._core._typedattr',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_typedattr.py',
+   'PYMODULE'),
+  ('anyio._core._testing',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_testing.py',
+   'PYMODULE'),
+  ('anyio._core._tempfile',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_tempfile.py',
+   'PYMODULE'),
+  ('anyio._core._tasks',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_tasks.py',
+   'PYMODULE'),
+  ('anyio._core._subprocesses',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_subprocesses.py',
+   'PYMODULE'),
+  ('anyio._core._streams',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_streams.py',
+   'PYMODULE'),
+  ('anyio._core._sockets',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_sockets.py',
+   'PYMODULE'),
+  ('idna',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/idna/__init__.py',
+   'PYMODULE'),
+  ('idna.package_data',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/idna/package_data.py',
+   'PYMODULE'),
+  ('idna.intranges',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/idna/intranges.py',
+   'PYMODULE'),
+  ('idna.core',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/idna/core.py',
+   'PYMODULE'),
+  ('idna.uts46data',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/idna/uts46data.py',
+   'PYMODULE'),
+  ('idna.idnadata',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/idna/idnadata.py',
+   'PYMODULE'),
+  ('anyio.streams.tls',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/streams/tls.py',
+   'PYMODULE'),
+  ('anyio.streams.stapled',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/streams/stapled.py',
+   'PYMODULE'),
+  ('anyio._core._signals',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_signals.py',
+   'PYMODULE'),
+  ('anyio._core._resources',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_resources.py',
+   'PYMODULE'),
+  ('anyio._core._futures',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_futures.py',
+   'PYMODULE'),
+  ('anyio._core._fileio',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_fileio.py',
+   'PYMODULE'),
+  ('pathlib.types',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/types.py',
+   'PYMODULE'),
+  ('anyio._core._exceptions',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_exceptions.py',
+   'PYMODULE'),
+  ('anyio._core._contextmanagers',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_contextmanagers.py',
+   'PYMODULE'),
+  ('anyio._core._concurrency_utils',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_concurrency_utils.py',
+   'PYMODULE'),
+  ('anyio._lazyimport',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_lazyimport.py',
+   'PYMODULE'),
+  ('anyio._core._synchronization',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_synchronization.py',
+   'PYMODULE'),
+  ('anyio._core._eventloop',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/anyio/_core/_eventloop.py',
+   'PYMODULE'),
+  ('sniffio',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/sniffio/__init__.py',
+   'PYMODULE'),
+  ('sniffio._impl',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/sniffio/_impl.py',
+   'PYMODULE'),
+  ('sniffio._version',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/sniffio/_version.py',
+   'PYMODULE'),
+  ('starlette._utils',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/_utils.py',
+   'PYMODULE'),
+  ('starlette',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/__init__.py',
+   'PYMODULE'),
+  ('starlette.status',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/status.py',
+   'PYMODULE'),
+  ('starlette.routing',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/routing.py',
+   'PYMODULE'),
+  ('starlette.middleware.body_limit',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/middleware/body_limit.py',
+   'PYMODULE'),
+  ('starlette.middleware',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/middleware/__init__.py',
+   'PYMODULE'),
+  ('starlette.convertors',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/convertors.py',
+   'PYMODULE'),
+  ('starlette._exception_handler',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/_exception_handler.py',
    'PYMODULE'),
   ('nicegui.outbox',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -7208,9 +7119,9 @@
    '/.venv/lib/python3.14/site-packages/opentelemetry/context/contextvars_context.py',
    'PYMODULE'),
   ('opentelemetry', '-', 'PYMODULE'),
-  ('opentelemetry.trace.propagation.tracecontext',
+  ('opentelemetry.baggage.propagation',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/opentelemetry/trace/propagation/tracecontext.py',
+   '/.venv/lib/python3.14/site-packages/opentelemetry/baggage/propagation/__init__.py',
    'PYMODULE'),
   ('opentelemetry.propagators.textmap',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -7221,13 +7132,13 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/opentelemetry/propagators/composite.py',
    'PYMODULE'),
-  ('opentelemetry.baggage.propagation',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/opentelemetry/baggage/propagation/__init__.py',
-   'PYMODULE'),
   ('opentelemetry.baggage',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/opentelemetry/baggage/__init__.py',
+   'PYMODULE'),
+  ('opentelemetry.trace.propagation.tracecontext',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/opentelemetry/trace/propagation/tracecontext.py',
    'PYMODULE'),
   ('opentelemetry.propagate',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -7252,6 +7163,30 @@
   ('fastapi.dependencies',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/fastapi/dependencies/__init__.py',
+   'PYMODULE'),
+  ('multipart.multipart',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/multipart/multipart.py',
+   'PYMODULE'),
+  ('python_multipart.multipart',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/python_multipart/multipart.py',
+   'PYMODULE'),
+  ('python_multipart.exceptions',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/python_multipart/exceptions.py',
+   'PYMODULE'),
+  ('python_multipart.decoders',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/python_multipart/decoders.py',
+   'PYMODULE'),
+  ('multipart',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/multipart/__init__.py',
+   'PYMODULE'),
+  ('python_multipart',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/python_multipart/__init__.py',
    'PYMODULE'),
   ('fastapi.security.oauth2',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -7473,6 +7408,18 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/fastapi/telemetry/_runtime.py',
    'PYMODULE'),
+  ('starlette.middleware.exceptions',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py',
+   'PYMODULE'),
+  ('starlette.middleware.errors',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py',
+   'PYMODULE'),
+  ('starlette.applications',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/applications.py',
+   'PYMODULE'),
   ('fastapi.telemetry._asgi',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/fastapi/telemetry/_asgi.py',
@@ -7492,6 +7439,9 @@
   ('fastapi.middleware',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/fastapi/middleware/__init__.py',
+   'PYMODULE'),
+  ('uuid',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/uuid.py',
    'PYMODULE'),
   ('nicegui.version',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -7603,6 +7553,42 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/nicegui/persistence/file_persistent_dict.py',
    'PYMODULE'),
+  ('starlette.middleware.sessions',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/middleware/sessions.py',
+   'PYMODULE'),
+  ('itsdangerous.exc',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous/exc.py',
+   'PYMODULE'),
+  ('itsdangerous',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous/__init__.py',
+   'PYMODULE'),
+  ('itsdangerous.url_safe',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous/url_safe.py',
+   'PYMODULE'),
+  ('itsdangerous._json',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous/_json.py',
+   'PYMODULE'),
+  ('itsdangerous.timed',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous/timed.py',
+   'PYMODULE'),
+  ('itsdangerous.signer',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous/signer.py',
+   'PYMODULE'),
+  ('itsdangerous.serializer',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous/serializer.py',
+   'PYMODULE'),
+  ('itsdangerous.encoding',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous/encoding.py',
+   'PYMODULE'),
   ('nicegui.json',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/nicegui/json/__init__.py',
@@ -7630,6 +7616,14 @@
   ('nicegui.elements.upload_files',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/nicegui/elements/upload_files.py',
+   'PYMODULE'),
+  ('starlette.formparsers',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/formparsers.py',
+   'PYMODULE'),
+  ('multipart.exceptions',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/multipart/exceptions.py',
    'PYMODULE'),
   ('aiofiles',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -9895,6 +9889,9 @@
   ('aiohttp.hdrs',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/aiohttp/hdrs.py',
+   'PYMODULE'),
+  ('http.cookies',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/cookies.py',
    'PYMODULE'),
   ('engineio.async_server',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -26711,13 +26708,13 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pyotp/utils.py',
    'PYMODULE'),
-  ('finance_app',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/finance_app/__init__.py',
-   'PYMODULE'),
   ('starlette.responses',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/starlette/responses.py',
+   'PYMODULE'),
+  ('starlette.requests',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/starlette/requests.py',
    'PYMODULE'),
   ('starlette.middleware.base',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -28860,6 +28857,14 @@
   ('argparse',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/argparse.py',
    'PYMODULE'),
+  ('finance_app.netguard',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/finance_app/netguard.py',
+   'PYMODULE'),
+  ('finance_app',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/finance_app/__init__.py',
+   'PYMODULE'),
   ('finance_app.config',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/finance_app/config.py',
@@ -29006,13 +29011,6 @@
   ('python3.14/lib-dynload/readline.cpython-314-darwin.so',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/readline.cpython-314-darwin.so',
    'EXTENSION'),
-  ('python3.14/lib-dynload/_uuid.cpython-314-darwin.so',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_uuid.cpython-314-darwin.so',
-   'EXTENSION'),
-  ('uvloop/loop.cpython-314-darwin.so',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/uvloop/loop.cpython-314-darwin.so',
-   'EXTENSION'),
   ('PIL/_webp.cpython-314-darwin.so',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PIL/_webp.cpython-314-darwin.so',
@@ -29104,6 +29102,10 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PIL/_imagingft.cpython-314-darwin.so',
    'EXTENSION'),
+  ('uvloop/loop.cpython-314-darwin.so',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/uvloop/loop.cpython-314-darwin.so',
+   'EXTENSION'),
   ('pydantic_core/_pydantic_core.cpython-314-darwin.so',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pydantic_core/_pydantic_core.cpython-314-darwin.so',
@@ -29114,6 +29116,9 @@
   ('markupsafe/_speedups.cpython-314-darwin.so',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/markupsafe/_speedups.cpython-314-darwin.so',
+   'EXTENSION'),
+  ('python3.14/lib-dynload/_uuid.cpython-314-darwin.so',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_uuid.cpython-314-darwin.so',
    'EXTENSION'),
   ('orjson/orjson.cpython-314-darwin.so',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -29174,6 +29179,9 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/jiter/jiter.cpython-314-darwin.so',
    'EXTENSION'),
+  ('python3.14/lib-dynload/_heapq.cpython-314-darwin.so',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_heapq.cpython-314-darwin.so',
+   'EXTENSION'),
   ('python3.14/lib-dynload/_multibytecodec.cpython-314-darwin.so',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_multibytecodec.cpython-314-darwin.so',
    'EXTENSION'),
@@ -29194,9 +29202,6 @@
    'EXTENSION'),
   ('python3.14/lib-dynload/_codecs_hk.cpython-314-darwin.so',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_codecs_hk.cpython-314-darwin.so',
-   'EXTENSION'),
-  ('python3.14/lib-dynload/_heapq.cpython-314-darwin.so',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_heapq.cpython-314-darwin.so',
    'EXTENSION'),
   ('python3.14/lib-dynload/_sqlite3.cpython-314-darwin.so',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/lib-dynload/_sqlite3.cpython-314-darwin.so',
@@ -29263,17 +29268,17 @@
   ('libssl.4.dylib',
    '/opt/homebrew/opt/openssl@4/lib/libssl.4.dylib',
    'BINARY'),
-  ('PIL/.dylibs/libwebp.7.dylib',
+  ('PIL/.dylibs/libwebpmux.3.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libwebp.7.dylib',
+   '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libwebpmux.3.dylib',
    'BINARY'),
   ('PIL/.dylibs/libwebpdemux.2.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libwebpdemux.2.dylib',
    'BINARY'),
-  ('PIL/.dylibs/libwebpmux.3.dylib',
+  ('PIL/.dylibs/libwebp.7.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libwebpmux.3.dylib',
+   '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libwebp.7.dylib',
    'BINARY'),
   ('PIL/.dylibs/libavif.16.4.2.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -29287,21 +29292,21 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libxcb.1.1.0.dylib',
    'BINARY'),
-  ('PIL/.dylibs/libjpeg.62.4.0.dylib',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libjpeg.62.4.0.dylib',
-   'BINARY'),
   ('PIL/.dylibs/libz.1.3.1.zlib-ng.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libz.1.3.1.zlib-ng.dylib',
    'BINARY'),
-  ('PIL/.dylibs/libtiff.6.dylib',
+  ('PIL/.dylibs/libjpeg.62.4.0.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libtiff.6.dylib',
+   '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libjpeg.62.4.0.dylib',
    'BINARY'),
   ('PIL/.dylibs/libopenjp2.2.5.4.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libopenjp2.2.5.4.dylib',
+   'BINARY'),
+  ('PIL/.dylibs/libtiff.6.dylib',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libtiff.6.dylib',
    'BINARY'),
   ('PIL/.dylibs/libharfbuzz.0.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -32907,25 +32912,13 @@
    '/.venv/lib/python3.14/site-packages/setuptools/_vendor/jaraco/text/Lorem '
    'ipsum.txt',
    'DATA'),
-  ('opentelemetry_api-1.46.1.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/RECORD',
-   'DATA'),
-  ('opentelemetry_api-1.46.1.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA',
-   'DATA'),
-  ('opentelemetry_api-1.46.1.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/WHEEL',
-   'DATA'),
   ('opentelemetry_api-1.46.1.dist-info/REQUESTED',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/REQUESTED',
    'DATA'),
-  ('opentelemetry_api-1.46.1.dist-info/entry_points.txt',
+  ('opentelemetry_api-1.46.1.dist-info/WHEEL',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/entry_points.txt',
+   '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/WHEEL',
    'DATA'),
   ('opentelemetry_api-1.46.1.dist-info/INSTALLER',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -32935,45 +32928,57 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/licenses/LICENSE',
    'DATA'),
+  ('opentelemetry_api-1.46.1.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA',
+   'DATA'),
+  ('opentelemetry_api-1.46.1.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/RECORD',
+   'DATA'),
+  ('opentelemetry_api-1.46.1.dist-info/entry_points.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.1.dist-info/entry_points.txt',
+   'DATA'),
   ('cryptography-51.0.1.dist-info/REQUESTED',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/REQUESTED',
-   'DATA'),
-  ('cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json',
-   'DATA'),
-  ('cryptography-51.0.1.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/WHEEL',
-   'DATA'),
-  ('cryptography-51.0.1.dist-info/sboms/sbom.json',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/sboms/sbom.json',
-   'DATA'),
-  ('cryptography-51.0.1.dist-info/licenses/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/licenses/LICENSE',
    'DATA'),
   ('cryptography-51.0.1.dist-info/METADATA',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/METADATA',
    'DATA'),
-  ('cryptography-51.0.1.dist-info/licenses/LICENSE.BSD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/licenses/LICENSE.BSD',
-   'DATA'),
-  ('cryptography-51.0.1.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/RECORD',
-   'DATA'),
   ('cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE',
    'DATA'),
+  ('cryptography-51.0.1.dist-info/sboms/sbom.json',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/sboms/sbom.json',
+   'DATA'),
+  ('cryptography-51.0.1.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/WHEEL',
+   'DATA'),
+  ('cryptography-51.0.1.dist-info/licenses/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/licenses/LICENSE',
+   'DATA'),
+  ('cryptography-51.0.1.dist-info/licenses/LICENSE.BSD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/licenses/LICENSE.BSD',
+   'DATA'),
+  ('cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json',
+   'DATA'),
   ('cryptography-51.0.1.dist-info/INSTALLER',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/INSTALLER',
+   'DATA'),
+  ('cryptography-51.0.1.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/cryptography-51.0.1.dist-info/RECORD',
    'DATA'),
   ('pypdfium2/version.json',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -32983,6 +32988,182 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pypdfium2_raw/version.json',
    'DATA'),
+  ('pdfminer/cmap/UniCNS-UTF16-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF16-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKscs-B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKscs-B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/78-RKSJ-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-RKSJ-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniKS-UTF32-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF32-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/CNS-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS2004-UTF8-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF8-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/78-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS-UTF8-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF8-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/83pv-RKSJ-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/83pv-RKSJ-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Katakana-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Katakana-H.json.gz',
+   'DATA'),
+  ('pdfminer/py.typed',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/py.typed',
+   'DATA'),
+  ('pdfminer/cmap/UniCNS-UTF8-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF8-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS2004-UTF16-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF16-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS-UTF16-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF16-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/ETenms-B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETenms-B5-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniGB-UTF32-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF32-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/to-unicode-Adobe-Korea1.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/to-unicode-Adobe-Korea1.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSC-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS-UCS2-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UCS2-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSCpc-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCpc-EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniKS-UTF16-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF16-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBpc-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBpc-EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSCms-UHC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCms-UHC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniKS-UTF8-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF8-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS2004-UTF16-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF16-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSCms-UHC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCms-UHC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Add-RKSJ-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Add-RKSJ-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/ETen-B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETen-B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBT-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBT-EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Hankaku-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Hankaku-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniCNS-UTF8-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF8-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/NWP-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/NWP-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/78-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/to-unicode-Adobe-GB1.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/to-unicode-Adobe-GB1.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/90msp-RKSJ-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90msp-RKSJ-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/RKSJ-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/RKSJ-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJISX0213-UTF32-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJISX0213-UTF32-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/ETHK-B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETHK-B5-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniGB-UTF32-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF32-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS2004-UTF32-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF32-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniCNS-UCS2-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UCS2-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/WP-Symbol-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/WP-Symbol-H.json.gz',
+   'DATA'),
   ('pdfminer/cmap/CNS1-H.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS1-H.json.gz',
@@ -32991,525 +33172,129 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF8-H.json.gz',
    'DATA'),
-  ('pdfminer/cmap/GBK-EUC-V.json.gz',
+  ('pdfminer/cmap/HKscs-B5-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBK-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS-UTF32-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF32-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/ETenms-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETenms-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniKS-UTF32-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF32-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSCpc-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCpc-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniGB-UTF8-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF8-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Ext-RKSJ-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Ext-RKSJ-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKscs-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKscs-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/EUC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/README.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/README.txt',
-   'DATA'),
-  ('pdfminer/cmap/78-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKdlb-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKdlb-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS-UCS2-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UCS2-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/NWP-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/NWP-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS2004-UTF8-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF8-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniKS-UTF16-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF16-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Hankaku-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Hankaku-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Roman-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Roman-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSC-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJISX02132004-UTF32-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJISX02132004-UTF32-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/78-RKSJ-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-RKSJ-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS2004-UTF16-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF16-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBpc-EUC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBpc-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKm314-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKm314-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS-UCS2-HW-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UCS2-HW-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSCms-UHC-HW-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCms-UHC-HW-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSC-EUC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniCNS-UTF16-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF16-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Hankaku-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Hankaku-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Katakana-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Katakana-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniGB-UTF16-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF16-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/WP-Symbol-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/WP-Symbol-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GB-EUC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GB-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/78-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/90ms-RKSJ-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90ms-RKSJ-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/ETen-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETen-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/90pv-RKSJ-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90pv-RKSJ-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/90ms-RKSJ-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90ms-RKSJ-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/78-RKSJ-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-RKSJ-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/83pv-RKSJ-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/83pv-RKSJ-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/to-unicode-Adobe-Korea1.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/to-unicode-Adobe-Korea1.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/CNS2-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS2-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSCpc-EUC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCpc-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKm471-B5-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKm471-B5-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBKp-EUC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBKp-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniGB-UTF32-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF32-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBT-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBT-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/ETen-B5-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETen-B5-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/ETHK-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETHK-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniKS-UTF16-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF16-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBK2K-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBK2K-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Roman-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Roman-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/B5pc-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/B5pc-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/RKSJ-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/RKSJ-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/RKSJ-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/RKSJ-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/CNS1-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS1-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/NWP-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/NWP-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKdla-B5-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKdla-B5-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKm314-B5-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKm314-B5-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSC-Johab-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-Johab-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKgccs-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKgccs-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Add-RKSJ-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Add-RKSJ-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSCms-UHC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCms-UHC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSCms-UHC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCms-UHC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniCNS-UCS2-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UCS2-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniKS-UTF8-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF8-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Hiragana-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Hiragana-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniCNS-UTF8-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF8-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/83pv-RKSJ-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/83pv-RKSJ-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKdlb-B5-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKdlb-B5-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBT-EUC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBT-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/90msp-RKSJ-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90msp-RKSJ-H.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKscs-B5-V.json.gz',
    'DATA'),
   ('pdfminer/cmap/Ext-RKSJ-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Ext-RKSJ-V.json.gz',
    'DATA'),
-  ('pdfminer/cmap/UniJIS-UTF16-H.json.gz',
+  ('pdfminer/cmap/UniJIS-UTF8-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF16-H.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF8-V.json.gz',
    'DATA'),
-  ('pdfminer/cmap/UniKS-UTF8-H.json.gz',
+  ('pdfminer/cmap/Hankaku-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF8-H.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Hankaku-V.json.gz',
    'DATA'),
-  ('pdfminer/cmap/78ms-RKSJ-V.json.gz',
+  ('pdfminer/cmap/UniJIS-UCS2-H.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78ms-RKSJ-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKm471-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKm471-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBpc-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBpc-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/78-EUC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GB-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GB-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS-UTF16-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF16-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSC-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKscs-B5-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKscs-B5-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBTpc-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBTpc-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS-UTF32-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF32-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Add-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Add-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Ext-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Ext-V.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UCS2-H.json.gz',
    'DATA'),
   ('pdfminer/cmap/UniJISX02132004-UTF32-H.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJISX02132004-UTF32-H.json.gz',
    'DATA'),
-  ('pdfminer/cmap/CNS-EUC-V.json.gz',
+  ('pdfminer/cmap/UniJIS2004-UTF8-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS-EUC-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Ext-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Ext-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS-UCS2-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UCS2-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/to-unicode-Adobe-GB1.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/to-unicode-Adobe-GB1.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Add-RKSJ-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Add-RKSJ-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS2004-UTF16-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF16-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/B5pc-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/B5pc-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKdla-B5-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKdla-B5-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Add-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Add-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBKp-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBKp-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBK-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBK-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GB-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GB-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/KSC-Johab-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-Johab-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/90msp-RKSJ-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90msp-RKSJ-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS2004-UTF32-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF32-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBT-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBT-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniGB-UCS2-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UCS2-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Katakana-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Katakana-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/B5-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/B5-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/to-unicode-Adobe-Japan1.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/to-unicode-Adobe-Japan1.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GBT-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBT-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/78-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-H.json.gz',
-   'DATA'),
-  ('pdfminer/py.typed',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/py.typed',
-   'DATA'),
-  ('pdfminer/cmap/UniJISX0213-UTF32-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJISX0213-UTF32-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniGB-UTF16-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF16-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniCNS-UTF32-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF32-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniCNS-UCS2-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UCS2-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniCNS-UTF16-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF16-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS2004-UTF32-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF32-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniGB-UTF32-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF32-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniKS-UTF32-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF32-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/to-unicode-Adobe-CNS1.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/to-unicode-Adobe-CNS1.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniCNS-UTF32-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF32-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS2004-UTF8-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF8-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS-UTF8-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF8-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/GB-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GB-EUC-H.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF8-V.json.gz',
    'DATA'),
   ('pdfminer/cmap/UniKS-UCS2-H.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UCS2-H.json.gz',
    'DATA'),
-  ('pdfminer/cmap/ETenms-B5-V.json.gz',
+  ('pdfminer/cmap/Katakana-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETenms-B5-V.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Katakana-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/CNS1-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS1-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GB-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GB-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKgccs-B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKgccs-B5-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSCms-UHC-HW-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCms-UHC-HW-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniKS-UTF16-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF16-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/90ms-RKSJ-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90ms-RKSJ-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GB-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GB-EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/to-unicode-Adobe-Japan1.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/to-unicode-Adobe-Japan1.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/90ms-RKSJ-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90ms-RKSJ-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniGB-UTF16-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF16-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/78ms-RKSJ-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78ms-RKSJ-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/NWP-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/NWP-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniCNS-UTF16-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF16-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Ext-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Ext-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Ext-RKSJ-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Ext-RKSJ-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSCpc-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCpc-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSC-Johab-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-Johab-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniCNS-UTF32-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF32-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBK2K-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBK2K-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKm314-B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKm314-B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKm314-B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKm314-B5-V.json.gz',
    'DATA'),
   ('pdfminer/cmap/GBTpc-EUC-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -33519,73 +33304,293 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-H.json.gz',
    'DATA'),
+  ('pdfminer/cmap/GBKp-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBKp-EUC-V.json.gz',
+   'DATA'),
   ('pdfminer/cmap/90pv-RKSJ-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90pv-RKSJ-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJIS-UTF8-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF8-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniCNS-UTF8-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF8-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/CNS-EUC-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS-EUC-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/HKgccs-B5-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKgccs-B5-V.json.gz',
    'DATA'),
   ('pdfminer/cmap/UniKS-UCS2-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UCS2-V.json.gz',
    'DATA'),
-  ('pdfminer/cmap/ETHK-B5-V.json.gz',
+  ('pdfminer/cmap/HKdla-B5-H.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETHK-B5-V.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKdla-B5-H.json.gz',
    'DATA'),
-  ('pdfminer/cmap/CNS2-H.json.gz',
+  ('pdfminer/cmap/UniJIS2004-UTF32-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS2-H.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS2004-UTF32-V.json.gz',
    'DATA'),
-  ('pdfminer/cmap/WP-Symbol-V.json.gz',
+  ('pdfminer/cmap/UniKS-UTF32-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/WP-Symbol-V.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/Hiragana-H.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Hiragana-H.json.gz',
-   'DATA'),
-  ('pdfminer/cmap/UniJISX0213-UTF32-V.json.gz',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJISX0213-UTF32-V.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF32-V.json.gz',
    'DATA'),
   ('pdfminer/cmap/UniJIS-UCS2-HW-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UCS2-HW-V.json.gz',
    'DATA'),
-  ('pdfminer/cmap/GBK2K-H.json.gz',
+  ('pdfminer/cmap/UniJIS-UTF32-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBK2K-H.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF32-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniGB-UTF16-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF16-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS-UTF32-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF32-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/78-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSC-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/CNS-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS-EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/78-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBK-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBK-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/B5-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJISX0213-UTF32-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJISX0213-UTF32-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJISX02132004-UTF32-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJISX02132004-UTF32-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBK2K-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBK2K-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKdlb-B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKdlb-B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBT-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBT-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniKS-UTF8-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniKS-UTF8-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniGB-UTF8-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UTF8-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBKp-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBKp-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/78-RKSJ-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78-RKSJ-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBpc-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBpc-EUC-H.json.gz',
    'DATA'),
   ('pdfminer/cmap/78ms-RKSJ-H.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/78ms-RKSJ-H.json.gz',
    'DATA'),
+  ('pdfminer/cmap/GBTpc-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBTpc-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniGB-UCS2-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UCS2-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Add-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Add-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/ETen-B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETen-B5-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBT-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBT-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/83pv-RKSJ-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/83pv-RKSJ-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/ETenms-B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETenms-B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS-UTF16-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UTF16-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Ext-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Ext-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKdla-B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKdla-B5-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKgccs-B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKgccs-B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/CNS2-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS2-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GB-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GB-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/to-unicode-Adobe-CNS1.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/to-unicode-Adobe-CNS1.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Hiragana-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Hiragana-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/B5pc-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/B5pc-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBT-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBT-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKm471-B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKm471-B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/WP-Symbol-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/WP-Symbol-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSCms-UHC-HW-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCms-UHC-HW-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/90msp-RKSJ-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90msp-RKSJ-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/README.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/README.txt',
+   'DATA'),
+  ('pdfminer/cmap/GB-EUC-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GB-EUC-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKm471-B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKm471-B5-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/GBK-EUC-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/GBK-EUC-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniCNS-UTF32-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UTF32-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Roman-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Roman-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/B5pc-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/B5pc-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Hiragana-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Hiragana-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Roman-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Roman-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/Add-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Add-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniJIS-UCS2-HW-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniJIS-UCS2-HW-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/90pv-RKSJ-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/90pv-RKSJ-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/ETHK-B5-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/ETHK-B5-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/CNS2-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/CNS2-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/KSC-Johab-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSC-Johab-H.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/HKdlb-B5-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/HKdlb-B5-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/UniCNS-UCS2-V.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniCNS-UCS2-V.json.gz',
+   'DATA'),
+  ('pdfminer/cmap/RKSJ-H.json.gz',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/RKSJ-H.json.gz',
+   'DATA'),
   ('pdfminer/cmap/UniGB-UCS2-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer/cmap/UniGB-UCS2-V.json.gz',
    'DATA'),
-  ('pdfminer/cmap/KSCms-UHC-HW-V.json.gz',
+  ('pdfminer/cmap/Add-RKSJ-V.json.gz',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/KSCms-UHC-HW-V.json.gz',
+   '/.venv/lib/python3.14/site-packages/pdfminer/cmap/Add-RKSJ-V.json.gz',
    'DATA'),
-  ('webview/js/lib/polyfill.js',
+  ('webview/js/state.js',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/webview/js/lib/polyfill.js',
+   '/.venv/lib/python3.14/site-packages/webview/js/state.js',
    'DATA'),
   ('webview/js/lib/dom_json.js',
    '/Users/rishinkumar/Documents/Programming/Finance App '
@@ -33595,724 +33600,724 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/webview/js/customize.js',
    'DATA'),
-  ('webview/js/state.js',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/webview/js/state.js',
-   'DATA'),
   ('webview/js/finish.js',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/webview/js/finish.js',
+   'DATA'),
+  ('webview/js/lib/polyfill.js',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/webview/js/lib/polyfill.js',
    'DATA'),
   ('webview/js/api.js',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/webview/js/api.js',
    'DATA'),
-  ('docutils/writers/s5_html/themes/medium-white/pretty.css',
+  ('docutils/writers/s5_html/themes/big-black/__base__',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/medium-white/pretty.css',
-   'DATA'),
-  ('docutils/docutils.conf',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/docutils.conf',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/default/framing.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/framing.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/isolat1.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isolat1.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/big-black/pretty.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-black/pretty.css',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/default/pretty.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/pretty.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/isoamsb.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsb.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isocyr1.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isocyr1.txt',
-   'DATA'),
-  ('docutils/writers/html5_polyglot/plain.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/plain.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/README.rst',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/README.rst',
-   'DATA'),
-  ('docutils/parsers/rst/include/isolat2.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isolat2.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isonum.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isonum.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isoamso.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamso.txt',
-   'DATA'),
-  ('docutils/writers/pep_html/pep.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/pep_html/pep.css',
-   'DATA'),
-  ('docutils/writers/html5_polyglot/minimal.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/minimal.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/isotech.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isotech.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isogrk1.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk1.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/medium-white/framing.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/medium-white/framing.css',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/big-black/framing.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-black/framing.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/isodia.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isodia.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/default/outline.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/outline.css',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/default/opera.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/opera.css',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/small-white/framing.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/small-white/framing.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/mmlalias.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/mmlalias.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/big-white/framing.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-white/framing.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/isoamsn.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsn.txt',
-   'DATA'),
-  ('docutils/writers/latex2e/titlingpage.tex',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/titlingpage.tex',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/small-white/pretty.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/small-white/pretty.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/mmlextra.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/mmlextra.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isogrk3.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk3.txt',
-   'DATA'),
-  ('docutils/writers/html5_polyglot/math.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/math.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/isogrk2.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk2.txt',
-   'DATA'),
-  ('docutils/writers/html4css1/template.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/html4css1/template.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isomopf-wide.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomopf-wide.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/default/print.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/print.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/isocyr2.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isocyr2.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isomfrk-wide.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomfrk-wide.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/README.rst',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/README.rst',
-   'DATA'),
-  ('docutils/parsers/rst/include/s5defs.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/s5defs.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isoamsr.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsr.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/big-white/pretty.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-white/pretty.css',
-   'DATA'),
-  ('docutils/writers/html5_polyglot/template.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/template.txt',
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-black/__base__',
    'DATA'),
   ('docutils/writers/html5_polyglot/italic-field-names.css',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/italic-field-names.css',
    'DATA'),
-  ('docutils/writers/odf_odt/styles.odt',
+  ('docutils/parsers/rst/include/README.rst',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/odf_odt/styles.odt',
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/README.rst',
    'DATA'),
-  ('docutils/parsers/rst/include/isogrk4-wide.txt',
+  ('docutils/writers/s5_html/themes/default/pretty.css',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk4-wide.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/default/s5-core.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/s5-core.css',
-   'DATA'),
-  ('docutils/writers/pep_html/template.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/pep_html/template.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isomfrk.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomfrk.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isobox.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isobox.txt',
-   'DATA'),
-  ('docutils/writers/latex2e/docutils.sty',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/docutils.sty',
-   'DATA'),
-  ('docutils/writers/latex2e/default.tex',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/default.tex',
-   'DATA'),
-  ('docutils/parsers/rst/include/isomscr.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomscr.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isomscr-wide.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomscr-wide.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isoamsc.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsc.txt',
-   'DATA'),
-  ('docutils/writers/latex2e/titlepage.tex',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/titlepage.tex',
-   'DATA'),
-  ('docutils/parsers/rst/include/xhtml1-lat1.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/xhtml1-lat1.txt',
-   'DATA'),
-  ('docutils/parsers/rst/include/isoamsa.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsa.txt',
-   'DATA'),
-  ('docutils/writers/html5_polyglot/tuftig.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/tuftig.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/xhtml1-special.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/xhtml1-special.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/default/slides.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/slides.css',
-   'DATA'),
-  ('docutils/writers/html5_polyglot/responsive.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/responsive.css',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/medium-black/pretty.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/medium-black/pretty.css',
-   'DATA'),
-  ('docutils/writers/html4css1/html4css1.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/html4css1/html4css1.css',
-   'DATA'),
-  ('docutils/parsers/rst/include/xhtml1-symbol.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/xhtml1-symbol.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/small-black/pretty.css',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/small-black/pretty.css',
-   'DATA'),
-  ('docutils/writers/latex2e/xelatex.tex',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/xelatex.tex',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/big-black/__base__',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-black/__base__',
-   'DATA'),
-  ('docutils/parsers/rst/include/mmlextra-wide.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/mmlextra-wide.txt',
-   'DATA'),
-  ('docutils/writers/s5_html/themes/medium-black/__base__',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/medium-black/__base__',
-   'DATA'),
-  ('docutils/parsers/rst/include/isomopf.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomopf.txt',
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/pretty.css',
    'DATA'),
   ('docutils/writers/s5_html/themes/default/slides.js',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/slides.js',
    'DATA'),
+  ('docutils/writers/s5_html/themes/medium-black/pretty.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/medium-black/pretty.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/xhtml1-special.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/xhtml1-special.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/default/framing.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/framing.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/isomscr.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomscr.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isogrk2.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk2.txt',
+   'DATA'),
+  ('docutils/writers/html5_polyglot/minimal.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/minimal.css',
+   'DATA'),
+  ('docutils/writers/html5_polyglot/tuftig.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/tuftig.css',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/small-white/framing.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/small-white/framing.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/isoamsa.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsa.txt',
+   'DATA'),
   ('docutils/writers/s5_html/themes/small-black/__base__',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/small-black/__base__',
    'DATA'),
-  ('docutils/parsers/rst/include/isogrk4.txt',
+  ('docutils/parsers/rst/include/isomopf.txt',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk4.txt',
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomopf.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isogrk3.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk3.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isonum.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isonum.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/medium-white/framing.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/medium-white/framing.css',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/default/s5-core.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/s5-core.css',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/default/opera.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/opera.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/isocyr2.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isocyr2.txt',
+   'DATA'),
+  ('docutils/writers/odf_odt/styles.odt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/odf_odt/styles.odt',
+   'DATA'),
+  ('docutils/writers/html4css1/template.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/html4css1/template.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isocyr1.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isocyr1.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/default/print.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/print.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/isoamsr.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsr.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isobox.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isobox.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/xhtml1-lat1.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/xhtml1-lat1.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/default/slides.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/slides.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/isoamsb.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsb.txt',
    'DATA'),
   ('docutils/parsers/rst/include/isopub.txt',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isopub.txt',
    'DATA'),
+  ('docutils/parsers/rst/include/isomscr-wide.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomscr-wide.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/mmlextra.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/mmlextra.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/README.rst',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/README.rst',
+   'DATA'),
+  ('docutils/parsers/rst/include/isomopf-wide.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomopf-wide.txt',
+   'DATA'),
+  ('docutils/writers/html5_polyglot/responsive.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/responsive.css',
+   'DATA'),
+  ('docutils/writers/html5_polyglot/math.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/math.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/isomfrk.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomfrk.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/mmlextra-wide.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/mmlextra-wide.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isogrk1.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk1.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isogrk4-wide.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk4-wide.txt',
+   'DATA'),
+  ('docutils/writers/html5_polyglot/plain.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/plain.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/isoamsc.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsc.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isoamso.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamso.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isoamsn.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isoamsn.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/s5defs.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/s5defs.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/small-black/pretty.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/small-black/pretty.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/mmlalias.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/mmlalias.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isolat1.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isolat1.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isolat2.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isolat2.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isotech.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isotech.txt',
+   'DATA'),
+  ('docutils/writers/latex2e/default.tex',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/default.tex',
+   'DATA'),
+  ('docutils/writers/pep_html/pep.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/pep_html/pep.css',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/small-white/pretty.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/small-white/pretty.css',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/big-black/pretty.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-black/pretty.css',
+   'DATA'),
+  ('docutils/parsers/rst/include/isogrk4.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isogrk4.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isodia.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isodia.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/big-white/pretty.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-white/pretty.css',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/default/outline.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/default/outline.css',
+   'DATA'),
+  ('docutils/docutils.conf',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/docutils.conf',
+   'DATA'),
+  ('docutils/writers/pep_html/template.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/pep_html/template.txt',
+   'DATA'),
+  ('docutils/parsers/rst/include/isomfrk-wide.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/isomfrk-wide.txt',
+   'DATA'),
+  ('docutils/writers/latex2e/xelatex.tex',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/xelatex.tex',
+   'DATA'),
   ('docutils/parsers/rst/include/html-roles.txt',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/html-roles.txt',
    'DATA'),
+  ('docutils/writers/html5_polyglot/template.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/html5_polyglot/template.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/medium-black/__base__',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/medium-black/__base__',
+   'DATA'),
+  ('docutils/parsers/rst/include/xhtml1-symbol.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/parsers/rst/include/xhtml1-symbol.txt',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/medium-white/pretty.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/medium-white/pretty.css',
+   'DATA'),
+  ('docutils/writers/latex2e/docutils.sty',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/docutils.sty',
+   'DATA'),
+  ('docutils/writers/html4css1/html4css1.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/html4css1/html4css1.css',
+   'DATA'),
+  ('docutils/writers/latex2e/titlingpage.tex',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/titlingpage.tex',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/big-white/framing.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-white/framing.css',
+   'DATA'),
+  ('docutils/writers/s5_html/themes/big-black/framing.css',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/s5_html/themes/big-black/framing.css',
+   'DATA'),
+  ('docutils/writers/latex2e/titlepage.tex',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/docutils/writers/latex2e/titlepage.tex',
+   'DATA'),
   ('Python', 'Python.framework/Versions/3.14/Python', 'SYMLINK'),
-  ('attrs-26.1.0.dist-info/licenses/LICENSE',
+  ('click-8.5.1.dist-info/REQUESTED',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/licenses/LICENSE',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/REQUESTED',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt',
-   'DATA'),
-  ('httpcore2-2.18.1.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/REQUESTED',
-   'DATA'),
-  ('httpx2-2.18.1.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/REQUESTED',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md',
-   'DATA'),
-  ('httpx2-2.18.1.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/METADATA',
-   'DATA'),
-  ('pydantic-2.14.4.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/RECORD',
-   'DATA'),
-  ('websockets-17.4.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/INSTALLER',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt',
-   'DATA'),
-  ('pdfminer_six-20260107.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/METADATA',
-   'DATA'),
-  ('aiohttp-3.14.5.dist-info/licenses/LICENSE.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/licenses/LICENSE.txt',
-   'DATA'),
-  ('aiohttp-3.14.5.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/RECORD',
-   'DATA'),
-  ('click-8.5.1.dist-info/licenses/LICENSE.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/licenses/LICENSE.txt',
-   'DATA'),
-  ('itsdangerous-2.2.0.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/RECORD',
-   'DATA'),
-  ('itsdangerous-2.2.0.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/INSTALLER',
-   'DATA'),
-  ('pdfminer_six-20260107.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/REQUESTED',
-   'DATA'),
-  ('markupsafe-3.0.4.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/METADATA',
-   'DATA'),
-  ('pydantic-2.14.4.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/REQUESTED',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md',
-   'DATA'),
-  ('aiohttp-3.14.5.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/WHEEL',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/RECORD',
-   'DATA'),
-  ('nicegui-4.1.0.dist-info/licenses/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/licenses/LICENSE',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/LICENSE.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/LICENSE.txt',
-   'DATA'),
-  ('itsdangerous-2.2.0.dist-info/LICENSE.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/LICENSE.txt',
-   'DATA'),
-  ('httpx2-2.18.1.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/RECORD',
-   'DATA'),
-  ('pdfminer_six-20260107.dist-info/top_level.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/top_level.txt',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md',
-   'DATA'),
-  ('nicegui-4.1.0.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/METADATA',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/METADATA',
-   'DATA'),
-  ('nicegui-4.1.0.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/RECORD',
-   'DATA'),
-  ('websockets-17.4.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/REQUESTED',
-   'DATA'),
-  ('aiohttp-3.14.5.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/REQUESTED',
-   'DATA'),
-  ('markupsafe-3.0.4.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/INSTALLER',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md',
-   'DATA'),
-  ('aiohttp-3.14.5.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/METADATA',
-   'DATA'),
-  ('itsdangerous-2.2.0.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/WHEEL',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md',
-   'DATA'),
-  ('click-8.5.1.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/RECORD',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/WHEEL',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md',
-   'DATA'),
-  ('nicegui-4.1.0.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/INSTALLER',
-   'DATA'),
-  ('markupsafe-3.0.4.dist-info/top_level.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/top_level.txt',
-   'DATA'),
-  ('attrs-26.1.0.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/WHEEL',
-   'DATA'),
-  ('pdfminer_six-20260107.dist-info/licenses/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/licenses/LICENSE',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/entry_points.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/entry_points.txt',
-   'DATA'),
-  ('markupsafe-3.0.4.dist-info/licenses/LICENSE.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt',
+   '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/REQUESTED',
    'DATA'),
   ('nicegui-4.1.0.dist-info/WHEEL',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/WHEEL',
    'DATA'),
-  ('nicegui-4.1.0.dist-info/entry_points.txt',
+  ('pydantic-2.14.4.dist-info/REQUESTED',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/entry_points.txt',
+   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/REQUESTED',
    'DATA'),
-  ('nicegui-4.1.0.dist-info/REQUESTED',
+  ('pdfminer_six-20260107.dist-info/REQUESTED',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/REQUESTED',
+   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/REQUESTED',
    'DATA'),
-  ('websockets-17.4.dist-info/WHEEL',
+  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/WHEEL',
-   'DATA'),
-  ('itsdangerous-2.2.0.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/REQUESTED',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE',
-   'DATA'),
-  ('httpx2-2.18.1.dist-info/entry_points.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/entry_points.txt',
-   'DATA'),
-  ('pydantic-2.14.4.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/METADATA',
-   'DATA'),
-  ('httpcore2-2.18.1.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/METADATA',
-   'DATA'),
-  ('pdfminer_six-20260107.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/RECORD',
-   'DATA'),
-  ('markupsafe-3.0.4.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/RECORD',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt',
-   'DATA'),
-  ('httpx2-2.18.1.dist-info/licenses/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/licenses/LICENSE.md',
-   'DATA'),
-  ('pydantic-2.14.4.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/INSTALLER',
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md',
    'DATA'),
   ('attrs-26.1.0.dist-info/INSTALLER',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/INSTALLER',
    'DATA'),
-  ('websockets-17.4.dist-info/entry_points.txt',
+  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/entry_points.txt',
-   'DATA'),
-  ('click-8.5.1.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/WHEEL',
-   'DATA'),
-  ('httpx2-2.18.1.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/WHEEL',
-   'DATA'),
-  ('pydantic-2.14.4.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/WHEEL',
-   'DATA'),
-  ('attrs-26.1.0.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/METADATA',
-   'DATA'),
-  ('click-8.5.1.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/REQUESTED',
-   'DATA'),
-  ('aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE',
-   'DATA'),
-  ('httpx2-2.18.1.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/INSTALLER',
-   'DATA'),
-  ('websockets-17.4.dist-info/top_level.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/top_level.txt',
-   'DATA'),
-  ('websockets-17.4.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/RECORD',
-   'DATA'),
-  ('httpcore2-2.18.1.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/WHEEL',
-   'DATA'),
-  ('attrs-26.1.0.dist-info/RECORD',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/RECORD',
-   'DATA'),
-  ('pydantic-2.14.4.dist-info/licenses/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/licenses/LICENSE',
-   'DATA'),
-  ('attrs-26.1.0.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/REQUESTED',
-   'DATA'),
-  ('markupsafe-3.0.4.dist-info/WHEEL',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/WHEEL',
-   'DATA'),
-  ('aiohttp-3.14.5.dist-info/top_level.txt',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/top_level.txt',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/INSTALLER',
-   'DATA'),
-  ('httpcore2-2.18.1.dist-info/licenses/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/licenses/LICENSE.md',
-   'DATA'),
-  ('websockets-17.4.dist-info/licenses/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/licenses/LICENSE',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE',
-   'DATA'),
-  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE',
-   'DATA'),
-  ('itsdangerous-2.2.0.dist-info/METADATA',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/METADATA',
-   'DATA'),
-  ('pdfminer_six-20260107.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/INSTALLER',
-   'DATA'),
-  ('aiohttp-3.14.5.dist-info/INSTALLER',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/INSTALLER',
-   'DATA'),
-  ('markupsafe-3.0.4.dist-info/REQUESTED',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/REQUESTED',
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md',
    'DATA'),
   ('pdfminer_six-20260107.dist-info/WHEEL',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/WHEEL',
    'DATA'),
-  ('httpcore2-2.18.1.dist-info/INSTALLER',
+  ('numpy-2.5.5.dist-info/METADATA',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/INSTALLER',
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/METADATA',
    'DATA'),
-  ('httpcore2-2.18.1.dist-info/RECORD',
+  ('itsdangerous-2.2.0.dist-info/LICENSE.txt',
    '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/RECORD',
+   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/LICENSE.txt',
+   'DATA'),
+  ('pdfminer_six-20260107.dist-info/top_level.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/top_level.txt',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE',
+   'DATA'),
+  ('itsdangerous-2.2.0.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/METADATA',
+   'DATA'),
+  ('itsdangerous-2.2.0.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/REQUESTED',
+   'DATA'),
+  ('attrs-26.1.0.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/RECORD',
+   'DATA'),
+  ('pdfminer_six-20260107.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/METADATA',
+   'DATA'),
+  ('attrs-26.1.0.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/REQUESTED',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt',
+   'DATA'),
+  ('markupsafe-3.0.4.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/RECORD',
    'DATA'),
   ('websockets-17.4.dist-info/METADATA',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/METADATA',
    'DATA'),
+  ('pdfminer_six-20260107.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/RECORD',
+   'DATA'),
+  ('httpx2-2.18.1.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/METADATA',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/LICENSE.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/LICENSE.txt',
+   'DATA'),
   ('click-8.5.1.dist-info/METADATA',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/METADATA',
    'DATA'),
+  ('pdfminer_six-20260107.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/INSTALLER',
+   'DATA'),
+  ('websockets-17.4.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/RECORD',
+   'DATA'),
+  ('nicegui-4.1.0.dist-info/licenses/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/licenses/LICENSE',
+   'DATA'),
+  ('itsdangerous-2.2.0.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/RECORD',
+   'DATA'),
+  ('aiohttp-3.14.5.dist-info/licenses/LICENSE.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/licenses/LICENSE.txt',
+   'DATA'),
+  ('itsdangerous-2.2.0.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/WHEEL',
+   'DATA'),
+  ('attrs-26.1.0.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/METADATA',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/entry_points.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/entry_points.txt',
+   'DATA'),
+  ('httpcore2-2.18.1.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/METADATA',
+   'DATA'),
+  ('markupsafe-3.0.4.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/METADATA',
+   'DATA'),
+  ('aiohttp-3.14.5.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/METADATA',
+   'DATA'),
+  ('aiohttp-3.14.5.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/RECORD',
+   'DATA'),
+  ('websockets-17.4.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/REQUESTED',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md',
+   'DATA'),
   ('click-8.5.1.dist-info/INSTALLER',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/INSTALLER',
+   'DATA'),
+  ('nicegui-4.1.0.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/INSTALLER',
+   'DATA'),
+  ('aiohttp-3.14.5.dist-info/top_level.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/top_level.txt',
+   'DATA'),
+  ('click-8.5.1.dist-info/licenses/LICENSE.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/licenses/LICENSE.txt',
+   'DATA'),
+  ('nicegui-4.1.0.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/RECORD',
+   'DATA'),
+  ('websockets-17.4.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/WHEEL',
+   'DATA'),
+  ('httpx2-2.18.1.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/RECORD',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md',
+   'DATA'),
+  ('pydantic-2.14.4.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/WHEEL',
+   'DATA'),
+  ('pydantic-2.14.4.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/RECORD',
+   'DATA'),
+  ('httpcore2-2.18.1.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/RECORD',
+   'DATA'),
+  ('aiohttp-3.14.5.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/INSTALLER',
+   'DATA'),
+  ('nicegui-4.1.0.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/REQUESTED',
+   'DATA'),
+  ('aiohttp-3.14.5.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/REQUESTED',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md',
+   'DATA'),
+  ('httpx2-2.18.1.dist-info/licenses/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/licenses/LICENSE.md',
+   'DATA'),
+  ('itsdangerous-2.2.0.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/itsdangerous-2.2.0.dist-info/INSTALLER',
+   'DATA'),
+  ('httpcore2-2.18.1.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/REQUESTED',
+   'DATA'),
+  ('markupsafe-3.0.4.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/REQUESTED',
+   'DATA'),
+  ('websockets-17.4.dist-info/entry_points.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/entry_points.txt',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/INSTALLER',
+   'DATA'),
+  ('click-8.5.1.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/WHEEL',
+   'DATA'),
+  ('websockets-17.4.dist-info/top_level.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/top_level.txt',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/RECORD',
+   'DATA'),
+  ('websockets-17.4.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/INSTALLER',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE',
+   'DATA'),
+  ('aiohttp-3.14.5.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/WHEEL',
+   'DATA'),
+  ('markupsafe-3.0.4.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/INSTALLER',
+   'DATA'),
+  ('websockets-17.4.dist-info/licenses/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/websockets-17.4.dist-info/licenses/LICENSE',
+   'DATA'),
+  ('pydantic-2.14.4.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/METADATA',
+   'DATA'),
+  ('httpcore2-2.18.1.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/INSTALLER',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt',
+   'DATA'),
+  ('httpx2-2.18.1.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/INSTALLER',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/REQUESTED',
+   'DATA'),
+  ('pydantic-2.14.4.dist-info/licenses/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/licenses/LICENSE',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt',
+   'DATA'),
+  ('httpcore2-2.18.1.dist-info/licenses/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/licenses/LICENSE.md',
+   'DATA'),
+  ('markupsafe-3.0.4.dist-info/top_level.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/top_level.txt',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md',
+   'DATA'),
+  ('httpx2-2.18.1.dist-info/REQUESTED',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/REQUESTED',
+   'DATA'),
+  ('attrs-26.1.0.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/WHEEL',
+   'DATA'),
+  ('pydantic-2.14.4.dist-info/INSTALLER',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/INSTALLER',
+   'DATA'),
+  ('click-8.5.1.dist-info/RECORD',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/click-8.5.1.dist-info/RECORD',
+   'DATA'),
+  ('nicegui-4.1.0.dist-info/entry_points.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/entry_points.txt',
+   'DATA'),
+  ('httpcore2-2.18.1.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/WHEEL',
+   'DATA'),
+  ('attrs-26.1.0.dist-info/licenses/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/attrs-26.1.0.dist-info/licenses/LICENSE',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING',
+   'DATA'),
+  ('nicegui-4.1.0.dist-info/METADATA',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/nicegui-4.1.0.dist-info/METADATA',
+   'DATA'),
+  ('markupsafe-3.0.4.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/WHEEL',
+   'DATA'),
+  ('httpx2-2.18.1.dist-info/entry_points.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/entry_points.txt',
+   'DATA'),
+  ('pdfminer_six-20260107.dist-info/licenses/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/pdfminer_six-20260107.dist-info/licenses/LICENSE',
+   'DATA'),
+  ('aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/WHEEL',
+   'DATA'),
+  ('httpx2-2.18.1.dist-info/WHEEL',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/WHEEL',
+   'DATA'),
+  ('markupsafe-3.0.4.dist-info/licenses/LICENSE.txt',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt',
+   'DATA'),
+  ('numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md',
    'DATA'),
   ('base_library.zip',
    '/Users/rishinkumar/Documents/Programming/Finance App /build/Finance '
    'Command Center/base_library.zip',
    'DATA'),
   ('liblzma.5.dylib', 'PIL/.dylibs/liblzma.5.dylib', 'SYMLINK'),
-  ('libwebp.7.dylib', 'PIL/.dylibs/libwebp.7.dylib', 'SYMLINK'),
-  ('libwebpdemux.2.dylib', 'PIL/.dylibs/libwebpdemux.2.dylib', 'SYMLINK'),
   ('libwebpmux.3.dylib', 'PIL/.dylibs/libwebpmux.3.dylib', 'SYMLINK'),
+  ('libwebpdemux.2.dylib', 'PIL/.dylibs/libwebpdemux.2.dylib', 'SYMLINK'),
+  ('libwebp.7.dylib', 'PIL/.dylibs/libwebp.7.dylib', 'SYMLINK'),
   ('libavif.16.4.2.dylib', 'PIL/.dylibs/libavif.16.4.2.dylib', 'SYMLINK'),
   ('liblcms2.2.dylib', 'PIL/.dylibs/liblcms2.2.dylib', 'SYMLINK'),
   ('libxcb.1.1.0.dylib', 'PIL/.dylibs/libxcb.1.1.0.dylib', 'SYMLINK'),
-  ('libjpeg.62.4.0.dylib', 'PIL/.dylibs/libjpeg.62.4.0.dylib', 'SYMLINK'),
   ('libz.1.3.1.zlib-ng.dylib',
    'PIL/.dylibs/libz.1.3.1.zlib-ng.dylib',
    'SYMLINK'),
-  ('libtiff.6.dylib', 'PIL/.dylibs/libtiff.6.dylib', 'SYMLINK'),
+  ('libjpeg.62.4.0.dylib', 'PIL/.dylibs/libjpeg.62.4.0.dylib', 'SYMLINK'),
   ('libopenjp2.2.5.4.dylib', 'PIL/.dylibs/libopenjp2.2.5.4.dylib', 'SYMLINK'),
+  ('libtiff.6.dylib', 'PIL/.dylibs/libtiff.6.dylib', 'SYMLINK'),
   ('libharfbuzz.0.dylib', 'PIL/.dylibs/libharfbuzz.0.dylib', 'SYMLINK'),
   ('libfreetype.6.dylib', 'PIL/.dylibs/libfreetype.6.dylib', 'SYMLINK'),
   ('libsharpyuv.0.dylib', 'PIL/.dylibs/libsharpyuv.0.dylib', 'SYMLINK'),
@@ -34330,29 +34335,89 @@
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/Resources/Info.plist',
    'DATA'),
   ('Python.framework/Versions/Current', '3.14', 'SYMLINK')],
- [('locale',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/locale.py',
-   'PYMODULE'),
-  ('sre_compile',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sre_compile.py',
-   'PYMODULE'),
-  ('collections',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/collections/__init__.py',
-   'PYMODULE'),
-  ('_weakrefset',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_weakrefset.py',
-   'PYMODULE'),
-  ('posixpath',
+ [('posixpath',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/posixpath.py',
+   'PYMODULE'),
+  ('_collections_abc',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_collections_abc.py',
+   'PYMODULE'),
+  ('enum',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/enum.py',
    'PYMODULE'),
   ('traceback',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/traceback.py',
    'PYMODULE'),
-  ('warnings',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/warnings.py',
+  ('heapq',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/heapq.py',
+   'PYMODULE'),
+  ('_weakrefset',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_weakrefset.py',
+   'PYMODULE'),
+  ('reprlib',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/reprlib.py',
+   'PYMODULE'),
+  ('sre_constants',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sre_constants.py',
+   'PYMODULE'),
+  ('sre_parse',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sre_parse.py',
+   'PYMODULE'),
+  ('collections',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/collections/__init__.py',
+   'PYMODULE'),
+  ('weakref',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/weakref.py',
+   'PYMODULE'),
+  ('io',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/io.py',
+   'PYMODULE'),
+  ('linecache',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/linecache.py',
+   'PYMODULE'),
+  ('re._parser',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_parser.py',
+   'PYMODULE'),
+  ('re._constants',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_constants.py',
+   'PYMODULE'),
+  ('re._compiler',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_compiler.py',
+   'PYMODULE'),
+  ('re._casefix',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_casefix.py',
+   'PYMODULE'),
+  ('re',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__init__.py',
+   'PYMODULE'),
+  ('sre_compile',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sre_compile.py',
+   'PYMODULE'),
+  ('codecs',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/codecs.py',
+   'PYMODULE'),
+  ('genericpath',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/genericpath.py',
+   'PYMODULE'),
+  ('keyword',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/keyword.py',
    'PYMODULE'),
   ('ntpath',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ntpath.py',
+   'PYMODULE'),
+  ('stat',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/stat.py',
+   'PYMODULE'),
+  ('types',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/types.py',
+   'PYMODULE'),
+  ('functools',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/functools.py',
+   'PYMODULE'),
+  ('operator',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/operator.py',
+   'PYMODULE'),
+  ('locale',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/locale.py',
    'PYMODULE'),
   ('encodings.zlib_codec',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/encodings/zlib_codec.py',
@@ -34723,74 +34788,14 @@
   ('encodings',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/encodings/__init__.py',
    'PYMODULE'),
-  ('genericpath',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/genericpath.py',
-   'PYMODULE'),
-  ('_collections_abc',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/_collections_abc.py',
-   'PYMODULE'),
-  ('abc',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/abc.py',
-   'PYMODULE'),
-  ('enum',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/enum.py',
-   'PYMODULE'),
-  ('re._parser',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_parser.py',
-   'PYMODULE'),
-  ('re._constants',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_constants.py',
-   'PYMODULE'),
-  ('re._compiler',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_compiler.py',
-   'PYMODULE'),
-  ('re._casefix',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/_casefix.py',
-   'PYMODULE'),
-  ('re',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/re/__init__.py',
-   'PYMODULE'),
-  ('functools',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/functools.py',
-   'PYMODULE'),
-  ('sre_parse',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sre_parse.py',
-   'PYMODULE'),
-  ('io',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/io.py',
-   'PYMODULE'),
-  ('stat',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/stat.py',
-   'PYMODULE'),
-  ('sre_constants',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/sre_constants.py',
-   'PYMODULE'),
-  ('types',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/types.py',
-   'PYMODULE'),
-  ('operator',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/operator.py',
-   'PYMODULE'),
   ('copyreg',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/copyreg.py',
    'PYMODULE'),
-  ('codecs',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/codecs.py',
+  ('warnings',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/warnings.py',
    'PYMODULE'),
-  ('heapq',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/heapq.py',
-   'PYMODULE'),
-  ('reprlib',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/reprlib.py',
-   'PYMODULE'),
-  ('keyword',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/keyword.py',
-   'PYMODULE'),
-  ('weakref',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/weakref.py',
-   'PYMODULE'),
-  ('linecache',
-   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/linecache.py',
+  ('abc',
+   '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/abc.py',
    'PYMODULE'),
   ('os',
    '/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/os.py',

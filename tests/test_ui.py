@@ -65,8 +65,10 @@ async def sign_in(user: User) -> None:
     await user.open('/login')
     user.find('Password').type(DEMO_PASSWORD)
     user.find('Unlock').click()
-    for _ in range(100):
+    for _ in range(300):
         if state.logged_in():
+            # Sign-in then redirects to the dashboard; let that finish so it cannot overtake the next page open.
+            await user.should_see('Monthly', retries=100)
             return
         await asyncio.sleep(0.05)
     raise AssertionError('sign-in did not complete')
@@ -81,7 +83,7 @@ async def test_wrong_password_is_rejected(user: User):
     await user.open('/login')
     user.find('Password').type('wrong-password')
     user.find('Unlock').click()
-    await user.should_see('wrong password')
+    await user.should_see('wrong password', retries=100)  # the password check is deliberately slow
     assert not state.logged_in()
 
 
@@ -107,3 +109,18 @@ async def test_budget_months_are_readable_and_newest_first(user: User):
     await user.open('/budget')
     await user.should_see('Dec 2026', retries=60)  # current month, shown as "Dec 2026" rather than "2026-12"
     await user.should_not_see('Something went wrong')
+
+
+async def test_network_settings_show_offline_mode(user: User):
+    await sign_in(user)
+    await user.open('/settings?tab=network')
+    await user.should_see('Offline mode is ON', retries=60)
+    await user.should_see('Turn offline mode off')
+    await user.should_see('OFFLINE')                      # badge in the top bar
+    await user.should_not_see('Something went wrong')
+
+
+async def test_advisor_is_local_only_while_offline(user: User):
+    await sign_in(user)
+    await user.open('/advisor')
+    await user.should_see('Offline mode is on, so only the local advisor is available', retries=60)

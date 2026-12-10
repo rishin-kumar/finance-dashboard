@@ -40,13 +40,13 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PyInstaller/loader/pyiboot01_bootstrap.py',
    'PYSOURCE'),
-  ('pyi_rth_inspect',
-   '/Users/rishinkumar/Documents/Programming/Finance App '
-   '/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_inspect.py',
-   'PYSOURCE'),
   ('pyi_rth_pkgutil',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_pkgutil.py',
+   'PYSOURCE'),
+  ('pyi_rth_inspect',
+   '/Users/rishinkumar/Documents/Programming/Finance App '
+   '/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks/pyi_rth_inspect.py',
    'PYSOURCE'),
   ('pyi_rth_setuptools',
    '/Users/rishinkumar/Documents/Programming/Finance App '

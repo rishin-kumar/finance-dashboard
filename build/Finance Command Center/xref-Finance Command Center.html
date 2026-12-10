@@ -182,6 +182,7 @@ imports:
  &#8226;   <a href="#finance_app.ingest.scanner">finance_app.ingest.scanner</a>
  &#8226;   <a href="#finance_app.ingest.tabular">finance_app.ingest.tabular</a>
  &#8226;   <a href="#finance_app.ingest.templates">finance_app.ingest.templates</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services">finance_app.services</a>
  &#8226;   <a href="#finance_app.services.analytics">finance_app.services.analytics</a>
  &#8226;   <a href="#finance_app.services.insights">finance_app.services.insights</a>
@@ -237,6 +238,7 @@ imports:
  &#8226;   <a href="#sre_constants">sre_constants</a>
  &#8226;   <a href="#sre_parse">sre_parse</a>
  &#8226;   <a href="#starlette.middleware.base">starlette.middleware.base</a>
+ &#8226;   <a href="#starlette.requests">starlette.requests</a>
  &#8226;   <a href="#starlette.responses">starlette.responses</a>
  &#8226;   <a href="#stat">stat</a>
  &#8226;   <a href="#sys">sys</a>
@@ -6852,6 +6854,7 @@ imported by:
  &#8226;   <a href="#finance_app.ingest.scanner">finance_app.ingest.scanner</a>
  &#8226;   <a href="#finance_app.ingest.tabular">finance_app.ingest.tabular</a>
  &#8226;   <a href="#finance_app.ingest.templates">finance_app.ingest.templates</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services.analytics">finance_app.services.analytics</a>
  &#8226;   <a href="#finance_app.services.insights">finance_app.services.insights</a>
  &#8226;   <a href="#finance_app.services.profile">finance_app.services.profile</a>
@@ -103259,6 +103262,7 @@ imported by:
  &#8226;   <a href="#finance_app.engine.investments">finance_app.engine.investments</a>
  &#8226;   <a href="#finance_app.engine.transactions">finance_app.engine.transactions</a>
  &#8226;   <a href="#finance_app.ingest.scanner">finance_app.ingest.scanner</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services.analytics">finance_app.services.analytics</a>
  &#8226;   <a href="#finance_app.services.insights">finance_app.services.insights</a>
  &#8226;   <a href="#fontTools.cffLib.CFF2ToCFF">fontTools.cffLib.CFF2ToCFF</a>
@@ -103880,6 +103884,7 @@ imported by:
  &#8226;   <a href="#fastapi.routing">fastapi.routing</a>
  &#8226;   <a href="#fastapi.telemetry._api">fastapi.telemetry._api</a>
  &#8226;   <a href="#fastapi.telemetry._asgi">fastapi.telemetry._asgi</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.storage.db">finance_app.storage.db</a>
  &#8226;   <a href="#finance_app.ui.common">finance_app.ui.common</a>
  &#8226;   <a href="#fontTools.misc.etree">fontTools.misc.etree</a>
@@ -113779,6 +113784,7 @@ imported by:
  &#8226;   <a href="#click.core">click.core</a>
  &#8226;   <a href="#click.utils">click.utils</a>
  &#8226;   <a href="#fastapi.routing">fastapi.routing</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#gettext">gettext</a>
  &#8226;   <a href="#gzip">gzip</a>
  &#8226;   <a href="#http.client">http.client</a>
@@ -115272,15 +115278,29 @@ imported by:
   <a name="finance_app"></a>
   <a target="code" href="///Users/rishinkumar/Documents/Programming/Finance%20App%20/finance_app/__init__.py" type="text/plain"><tt>finance_app</tt></a>
 <span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#finance_app">finance_app</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
+
+  </div>
+  <div class="import">
 imported by:
-    <a href="#finance_app.advisor">finance_app.advisor</a>
+    <a href="#finance_app">finance_app</a>
+ &#8226;   <a href="#finance_app.advisor">finance_app.advisor</a>
+ &#8226;   <a href="#finance_app.advisor.claude_advisor">finance_app.advisor.claude_advisor</a>
  &#8226;   <a href="#finance_app.config">finance_app.config</a>
  &#8226;   <a href="#finance_app.demo">finance_app.demo</a>
  &#8226;   <a href="#finance_app.engine">finance_app.engine</a>
  &#8226;   <a href="#finance_app.ingest">finance_app.ingest</a>
+ &#8226;   <a href="#finance_app.ingest.plaid">finance_app.ingest.plaid</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services">finance_app.services</a>
  &#8226;   <a href="#finance_app.storage">finance_app.storage</a>
  &#8226;   <a href="#finance_app.ui">finance_app.ui</a>
+ &#8226;   <a href="#finance_app.ui.common">finance_app.ui.common</a>
+ &#8226;   <a href="#finance_app.ui.data">finance_app.ui.data</a>
+ &#8226;   <a href="#finance_app.ui.overview">finance_app.ui.overview</a>
+ &#8226;   <a href="#finance_app.ui.state">finance_app.ui.state</a>
  &#8226;   <a href="#main.py">main.py</a>
 
   </div>
@@ -115314,9 +115334,11 @@ imports:
     <a href="#__future__">__future__</a>
  &#8226;   <a href="#anthropic">anthropic</a>
  &#8226;   <a href="#dataclasses">dataclasses</a>
+ &#8226;   <a href="#finance_app">finance_app</a>
  &#8226;   <a href="#finance_app.advisor">finance_app.advisor</a>
  &#8226;   <a href="#finance_app.advisor.local_advisor">finance_app.advisor.local_advisor</a>
  &#8226;   <a href="#finance_app.advisor.tools">finance_app.advisor.tools</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services.analytics">finance_app.services.analytics</a>
  &#8226;   <a href="#json">json</a>
  &#8226;   <a href="#re">re</a>
@@ -116002,9 +116024,11 @@ imported by:
 imports:
     <a href="#__future__">__future__</a>
  &#8226;   <a href="#datetime">datetime</a>
+ &#8226;   <a href="#finance_app">finance_app</a>
  &#8226;   <a href="#finance_app.ingest">finance_app.ingest</a>
  &#8226;   <a href="#finance_app.ingest.common">finance_app.ingest.common</a>
  &#8226;   <a href="#finance_app.ingest.scanner">finance_app.ingest.scanner</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.storage.db">finance_app.storage.db</a>
  &#8226;   <a href="#httpx2">httpx2</a>
 
@@ -116098,6 +116122,37 @@ imports:
   <div class="import">
 imported by:
     <a href="#main.py">main.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="finance_app.netguard"></a>
+  <a target="code" href="///Users/rishinkumar/Documents/Programming/Finance%20App%20/finance_app/netguard.py" type="text/plain"><tt>finance_app.netguard</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#collections">collections</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#errno">errno</a>
+ &#8226;   <a href="#finance_app">finance_app</a>
+ &#8226;   <a href="#ipaddress">ipaddress</a>
+ &#8226;   <a href="#socket">socket</a>
+ &#8226;   <a href="#threading">threading</a>
+ &#8226;   <a href="#time">time</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#finance_app">finance_app</a>
+ &#8226;   <a href="#finance_app.advisor.claude_advisor">finance_app.advisor.claude_advisor</a>
+ &#8226;   <a href="#finance_app.ingest.plaid">finance_app.ingest.plaid</a>
+ &#8226;   <a href="#finance_app.ui.common">finance_app.ui.common</a>
+ &#8226;   <a href="#finance_app.ui.data">finance_app.ui.data</a>
+ &#8226;   <a href="#finance_app.ui.overview">finance_app.ui.overview</a>
+ &#8226;   <a href="#finance_app.ui.state">finance_app.ui.state</a>
+ &#8226;   <a href="#main.py">main.py</a>
 
   </div>
 
@@ -116489,7 +116544,9 @@ imports:
     <a href="#__future__">__future__</a>
  &#8226;   <a href="#asyncio">asyncio</a>
  &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#finance_app">finance_app</a>
  &#8226;   <a href="#finance_app.engine.budget">finance_app.engine.budget</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services.analytics">finance_app.services.analytics</a>
  &#8226;   <a href="#finance_app.ui">finance_app.ui</a>
  &#8226;   <a href="#finance_app.ui.state">finance_app.ui.state</a>
@@ -116553,10 +116610,12 @@ imports:
  &#8226;   <a href="#base64">base64</a>
  &#8226;   <a href="#copy">copy</a>
  &#8226;   <a href="#datetime">datetime</a>
+ &#8226;   <a href="#finance_app">finance_app</a>
  &#8226;   <a href="#finance_app.engine.assumptions">finance_app.engine.assumptions</a>
  &#8226;   <a href="#finance_app.ingest">finance_app.ingest</a>
  &#8226;   <a href="#finance_app.ingest.plaid">finance_app.ingest.plaid</a>
  &#8226;   <a href="#finance_app.ingest.scanner">finance_app.ingest.scanner</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services">finance_app.services</a>
  &#8226;   <a href="#finance_app.services.analytics">finance_app.services.analytics</a>
  &#8226;   <a href="#finance_app.services.insights">finance_app.services.insights</a>
@@ -116590,9 +116649,11 @@ imported by:
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
     <a href="#__future__">__future__</a>
+ &#8226;   <a href="#finance_app">finance_app</a>
  &#8226;   <a href="#finance_app.advisor.claude_advisor">finance_app.advisor.claude_advisor</a>
  &#8226;   <a href="#finance_app.advisor.local_advisor">finance_app.advisor.local_advisor</a>
  &#8226;   <a href="#finance_app.engine.budget">finance_app.engine.budget</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services">finance_app.services</a>
  &#8226;   <a href="#finance_app.services.analytics">finance_app.services.analytics</a>
  &#8226;   <a href="#finance_app.services.insights">finance_app.services.insights</a>
@@ -116715,7 +116776,9 @@ imports:
     <a href="#__future__">__future__</a>
  &#8226;   <a href="#dataclasses">dataclasses</a>
  &#8226;   <a href="#datetime">datetime</a>
+ &#8226;   <a href="#finance_app">finance_app</a>
  &#8226;   <a href="#finance_app.config">finance_app.config</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.services.analytics">finance_app.services.analytics</a>
  &#8226;   <a href="#finance_app.storage.db">finance_app.storage.db</a>
  &#8226;   <a href="#finance_app.storage.vault">finance_app.storage.vault</a>
@@ -129265,6 +129328,7 @@ imported by:
  &#8226;   <a href="#cryptography.x509.extensions">cryptography.x509.extensions</a>
  &#8226;   <a href="#cryptography.x509.general_name">cryptography.x509.general_name</a>
  &#8226;   <a href="#fastapi.encoders">fastapi.encoders</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#fpdf.image_parsing">fpdf.image_parsing</a>
  &#8226;   <a href="#httpx2._urlparse">httpx2._urlparse</a>
  &#8226;   <a href="#httpx2._urls">httpx2._urls</a>
@@ -174144,6 +174208,7 @@ imported by:
  &#8226;   <a href="#asyncio.windows_events">asyncio.windows_events</a>
  &#8226;   <a href="#bottle">bottle</a>
  &#8226;   <a href="#email.utils">email.utils</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#fpdf.image_parsing">fpdf.image_parsing</a>
  &#8226;   <a href="#ftplib">ftplib</a>
  &#8226;   <a href="#http.client">http.client</a>
@@ -175757,6 +175822,7 @@ imported by:
  &#8226;   <a href="#fastapi.security.oauth2">fastapi.security.oauth2</a>
  &#8226;   <a href="#fastapi.security.open_id_connect_url">fastapi.security.open_id_connect_url</a>
  &#8226;   <a href="#fastapi.telemetry._api">fastapi.telemetry._api</a>
+ &#8226;   <a href="#main.py">main.py</a>
  &#8226;   <a href="#nicegui.helpers.network">nicegui.helpers.network</a>
  &#8226;   <a href="#nicegui.middlewares">nicegui.middlewares</a>
  &#8226;   <a href="#nicegui.storage">nicegui.storage</a>
@@ -177275,6 +177341,7 @@ imported by:
  &#8226;   <a href="#engineio.client">engineio.client</a>
  &#8226;   <a href="#fastapi.routing">fastapi.routing</a>
  &#8226;   <a href="#fastapi.telemetry._runtime">fastapi.telemetry._runtime</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.storage.db">finance_app.storage.db</a>
  &#8226;   <a href="#http.cookiejar">http.cookiejar</a>
  &#8226;   <a href="#httpcore2._synchronization">httpcore2._synchronization</a>
@@ -177417,6 +177484,7 @@ imported by:
  &#8226;   <a href="#engineio.socket">engineio.socket</a>
  &#8226;   <a href="#fastapi.telemetry._api">fastapi.telemetry._api</a>
  &#8226;   <a href="#fastapi.telemetry._asgi">fastapi.telemetry._asgi</a>
+ &#8226;   <a href="#finance_app.netguard">finance_app.netguard</a>
  &#8226;   <a href="#finance_app.ui.state">finance_app.ui.state</a>
  &#8226;   <a href="#fontTools.misc.timeTools">fontTools.misc.timeTools</a>
  &#8226;   <a href="#fontTools.ttLib">fontTools.ttLib</a>

@@ -23,6 +23,7 @@ from pathlib import Path
 
 from nicegui import run, ui
 
+from .. import netguard
 from ..engine.assumptions import DEFAULT_ASSUMPTIONS, merged
 from ..ingest import plaid
 from ..ingest.scanner import inbox_files, rescan_all, scan_inbox
@@ -238,8 +239,8 @@ def settings_page(a: Analytics) -> None:
     query_tab = ui.context.client.request.query_params.get('tab') if ui.context.client.request else None
     with ui.tabs().classes('w-full') as tabs:
         for key, label in (('profile', 'Profile'), ('assumptions', 'Assumptions'), ('alerts', 'Alerts'),
-                           ('security', 'Security & users'), ('data', 'Data & backups'), ('ai', 'AI advisor'),
-                           ('banks', 'Bank connections')):
+                           ('security', 'Security & users'), ('network', 'Network'), ('data', 'Data & backups'),
+                           ('ai', 'AI advisor'), ('banks', 'Bank connections')):
             ui.tab(key, label=label)
     with ui.tab_panels(tabs, value=query_tab or 'profile').classes('w-full bg-transparent'):
         with ui.tab_panel('profile'):
@@ -250,6 +251,8 @@ def settings_page(a: Analytics) -> None:
             _alerts_tab()
         with ui.tab_panel('security'):
             _security_tab()
+        with ui.tab_panel('network'):
+            _network_tab()
         with ui.tab_panel('data'):
             _data_tab()
         with ui.tab_panel('ai'):
@@ -612,7 +615,17 @@ def _data_tab() -> None:
             ui.button('Restore', on_click=restore).props('flat dense')
 
 
+def _offline_notice(feature: str) -> None:
+    if netguard.is_offline():
+        with ui.card().classes('w-full p-3 bg-green-50').props('flat bordered'):
+            ui.label(f'Offline mode is on, so {feature} cannot connect. This is the safe default. To use it, turn offline '
+                     'mode off in Settings > Network.').classes('text-sm')
+            ui.button('Open Network settings', on_click=lambda: ui.navigate.to('/settings?tab=network')
+                      ).props('flat dense')
+
+
 def _ai_tab() -> None:
+    _offline_notice('the Claude advisor')
     enabled = bool(state.store.get_setting('ai_enabled'))
     ui.markdown(
         '**Claude advisor (optional).** It explains your finances in plain language. All numbers are still computed by '
@@ -639,6 +652,7 @@ def _ai_tab() -> None:
 
 
 def _banks_tab() -> None:
+    _offline_notice('bank connections')
     s = state.store.all_settings()
     ui.markdown(
         '**Direct bank connections (optional, via Plaid).** Instead of downloading statements, you can connect accounts '
@@ -661,6 +675,9 @@ def _banks_tab() -> None:
     consent = ui.checkbox('I consent to share my bank login with Plaid to read balances and transactions for the accounts I choose.')
 
     async def connect_sandbox() -> None:
+        if netguard.is_offline():
+            ui.notify('Offline mode is on. Turn it off in Settings > Network first.', type='warning')
+            return
         if not guard('owner') or not consent.value:
             ui.notify('Please give consent first.', type='warning')
             return
@@ -674,6 +691,9 @@ def _banks_tab() -> None:
             ui.notify(str(exc), type='negative')
 
     async def connect_live() -> None:
+        if netguard.is_offline():
+            ui.notify('Offline mode is on. Turn it off in Settings > Network first.', type='warning')
+            return
         if not guard('owner') or not consent.value:
             ui.notify('Please give consent first.', type='warning')
             return
@@ -721,6 +741,94 @@ def _banks_tab() -> None:
                 ui.navigate.reload()
             ui.button('Sync', on_click=sync).props('flat dense')
             ui.button('Disconnect', on_click=disconnect).props('flat dense color=red')
+
+
+def _network_tab() -> None:
+    offline = netguard.is_offline()
+    with ui.card().classes(f'w-full p-4 {"bg-green-50" if offline else "bg-orange-50"}').props('flat bordered'):
+        with ui.row().classes('items-center gap-3 no-wrap'):
+            ui.icon('wifi_off' if offline else 'wifi', color='green-8' if offline else 'orange-9').classes('text-3xl')
+            with ui.column().classes('gap-0'):
+                ui.label('Offline mode is ON' if offline else 'Offline mode is OFF').classes('text-lg font-semibold')
+                ui.label('This app cannot connect to anything outside this computer.' if offline else
+                         'Online features (if you enabled them) can use the internet.').classes('text-sm')
+    if netguard.is_forced():
+        ui.label('Offline mode is forced on for this run (the --offline option or FINANCE_APP_OFFLINE), so it cannot be '
+                 'changed here.').classes('text-sm text-gray-700')
+    elif offline:
+        ui.button('Turn offline mode off…', icon='wifi', on_click=lambda: _confirm_online()).props('outline color=orange-9')
+    else:
+        ui.button('Turn offline mode on', icon='wifi_off', on_click=lambda: _set_offline(True)).props('color=green-7')
+    if not netguard.is_installed():
+        ui.label('Note: the network guard is not active in this session (development run), so this setting is not '
+                 'being enforced.').classes('text-sm text-red-700')
+    ui.markdown(
+        '**What offline mode stops.** Every connection the app could make outside this computer, over wifi, ethernet, '
+        'cellular or any other route, is refused inside the app before anything is sent. That includes DNS lookups '
+        '(not even the name of a server leaves), Bluetooth and raw network sockets. The only thing it allows is the '
+        'app talking to its own window on this computer.\n\n'
+        '**What that disables.** Only two optional features ever use the internet: the Claude advisor and bank '
+        'connections. The rest of the app (importing files, budgets, reports, forecasts, the local advisor) works '
+        'fully offline. The app has no update checks, analytics or other background connections.\n\n'
+        '**It fails safe.** The app starts offline, is always offline on the sign-in screen and while locked, and '
+        'only an owner, after signing in, can turn it off. Your choice is remembered for your next sign-in. The window '
+        'itself is also restricted to loading content from this computer.\n\n'
+        '**Limits.** This is a guard built into the app, not an operating-system firewall. For a guarantee that does '
+        'not depend on the app, also block it in your system firewall (Little Snitch or LuLu on Mac, Windows Defender '
+        'Firewall on Windows).').classes('text-sm mt-2')
+    if offline and netguard.is_installed():
+        ui.label('Check that it works').classes('font-semibold mt-3')
+        ui.label('Tries four ways of reaching the internet. Each should be stopped before anything is sent.'
+                 ).classes('text-sm text-gray-600')
+        results = ui.column().classes('gap-1')
+
+        def run_test() -> None:
+            results.clear()
+            outcome = netguard.self_test()
+            with results:
+                for label, blocked in outcome:
+                    with ui.row().classes('items-center gap-2 no-wrap'):
+                        ui.icon('check_circle' if blocked else 'error', color='green' if blocked else 'red')
+                        ui.label(f'{label}: ' + ('blocked' if blocked else 'NOT BLOCKED')).classes('text-sm')
+        ui.button('Run the check', icon='verified', on_click=run_test).props('outline')
+    ui.label('Blocked attempts since the app started').classes('font-semibold mt-3')
+    recent = netguard.recent_blocked()
+    if recent:
+        ui.label(f'{netguard.blocked_total()} attempt(s) were blocked (most recent shown). Something tried to reach the '
+                 'internet; none of it got out.').classes('text-sm')
+        table([('when', 'When'), ('target', 'Tried to reach')],
+              [{'id': i, 'when': datetime.fromtimestamp(t).strftime('%b %d, %H:%M:%S'), 'target': target}
+               for i, (t, target) in enumerate(reversed(recent))], row_key='id', pagination=10)
+    else:
+        ui.label('None. Nothing has tried to connect.').classes('text-sm text-gray-600')
+
+
+def _set_offline(flag: bool) -> None:
+    if not guard('owner'):
+        return
+    state.store.set_setting('offline_mode', flag)
+    state.apply_offline_setting()
+    ui.notify('Offline mode ' + ('is on.' if flag else 'is off.'), type='positive' if flag else 'warning')
+    ui.navigate.reload()
+
+
+def _confirm_online() -> None:
+    if not guard('owner'):
+        return
+    with ui.dialog() as dialog, ui.card().classes('w-[560px]'):
+        ui.label('Allow this app to use the internet?').classes('text-lg font-semibold')
+        ui.markdown(
+            'Turning offline mode off lets two optional features connect while you are signed in:\n\n'
+            '- **Claude advisor** (Settings > AI advisor), only if you enabled it and gave consent. It sends your '
+            'question and summarized figures to Anthropic, never account numbers or your files.\n'
+            '- **Bank connections** (Settings > Bank connections), only with your own Plaid keys and consent.\n\n'
+            'Nothing else in the app connects. The app stays offline on the sign-in screen and whenever it is locked, '
+            'and you can turn offline mode back on here at any time.'
+            ).classes('text-sm')
+        with ui.row().classes('justify-end w-full'):
+            ui.button('Keep offline', on_click=dialog.close).props('color=green-7')
+            ui.button('Turn offline mode off', on_click=lambda: (dialog.close(), _set_offline(False))).props('flat color=orange-9')
+    dialog.open()
 
 
 # --------------------------------------------------------------------------- audit

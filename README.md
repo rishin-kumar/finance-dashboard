@@ -52,6 +52,7 @@ python3 -m venv .venv
 
 | Option | What it does |
 |---|---|
+| `--offline` | Locks offline mode on: the app can never connect to anything, and the setting cannot be changed in the app. |
 | `--demo` | Uses a made-up sample household in `./DemoData`. Sign in as **demo** / **Demo-Password-2026!** |
 | `--reset-demo` | Rebuilds the demo data from scratch (use with `--demo`). |
 | `--data-dir PATH` | Keeps your inbox and vault in another folder (for example an encrypted external drive). |
@@ -113,16 +114,27 @@ The **Claude advisor** is optional and off by default. Turn it on in *Settings �
 ant auth login        # recommended; or set ANTHROPIC_API_KEY, or paste a key in Settings → AI advisor
 ```
 
-## 6. Security
+## 6. Offline mode (on by default)
+
+The app starts **offline** and stays offline until an owner turns it off. While it is on, the app cannot connect to anything outside your computer: not over wifi, ethernet, cellular or any other route, and not even a DNS lookup. The only traffic it allows is the app talking to its own window.
+
+- **What stops working:** only the two optional online features, the Claude advisor and bank connections. Importing files, budgets, forecasts, reports and the local advisor all work offline. The app has no update checks, analytics or other background connections.
+- **Fails safe:** it is offline before you sign in, on the sign-in screen, and whenever the app is locked. After you sign in it follows your choice in **Settings → Network**, where an owner can turn it off (with a confirmation) or back on.
+- **Check it:** *Settings → Network → Run the check* tries four ways of reaching the internet and shows that each was stopped before anything was sent. The page also lists anything that tried to connect, including content the window refused to load. The top bar shows an **OFFLINE** or **ONLINE** badge.
+- **Lock it on:** start the app with `--offline` (or set `FINANCE_APP_OFFLINE=1`) and the setting cannot be changed in the app at all.
+- **Limits:** this is a guard built into the app, not an operating-system firewall. For a guarantee that does not rely on the app, also block it in your system firewall (Little Snitch or LuLu on Mac, Windows Defender Firewall on Windows).
+
+## 7. Security
 
 - The database and archived statements are encrypted with AES-256-GCM. Your password unlocks the key through scrypt.
-- There are no cloud servers. The UI is served only to this computer (127.0.0.1) and rejects requests from anything else.
+- There are no cloud servers. The UI is served only to this computer (127.0.0.1) and rejects requests from anything else. Offline mode (above) goes further and blocks every outside connection.
+
 - Each person can have their own sign-in as an **owner**, **editor** or **viewer**, with optional two-factor codes from an authenticator app.
 - The app locks automatically after idle time (10 minutes by default) and every change is recorded in the audit log.
 - An encrypted backup is made after every import. Copy `.vault/` (including `vault.json`) to an external drive for disaster recovery.
 - Retention settings can delete old transactions and statements, and you can export or erase all your data at any time.
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -134,7 +146,7 @@ ant auth login        # recommended; or set ANTHROPIC_API_KEY, or paste a key in
 | Want to start over | Use *Reports & export → Erase all financial data*, or delete the `FinanceData` folder (this destroys everything). |
 | The app (Mac/Windows download) doesn't start | Look at `app.log` in the folder named under *Your data folder* above. |
 
-## 8. Development
+## 9. Development
 
 ```bash
 .venv/bin/python -m pytest -q      # engines, import, encryption, advisor and every page (simulated UI)

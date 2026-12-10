@@ -29,6 +29,7 @@ import json
 import re
 from dataclasses import dataclass, field
 
+from .. import netguard
 from ..services.analytics import Analytics
 from .local_advisor import DISCLAIMER
 from .tools import AdvisorTools
@@ -104,6 +105,9 @@ class ClaudeAdvisor:
 
     def ask(self, question: str) -> ClaudeReply:
         import anthropic
+        if netguard.is_offline():
+            return ClaudeReply('Offline mode is on, so the Claude advisor cannot connect. Use the local advisor, or turn '
+                               'offline mode off in Settings > Network.', [], error='offline')
         self.messages.append({'role': 'user', 'content': scrub(question)})
         calls: list[dict] = []
         used_fallback = False

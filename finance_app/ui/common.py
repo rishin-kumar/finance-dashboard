@@ -22,6 +22,7 @@ from typing import Any, Callable
 
 from nicegui import run, ui
 
+from .. import netguard
 from ..engine.budget import month_label
 from ..services.analytics import Analytics
 from .state import state
@@ -265,6 +266,14 @@ def frame(title: str, current: str):
         ui.label('Finance Command Center').classes('text-lg font-semibold')
         if state.demo:
             ui.badge('DEMO DATA', color='orange').classes('ml-2')
+        if netguard.is_offline():
+            ui.badge('OFFLINE', color='green-7').classes('ml-2 cursor-pointer').tooltip(
+                'Offline mode is on: this app cannot connect to anything outside this computer.').on(
+                'click', lambda: ui.navigate.to('/settings?tab=network'))
+        else:
+            ui.badge('ONLINE', color='orange-9').classes('ml-2 cursor-pointer').tooltip(
+                'Offline mode is off: the Claude advisor and bank connections can use the internet if enabled.').on(
+                'click', lambda: ui.navigate.to('/settings?tab=network'))
         ui.space()
         ui.label(f'{state.store.username} · {state.role}').classes('text-sm text-gray-500') if state.store else None
         ui.button(icon='help_outline', on_click=lambda: ui.navigate.to('/?tour=1')).props('flat round dense').tooltip(

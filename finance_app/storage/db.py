@@ -163,6 +163,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     'plaid_env': 'sandbox',
     'plaid_client_id': '',
     'cash_withdrawals_are_spending': True,
+    'offline_mode': True,                  # no network at all (finance_app/netguard.py); the owner can turn it off
 }
 
 

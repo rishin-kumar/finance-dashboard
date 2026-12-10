@@ -31,6 +31,7 @@ from datetime import date, datetime
 
 import httpx2
 
+from .. import netguard
 from ..storage.db import Store
 from .common import ParsedStatement, ParsedTxn
 from .scanner import reconcile_transfers, store_statement
@@ -57,7 +58,10 @@ class PlaidClient:
 
     def _post(self, path: str, body: dict) -> dict:
         try:
+            netguard.require_online('Bank connections')
             response = httpx2.post(self.base + path, json={**self.auth, **body}, timeout=30)  # TLS (encryption in transit)
+        except netguard.OfflineModeError as exc:
+            raise PlaidError(str(exc)) from exc
         except httpx2.HTTPError as exc:
             raise PlaidError(f'Could not reach Plaid: {exc}') from exc
         data = response.json() if response.content else {}

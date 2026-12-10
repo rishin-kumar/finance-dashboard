@@ -19,6 +19,7 @@ from nicegui import ui
 
 from ..advisor.claude_advisor import ClaudeAdvisor
 from ..advisor.local_advisor import LocalAdvisor
+from .. import netguard
 from ..engine.budget import month_label
 from ..services import insights
 from ..services.analytics import Analytics
@@ -146,13 +147,15 @@ SUGGESTIONS = ['Am I spending more than I should?', 'Which expense category incr
 
 @app_page('/advisor', 'Advisor')
 def advisor_page(a: Analytics) -> None:
-    ai_enabled = bool(state.store.get_setting('ai_enabled'))
+    offline = netguard.is_offline()
+    ai_enabled = bool(state.store.get_setting('ai_enabled')) and not offline
     with ui.row().classes('items-center gap-3 w-full'):
         mode = ui.toggle({'local': 'Local advisor (offline)', 'claude': 'Claude advisor'},
                          value='claude' if ai_enabled else 'local')
         if not ai_enabled:
             mode.disable()
-            ui.label('The Claude advisor is off. Turn it on in Settings > AI advisor (requires your consent).'
+            ui.label('Offline mode is on, so only the local advisor is available (Settings > Network).' if offline
+                     else 'The Claude advisor is off. Turn it on in Settings > AI advisor (requires your consent).'
                      ).classes('text-xs text-gray-500')
         ui.space()
         ui.button('New conversation', icon='refresh', on_click=lambda: _reset_chat()).props('flat')

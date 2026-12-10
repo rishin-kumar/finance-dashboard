@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Finance Command Center</string>
+	<key>CFBundleExecutable</key>
+	<string>Finance Command Center</string>
+	<key>CFBundleIconFile</key>
+	<string>generated-18be915b35442a74cdd4f0a9e19310ca49aec886ab6f540adb97a7104c8709f4.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.financecommandcenter.desktop</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Finance Command Center</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.0.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

@@ -9,7 +9,7 @@ a = Analysis(
     ['/Users/rishinkumar/Documents/Programming/Finance App /main.py'],
     pathex=[],
     binaries=[],
-    datas=[('/Users/rishinkumar/Documents/Programming/Finance App /.venv/lib/python3.14/site-packages/nicegui', 'nicegui')],
+    datas=[('/Users/rishinkumar/Documents/Programming/Finance App /.venv/lib/python3.14/site-packages/nicegui', 'nicegui'), ('/Users/rishinkumar/Documents/Programming/Finance App /LICENSE', '.'), ('/Users/rishinkumar/Documents/Programming/Finance App /NOTICE', '.')],
     hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},

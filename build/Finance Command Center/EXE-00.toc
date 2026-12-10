@@ -72,7 +72,7 @@
  [],
  False,
  False,
- 1796931415,
+ 1796932156,
  [('runw',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PyInstaller/bootloader/Darwin-64bit/runw',

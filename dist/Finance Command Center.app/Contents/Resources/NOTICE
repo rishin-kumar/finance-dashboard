@@ -1,0 +1,8 @@
+Finance Command Center
+Copyright 2026 Rishin Kumar
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The packaged desktop apps also include third-party open-source components
+(including Python, NiceGUI, pywebview, cryptography, pdfplumber, pypdfium2,
+openpyxl, NumPy, fpdf2 and the Anthropic SDK), each under its own license.

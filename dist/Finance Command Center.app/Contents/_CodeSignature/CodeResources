@@ -4,6 +4,14 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Resources/LICENSE</key>
+		<data>
+		K4uBUimqimHkg/tLoFiLi2xJGJA=
+		</data>
+		<key>Resources/NOTICE</key>
+		<data>
+		dI4vlGC5/GywfC2dcxamUl8h2Gw=
+		</data>
 		<key>Resources/aiohttp-3.14.5.dist-info/INSTALLER</key>
 		<data>
 		rV3TPfqBqRUXGC9FOHnMBWqfEjA=
@@ -62,7 +70,7 @@
 		</data>
 		<key>Resources/base_library.zip</key>
 		<data>
-		Gway0fAPJTHL6WVJ4gbTtPZAdmA=
+		B4WjZr3H4yxT34X/IUMJGY6wXU8=
 		</data>
 		<key>Resources/click-8.5.1.dist-info/INSTALLER</key>
 		<data>
@@ -5017,6 +5025,16 @@
 			<key>requirement</key>
 			<string>cdhash H"6c795e56ee512552614cc405967783aef5646b09"</string>
 		</dict>
+		<key>Frameworks/LICENSE</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Resources/LICENSE</string>
+		</dict>
+		<key>Frameworks/NOTICE</key>
+		<dict>
+			<key>symlink</key>
+			<string>../Resources/NOTICE</string>
+		</dict>
 		<key>Frameworks/PIL/.dylibs</key>
 		<dict>
 			<key>symlink</key>
@@ -6390,6 +6408,20 @@
 			<key>symlink</key>
 			<string>../Frameworks/Foundation</string>
 		</dict>
+		<key>Resources/LICENSE</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=
+			</data>
+		</dict>
+		<key>Resources/NOTICE</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nVbiTbG5DZLbLWv8TgZPSimVyVe66+tG50H2u6k7Eq4=
+			</data>
+		</dict>
 		<key>Resources/PIL</key>
 		<dict>
 			<key>symlink</key>
@@ -6522,7 +6554,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			pEAs0hKm4XfeVNgcNQCEZmVdvAJoNi48mRkZ47MI46w=
+			t7Dp5q3bc/hQoEwXJZdw2oek6gtMGa60xyKLL3gEbCM=
 			</data>
 		</dict>
 		<key>Resources/charset_normalizer</key>

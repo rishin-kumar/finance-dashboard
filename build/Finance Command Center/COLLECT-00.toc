@@ -26,6 +26,12 @@
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/Foundation/_inlines.cpython-314-darwin.so',
    'EXTENSION'),
+  ('LICENSE',
+   '/Users/rishinkumar/Documents/Programming/Finance App /LICENSE',
+   'DATA'),
+  ('NOTICE',
+   '/Users/rishinkumar/Documents/Programming/Finance App /NOTICE',
+   'DATA'),
   ('PIL/.dylibs/libXau.6.dylib',
    '/Users/rishinkumar/Documents/Programming/Finance App '
    '/.venv/lib/python3.14/site-packages/PIL/.dylibs/libXau.6.dylib',

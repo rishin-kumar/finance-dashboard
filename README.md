@@ -166,3 +166,9 @@ On Windows, run `.venv\Scripts\python packaging\build.py` to get `dist\Finance C
 To build all three (Apple silicon Mac, Intel Mac, Windows) without owning each machine, use the GitHub Actions workflow `.github/workflows/build-apps.yml`. Start it from the repository's *Actions* tab and download the apps from the run's *Artifacts*. Pushing a tag such as `v1.0.0` attaches them to a GitHub Release.
 
 Tesseract (OCR for scanned PDFs) is not bundled. The app works without it, and text PDFs, CSV, Excel, OFX and QIF are unaffected.
+
+## License
+
+Copyright 2026 Rishin Kumar. Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).
+
+The packaged apps include third-party open-source libraries, each under its own license.

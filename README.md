@@ -6,7 +6,25 @@ Everything stays on your computer. Your data is stored in an encrypted vault (AE
 
 ---
 
-## 1. Install (one time)
+## Quick start: the app (no terminal needed)
+
+Download the file for your computer, then double-click it.
+
+| Computer | File | Start it |
+|---|---|---|
+| Mac with Apple silicon (M1 or later) | `Finance-Command-Center-macOS-apple-silicon.zip` | Double-click the zip, drag **Finance Command Center** into *Applications*, then open it. |
+| Intel Mac | `Finance-Command-Center-macOS-intel.zip` | Same as above. |
+| Windows 10/11 | `Finance Command Center.exe` | Double-click it. Startup takes a few seconds while it unpacks. |
+
+**First launch.** The app is not signed with a paid Apple or Microsoft developer certificate, so the system warns you once.
+- **Mac:** if you see *"cannot be opened because the developer cannot be verified"*, open *System Settings → Privacy & Security*, scroll down and click **Open Anyway**. Alternatively, right-click the app and choose **Open**.
+- **Windows:** if SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway**.
+
+**Your data folder.** The app keeps your inbox and encrypted vault in **Documents/Finance Command Center/FinanceData**. Drop statements into its `Inbox` folders. The *Open inbox folder* button in the app takes you there. Session files and a log (`app.log`) are kept in *~/Library/Application Support/Finance Command Center* on Mac, or *%APPDATA%\Finance Command Center* on Windows.
+
+The rest of this guide applies to the app as well, starting at *section 3*. Sections 1 and 2 cover running it from source instead.
+
+## 1. Install from source (one time)
 
 You need **Python 3.12 or newer** (3.14 recommended) and [uv](https://docs.astral.sh/uv/) (or plain `pip`).
 
@@ -25,7 +43,7 @@ python3 -m venv .venv
 
 **Optional:** install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) if you want to read *scanned* (image-only) PDF statements. On macOS: `brew install tesseract`. PDFs that contain real text, which is most bank downloads, work without it.
 
-## 2. Run
+## 2. Run from source
 
 ```bash
 .venv/bin/python main.py            # your own data, kept in ./FinanceData
@@ -64,6 +82,10 @@ FinanceData/
 3. Press **Scan inbox** on the *Import & inbox* page. By default the app also scans automatically when you sign in.
 
 Rescanning is safe. Files already imported are skipped, overlapping statements are de-duplicated, and transfers between your own accounts (such as card payments) are matched so they are never counted as spending. Each statement is checked against its opening and closing balance, and any mismatch is flagged.
+
+**Edited a file?** Keep the same name and folder, then scan again. The new version replaces the old one, so deleted or changed rows are updated too. To rebuild everything from your files, for example after deleting several files, use **Rescan all files** on *Import & inbox*. A backup is made first, and category changes you made by hand are kept.
+
+**Where does a number come from?** Click a figure, a budget row or a chart column (double-click a cash-flow column) to see the transactions behind it. Each transaction links to its file and the exact row or page. The *Data sources* page lists every imported file and what it provided.
 
 If a transaction lands in the wrong category, fix it once on the *Transactions* page. The app learns the merchant and applies the fix to the rest.
 
@@ -110,6 +132,7 @@ ant auth login        # recommended; or set ANTHROPIC_API_KEY, or paste a key in
 | A statement shows "Reconciled: NO" | The file may be missing pages or transactions. Open *Import & inbox → Statement reconciliation* for the difference. |
 | Forgot your password | On the sign-in screen choose **Forgot your password? Use your recovery key**. |
 | Want to start over | Use *Reports & export → Erase all financial data*, or delete the `FinanceData` folder (this destroys everything). |
+| The app (Mac/Windows download) doesn't start | Look at `app.log` in the folder named under *Your data folder* above. |
 
 ## 8. Development
 
@@ -128,3 +151,18 @@ The project is laid out as follows:
 - `finance_app/ui/` holds the NiceGUI pages.
 
 Tests and the demo use only fictional data.
+
+### Building the Mac and Windows apps
+
+PyInstaller packages the app. It cannot cross-compile, so each operating system builds its own app.
+
+```bash
+uv pip install --python .venv/bin/python -r packaging/requirements-build.txt
+.venv/bin/python packaging/build.py     # on a Mac: dist/Finance Command Center.app + a zip to share
+```
+
+On Windows, run `.venv\Scripts\python packaging\build.py` to get `dist\Finance Command Center.exe`.
+
+To build all three (Apple silicon Mac, Intel Mac, Windows) without owning each machine, use the GitHub Actions workflow `.github/workflows/build-apps.yml`. Start it from the repository's *Actions* tab and download the apps from the run's *Artifacts*. Pushing a tag such as `v1.0.0` attaches them to a GitHub Release.
+
+Tesseract (OCR for scanned PDFs) is not bundled. The app works without it, and text PDFs, CSV, Excel, OFX and QIF are unaffected.

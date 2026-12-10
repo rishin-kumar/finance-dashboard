@@ -6,24 +6,40 @@
 """
 from __future__ import annotations
 
-import argparse
-import logging
-import secrets
-import shutil
+import multiprocessing
+import os
 import sys
-from datetime import date
 
-from nicegui import app, ui
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.responses import PlainTextResponse
+from finance_app.config import APP_NAME, DEMO_DATA_DIR, FROZEN, app_support_dir
 
-from finance_app import __version__
-from finance_app.config import PROJECT_ROOT, DataPaths, resolve_data_dir
-from finance_app.storage.vault import Vault
-from finance_app.ui import register_pages
-from finance_app.ui.state import state
+if FROZEN:
+    # Packaged app: NiceGUI reads its storage path at import time, and the working
+    # directory of a double-clicked app is not writable, so set it first.
+    os.environ.setdefault('NICEGUI_STORAGE_PATH', str(app_support_dir() / 'session'))
+    # A windowed app has no console: send output to a log file instead of nowhere
+    # (some libraries crash writing to a missing stdout/stderr).
+    if sys.stdout is None or sys.stderr is None or not sys.stdout.isatty():
+        _log = open(app_support_dir() / 'app.log', 'a', buffering=1, encoding='utf-8')
+        sys.stdout = sys.stdout if sys.stdout is not None and sys.stdout.isatty() else _log
+        sys.stderr = sys.stderr if sys.stderr is not None and sys.stderr.isatty() else _log
 
-DEMO_DIR = PROJECT_ROOT / 'DemoData'
+import argparse  # noqa: E402
+import logging  # noqa: E402
+import secrets  # noqa: E402
+import shutil  # noqa: E402
+from datetime import date  # noqa: E402
+
+from nicegui import app, ui  # noqa: E402
+from starlette.middleware.base import BaseHTTPMiddleware  # noqa: E402
+from starlette.responses import PlainTextResponse  # noqa: E402
+
+from finance_app import __version__  # noqa: E402
+from finance_app.config import DataPaths, resolve_data_dir  # noqa: E402
+from finance_app.storage.vault import Vault  # noqa: E402
+from finance_app.ui import register_pages  # noqa: E402
+from finance_app.ui.state import state  # noqa: E402
+
+DEMO_DIR = DEMO_DATA_DIR
 ALLOWED_HOSTS = {'127.0.0.1', 'localhost'}
 
 
@@ -58,8 +74,8 @@ def prepare_demo(reset: bool) -> DataPaths:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description='Finance Command Center')
-    parser.add_argument('--data-dir', help='Folder for your inbox and encrypted vault (default: ./FinanceData)')
-    parser.add_argument('--demo', action='store_true', help='Run with a fictional demo household (./DemoData)')
+    parser.add_argument('--data-dir', help=f'Folder for your inbox and encrypted vault (default: {resolve_data_dir().root})')
+    parser.add_argument('--demo', action='store_true', help=f'Run with a fictional demo household ({DEMO_DIR})')
     parser.add_argument('--reset-demo', action='store_true', help='Recreate the demo data from scratch')
     parser.add_argument('--browser', action='store_true',
                         help='Troubleshooting only: open in a browser tab instead of a desktop window')
@@ -84,7 +100,7 @@ def main() -> None:
 
     print(f'Finance Command Center {__version__}: data folder {paths.root}')
     run_args = dict(
-        title='Finance Command Center', host='127.0.0.1', port=args.port, reload=False, show_welcome_message=False,
+        title=APP_NAME, host='127.0.0.1', port=args.port, reload=False, show_welcome_message=False,
         storage_secret=secrets.token_urlsafe(32),   # new each launch: earlier sessions are void after a restart
         favicon='💹', dark=False,
     )
@@ -98,6 +114,7 @@ def main() -> None:
 
 
 if __name__ == '__main__':
+    multiprocessing.freeze_support()  # the packaged app starts its window in a child process
     if sys.version_info < (3, 12):
         sys.exit('Python 3.12+ is required (the project uses 3.14).')
     main()

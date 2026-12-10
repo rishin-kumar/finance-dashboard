@@ -21,7 +21,7 @@ PAGES = {
     '/networth': 'Net worth', '/investments': 'Asset allocation', '/retirement': 'Projection', '/whatif': 'What-if',
     '/goals': 'Goals', '/tax': 'Tax', '/protection': 'Emergency fund', '/review': 'Annual review', '/plan': 'Your action plan',
     '/alerts': 'Alerts', '/advisor': 'Advisor', '/import': 'Your inbox', '/reports': 'Excel workbook',
-    '/settings': 'Profile', '/audit': 'Audit log',
+    '/settings': 'Profile', '/audit': 'Audit log', '/sources': 'Imported files',
 }
 
 
@@ -86,3 +86,10 @@ async def test_advisor_answers_locally(user: User):
     user.find(marker='question').type('What is my current net worth?')
     user.find(marker='send').click()
     await user.should_see('Your net worth', retries=100)
+
+
+async def test_budget_months_are_readable_and_newest_first(user: User):
+    await sign_in(user)
+    await user.open('/budget')
+    await user.should_see('Dec 2026', retries=60)  # current month, shown as "Dec 2026" rather than "2026-12"
+    await user.should_not_see('Something went wrong')

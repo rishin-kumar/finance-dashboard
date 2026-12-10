@@ -7,11 +7,34 @@ archives them (encrypted) inside ``.vault``.
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+APP_NAME = 'Finance Command Center'
+# True inside the packaged app (PyInstaller). Its code folder is read-only (or a
+# temporary folder that is deleted on exit), so data must live elsewhere.
+FROZEN = bool(getattr(sys, 'frozen', False))
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DATA_DIR = PROJECT_ROOT / 'FinanceData'
+# Run from source: data next to the code. Packaged app: a visible folder in
+# Documents, so users can find the inbox and drop statements into it.
+APP_HOME = Path.home() / 'Documents' / APP_NAME if FROZEN else PROJECT_ROOT
+DEFAULT_DATA_DIR = APP_HOME / 'FinanceData'
+DEMO_DATA_DIR = Path(os.environ['FINANCE_APP_DEMO_DIR']).expanduser() if os.environ.get('FINANCE_APP_DEMO_DIR') \
+    else APP_HOME / 'DemoData'
+
+
+def app_support_dir() -> Path:
+    """Per-user folder for app internals (window session files, logs), not user data."""
+    if sys.platform == 'darwin':
+        base = Path.home() / 'Library' / 'Application Support'
+    elif os.name == 'nt':
+        base = Path(os.environ.get('APPDATA') or Path.home() / 'AppData' / 'Roaming')
+    else:
+        base = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local' / 'share')
+    folder = base / APP_NAME
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
 
 # Inbox sub-folders. The folder a file sits in is a *hint* for the account
 # type; parsers still auto-detect institution and account from the content.

@@ -1,0 +1,224 @@
+# Demo household (fictional)
+profile:
+  household_name: The Demo Household
+  marital_status: married
+  filing_status: married_joint
+  state: CO
+  city: Boulder
+  risk_tolerance: moderate
+  income_variability: stable
+  lifestyle_current: comfortable
+  retirement_lifestyle: similar
+  retirement_expense_pct: 85
+  retirement_state: CO
+  extra_retirement_travel: 8000
+  savings_target_pct: 20
+  objectives:
+    short_term: Fully fund the emergency fund; Japan trip
+    medium_term: Kitchen remodel; college savings
+    long_term: Retire at 62 with the same lifestyle
+  members:
+  - name: Alex
+    relationship: self
+    date_of_birth: '1984-06-15'
+    employer: Acme Corp
+    occupation: Engineer
+    gross_salary: 165000
+    net_salary: 108000
+    salary_growth_pct: 3
+    annual_bonus: 15000
+    retirement_age: 62
+    life_expectancy: 90
+    ss_monthly_at_fra: 3350
+    ss_claim_age: 67
+    contrib_pct: 8
+    employer_match_pct: 50
+    employer_match_limit_pct: 6
+    ira_annual: 0
+    hsa_annual: 0
+  - name: Sam
+    relationship: spouse
+    date_of_birth: '1986-02-20'
+    employer: Globex Inc
+    occupation: Designer
+    gross_salary: 98000
+    net_salary: 68000
+    salary_growth_pct: 3
+    retirement_age: 62
+    life_expectancy: 93
+    ss_monthly_at_fra: 2450
+    ss_claim_age: 67
+    contrib_pct: 3
+    employer_match_pct: 100
+    employer_match_limit_pct: 4
+  - name: Riley
+    relationship: child
+    date_of_birth: '2016-09-01'
+accounts:
+- name: Northwind Savings
+  type: savings
+  last4: '7710'
+  balance: 29300
+  as_of: '2026-12-10'
+- name: Primary Home
+  type: real_estate
+  value: 640000
+  as_of: '2026-12-10'
+  history:
+  - date: '2024-01-01'
+    value: 598000
+  - date: '2025-01-01'
+    value: 618000
+- name: Hometown Mortgage
+  type: mortgage
+  balance: 352000
+  interest_rate: 6.1
+  monthly_payment: 2850
+  as_of: '2026-12-10'
+  history:
+  - date: '2024-01-01'
+    balance: 371000
+  - date: '2025-01-01'
+    balance: 362000
+- name: Family SUV
+  type: vehicle
+  value: 24000
+  as_of: '2026-12-10'
+- name: Horizon Auto Loan
+  type: auto_loan
+  balance: 14500
+  interest_rate: 5.9
+  monthly_payment: 520
+  as_of: '2026-12-10'
+- name: Brokerage
+  type: brokerage
+  last4: '9902'
+  history:
+  - date: '2024-01-01'
+    value: 128000
+  - date: '2025-01-01'
+    value: 151000
+- name: Acme 401(k)
+  type: 401k
+  last4: '5566'
+  owner: Alex
+  employer_match_pct: 50
+  employer_match_limit_pct: 6
+  history:
+  - date: '2024-01-01'
+    value: 318000
+  - date: '2025-01-01'
+    value: 371000
+- name: Sam Roth IRA
+  type: roth_ira
+  owner: Sam
+  balance: 58000
+  as_of: '2026-12-10'
+- name: Globex 401(k)
+  type: 401k
+  owner: Sam
+  balance: 96000
+  as_of: '2026-12-10'
+- name: Family HSA
+  type: hsa
+  balance: 12400
+  as_of: '2026-12-10'
+- name: Riley 529 Plan
+  type: '529'
+  balance: 28000
+  as_of: '2026-12-10'
+budgets:
+  default:
+    Food and Dining > Groceries: 900
+    Food and Dining > Restaurants: 250
+    Food and Dining > Takeout and delivery: 100
+    Food and Dining > Coffee and beverages: 45
+    Transportation > Fuel: 180
+    Family and Lifestyle > Subscriptions: 95
+    Family and Lifestyle > Entertainment: 100
+    Family and Lifestyle > Travel and vacations: 300
+    Housing > Utilities: 400
+    Housing > Mortgage or rent: 2850
+    Transportation > Car payments: 520
+    Family and Lifestyle > Education and tuition: 1450
+    Family and Lifestyle > Shopping: 450
+    Healthcare > Prescriptions: 40
+goals:
+- name: Emergency fund
+  type: emergency_fund
+  target: 45000
+  current: 29300
+  target_date: '2027-12-31'
+  monthly_contribution: 900
+  priority: 1
+- name: Riley college fund
+  type: education
+  target: 95000
+  current: 28000
+  target_date: '2034-08-01'
+  monthly_contribution: 450
+  priority: 2
+- name: Kitchen remodel
+  type: property
+  target: 40000
+  current: 6000
+  target_date: '2029-06-01'
+  monthly_contribution: 800
+  priority: 3
+- name: Japan trip
+  type: travel
+  target: 12000
+  current: 5200
+  target_date: '2027-10-01'
+  monthly_contribution: 700
+  priority: 3
+insurance:
+- type: health
+  provider: Employer plan (Acme)
+  insured: Family
+  premium: 4200
+  premium_frequency: annual
+- type: life
+  provider: Term Life Co
+  insured: Alex
+  coverage: 1000000
+  premium: 690
+  beneficiaries:
+  - Sam
+  renewal_date: '2027-05-01'
+- type: life
+  provider: Term Life Co
+  insured: Sam
+  coverage: 500000
+  premium: 410
+  beneficiaries:
+  - Alex
+- type: homeowners
+  provider: Hearth Mutual
+  insured: Primary Home
+  coverage: 600000
+  premium: 1850
+  renewal_date: '2027-01-05'
+- type: auto
+  provider: Safeguard Auto
+  insured: Family SUV
+  premium: 1560
+  renewal_date: '2027-04-10'
+estate:
+- item: Will
+  status: complete
+  last_reviewed: '2021-03-01'
+  location: Fire safe
+- item: 'Beneficiary designations: retirement accounts'
+  status: complete
+  last_reviewed: '2025-02-10'
+- item: 'Beneficiary designations: life insurance'
+  status: complete
+  last_reviewed: '2025-02-10'
+- item: Guardianship for minor children
+  status: complete
+  last_reviewed: '2021-03-01'
+- item: Financial power of attorney
+  status: missing
+- item: Healthcare power of attorney
+  status: in_progress

@@ -1,0 +1,12 @@
+[project]
+name = "finance-command-center"
+version = "1.0.0"
+description = "Personal finance command center: a private desktop dashboard for budgeting, net worth, investments and retirement planning."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+main_file = ""
+filterwarnings = ["ignore::DeprecationWarning"]

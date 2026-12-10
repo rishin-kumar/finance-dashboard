@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+.claude
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+CLAUDE.md
+feature_request.md

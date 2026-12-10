@@ -1,0 +1,21 @@
+# Desktop UI (native window via pywebview)
+nicegui>=4.1,<5
+pywebview>=6.2
+# Encryption, MFA
+cryptography>=46
+pyotp>=2.9
+qrcode[pil]>=8.0
+# Statement parsing
+pdfplumber>=0.11
+pypdfium2>=4.30
+openpyxl>=3.1
+pyyaml>=6.0
+# Calculations and reports
+numpy>=2.3
+fpdf2>=2.8
+# Optional AI advisor and bank connections
+anthropic>=2.19
+httpx2>=2.18
+# Tests
+pytest>=9.0
+pytest-asyncio>=1.2

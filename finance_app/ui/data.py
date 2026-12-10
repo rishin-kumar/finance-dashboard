@@ -11,7 +11,7 @@ from nicegui import run, ui
 
 from ..engine.assumptions import DEFAULT_ASSUMPTIONS, merged
 from ..ingest import plaid
-from ..ingest.scanner import inbox_files, scan_inbox
+from ..ingest.scanner import inbox_files, rescan_all, scan_inbox
 from ..services import insights, reports
 from ..services.analytics import Analytics
 from ..services.profile import MEMBER_DEFAULTS, normalized
@@ -32,25 +32,29 @@ def import_page(a: Analytics) -> None:
                  'Loans, Manual Data), then scan. Supported: PDF (scanned PDFs via OCR), CSV, Excel (.xlsx), OFX, QFX, '
                  'QIF, and YAML/JSON/CSV in Manual Data.').classes('text-sm text-gray-600')
         pending = inbox_files(paths)
-        ui.label(f'{len(pending)} file(s) in the inbox; files already imported are skipped automatically.').classes('text-sm')
+        ui.label(f'{len(pending)} file(s) in the inbox. Files already imported are skipped; a file you edited (same '
+                 'name and folder, new content) replaces its earlier version, so removed or changed rows are updated '
+                 'too.').classes('text-sm')
         with ui.row().classes('gap-2'):
             scan_button = ui.button('Scan inbox', icon='sync')
+            rescan_button = ui.button('Rescan all files…', icon='restart_alt').props('outline')
             ui.button('Open inbox folder', icon='folder_open', on_click=lambda: open_folder(paths.inbox)).props('outline')
             ui.button('Open Templates', icon='description', on_click=lambda: open_folder(paths.templates)).props('flat')
         results = ui.column().classes('w-full gap-1')
 
-    async def scan() -> None:
-        if not guard('editor'):
-            return
-        scan_button.props('loading')
+    async def run_scan(fn, button) -> None:
+        button.props('loading')
         progress = ui.label().classes('text-xs text-gray-500')
 
         def report(i, n, name):
             progress.set_text(f'Reading {i + 1}/{n}: {name}')
         try:
-            result = await run.io_bound(scan_inbox, state.store, paths, report)
+            result = await run.io_bound(fn, state.store, paths, report)
+        except Exception as exc:
+            ui.notify(f'Scan failed: {exc}', type='negative')
+            return
         finally:
-            scan_button.props(remove='loading')
+            button.props(remove='loading')
             progress.delete()
         results.clear()
         with results:
@@ -59,11 +63,45 @@ def import_page(a: Analytics) -> None:
                 with ui.row().classes('items-start gap-2 no-wrap'):
                     ui.icon(icon[0], color=icon[1])
                     ui.label(f'{f.folder}/{f.name}: {f.message}').classes('text-sm')
-            ui.label(f'Imported {len(result.imported)} file(s); {result.transfers_matched} transfer pairs matched; '
-                     f'{len(result.errors)} error(s).').classes('text-sm font-medium')
-        if result.imported:
+            summary = (f'Imported {len(result.imported)} file(s); {result.transfers_matched} transfer pairs matched; '
+                       f'{len(result.errors)} error(s).')
+            if fn is rescan_all:
+                summary += (f' {result.edits_restored} manual change(s) re-applied; '
+                            f'{result.accounts_removed} account(s) with no remaining source removed.')
+            ui.label(summary).classes('text-sm font-medium')
+        if result.imported or fn is rescan_all:
             ui.notify('Import finished. Dashboards are updated.', type='positive')
+
+    async def scan() -> None:
+        if guard('editor'):
+            await run_scan(scan_inbox, scan_button)
+
+    def confirm_rescan() -> None:
+        if not guard('editor'):
+            return
+        with ui.dialog() as dialog, ui.card().classes('w-[560px]'):
+            ui.label('Rescan all files?').classes('text-lg font-semibold')
+            ui.markdown(
+                'This rebuilds everything that came from files: every transaction, balance and holding is removed '
+                'and read again from the files in your inbox'
+                + (' (and the encrypted copies of originals that were removed after import)'
+                   if state.store.get_setting('remove_originals_after_import') else '') + '.\n\n'
+                '- Use it after editing or deleting files, so the dashboards match the files exactly.\n'
+                '- **Kept:** accounts and their settings, transactions and balances you typed into the app, bank-'
+                'connection data, budgets, goals, category rules, profile and settings. Category changes and notes '
+                'you made are re-applied.\n'
+                '- Transactions you deleted in the app come back if they are still in a file.\n'
+                '- A backup is made first (Settings > Data & backups can restore it).').classes('text-sm')
+
+            async def go() -> None:
+                dialog.close()
+                await run_scan(rescan_all, rescan_button)
+            with ui.row().classes('justify-end w-full'):
+                ui.button('Cancel', on_click=dialog.close).props('flat')
+                ui.button('Rescan all files', icon='restart_alt', on_click=go)
+        dialog.open()
     scan_button.on_click(scan)
+    rescan_button.on_click(confirm_rescan)
 
     with ui.card().classes('w-full p-4').props('flat bordered'):
         ui.label('Add files from elsewhere').classes('font-semibold')
@@ -83,7 +121,7 @@ def import_page(a: Analytics) -> None:
                                                    ).classes('w-full')
     section('Statement reconciliation', 'Opening balance + transactions should equal the closing balance.')
     rows = []
-    for s in state.store.rows('statements', 'id DESC')[:200]:
+    for s in [s for s in state.store.rows('statements', 'id DESC') if not (s['file_type'] or '').startswith('manual')][:200]:
         rows.append({'id': s['id'], 'file': s['file_name'], 'institution': s['institution'] or '',
                      'period': f'{s["period_start"] or ""} → {s["period_end"] or ""}', 'txns': s['txn_count'],
                      'new': s['new_txn_count'], 'dups': s['duplicate_count'],
@@ -95,6 +133,7 @@ def import_page(a: Analytics) -> None:
     t.add_slot('body-cell-reconciled', '''
         <q-td :props="props"><q-badge :color="props.value === 'yes' ? 'green' : props.value === 'NO' ? 'red' : 'grey'"
           :label="props.value" /></q-td>''')
+    ui.link('Every file and what it provided: Data sources →', '/sources').classes('text-sm')
     section('Import history')
     history = state.store.rows('imported_files', 'imported_at DESC')[:300]
     table([('imported_at', 'When'), ('folder', 'Folder'), ('file_name', 'File'), ('status', 'Status'), ('message', 'Result')],

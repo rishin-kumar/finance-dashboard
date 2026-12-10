@@ -8,11 +8,14 @@ from nicegui import run, ui
 from ..engine import budget as budget_engine
 from ..engine import cashflow
 from ..engine import categories as cat
+from ..engine.budget import month_label
 from ..ingest.scanner import add_manual_transaction, reconcile_transfers, recategorize
 from ..services import insights
+from ..services import provenance as prov
 from ..services.analytics import Analytics
-from .common import (app_page, bar_line_chart, echart, empty, guard, money, money_axis, pct, provenance, section,
-                     short_cat, stat, table)
+from .common import (app_page, bar_line_chart, echart, empty, guard, money, money_axis, month_options, on_column_dblclick,
+                     pct, provenance, section, short_cat, stat, table)
+from .sources import month_detail, show_breakdown, show_measure, txn_detail
 from .state import state
 
 TREND_ICONS = {'rising': ('trending_up', 'red-6'), 'falling': ('trending_down', 'green-7'), 'stable': ('trending_flat', 'grey-6')}
@@ -28,10 +31,11 @@ def all_categories(a: Analytics) -> list[str]:
 @app_page('/budget', 'Budget')
 def budget_page(a: Analytics) -> None:
     query_month = ui.context.client.request.query_params.get('month') if ui.context.client.request else None
-    months = list(reversed(a.months_available)) or [a.current_month]
-    if a.current_month not in months:
-        months.insert(0, a.current_month)
+    months = sorted(set(a.months_available) | {a.current_month}, reverse=True)  # newest first, oldest at the bottom
     start = query_month if query_month in months else months[0]
+    with ui.row().classes('items-center gap-3'):
+        select = ui.select(month_options(months), value=start, label='Month').classes('w-44')
+        ui.button('Edit budgets', icon='edit', on_click=lambda: budget_editor(a)).props('outline')
     holder = ui.column().classes('w-full gap-3')
 
     def render(month: str) -> None:
@@ -39,23 +43,29 @@ def budget_page(a: Analytics) -> None:
         with holder:
             _budget_month(a, month)
 
-    with ui.row().classes('items-center gap-3'):
-        ui.select(months, value=start, label='Month', on_change=lambda e: render(e.value)).classes('w-40')
-        ui.button('Edit budgets', icon='edit', on_click=lambda: budget_editor(a)).props('outline')
+    select.on_value_change(lambda e: render(e.value))
     render(start)
 
 
 def _budget_month(a: Analytics, month: str) -> None:
     r = a.budget_report(month)
     var, var_pct = r.total_variance
+    budgeted = {row.category for row in r.rows if row.budget_cents is not None}
+
+    def budgeted_txns() -> None:
+        b = prov.breakdown(a, 'expenses', month=month)
+        rows = [t for t in b.txns if t.category in budgeted and t.kind in (cat.EXPENSE, cat.REFUND)]
+        show_breakdown(prov.Breakdown(f'Budgeted categories · {month_label(month)}', r.budgeted_actual_cents, rows,
+                                      'Expenses minus refunds in the categories that have a budget.'))
     with ui.row().classes('w-full gap-3'):
         stat('Budget (budgeted categories)', money(r.total_budget_cents), 'Assumption')
-        stat('Actual (budgeted categories)', money(r.budgeted_actual_cents), 'Actual')
+        stat('Actual (budgeted categories)', money(r.budgeted_actual_cents), 'Actual', on_click=budgeted_txns)
         stat('Variance', f'{money(var)} ({pct(var_pct, sign=True)})' if var is not None else '—', 'Actual',
              'Positive = over budget', 'text-red-700' if (var or 0) > 0 else 'text-green-700')
         if r.is_current_month:
             stat('Month-end forecast', money(r.budgeted_forecast_cents), 'Estimate', 'Current pace blended with your average')
-        stat('All spending this month', money(r.total_actual_cents), 'Actual', 'Including unbudgeted categories')
+        stat(f'All spending in {month_label(month)}', money(r.total_actual_cents), 'Actual', 'Including unbudgeted categories',
+             on_click=lambda: show_measure(a, 'expenses', month=month))
     rows = []
     for row in sorted(r.rows, key=lambda x: (x.budget_cents is None, -(x.variance_cents or 0), -x.actual_cents)):
         rows.append({
@@ -79,6 +89,9 @@ def _budget_month(a: Analytics, month: str) -> None:
         provenance('Actual')
         provenance('Estimate')
     t = table(cols, rows, row_key='id', pagination=30)
+    t.classes('cursor-pointer')
+    t.on('rowClick', lambda e: show_measure(a, 'category', month=month, category=e.args[1]['id']), [[], ['id'], None])
+    ui.label('Click a category to see its transactions and where each one came from.').classes('text-xs text-gray-500')
     t.add_slot('body-cell-status', '''
         <q-td :props="props">
           <q-badge :color="props.value === 'over' ? 'red' : props.value === 'no-budget' ? 'grey' : 'green'"
@@ -102,8 +115,10 @@ def _budget_month(a: Analytics, month: str) -> None:
         months = [budget_engine.shift_month(month, -i) for i in range(11, -1, -1)]
         series = [{'name': short_cat(row.category), 'type': 'line', 'showSymbol': False,
                    'data': [v / 100 for v in (row.history[-12:] if row.history else [])]} for row in top[:6]]
-        echart({'legend': {'top': 0, 'type': 'scroll'}, 'xAxis': {'type': 'category', 'data': months},
-                'yAxis': money_axis(), 'series': series}, '300px')
+        chart = echart({'legend': {'top': 0, 'type': 'scroll'},
+                        'xAxis': {'type': 'category', 'data': [month_label(m) for m in months]},
+                        'yAxis': money_axis(), 'series': series}, '300px')
+        on_column_dblclick(chart, len(months), lambda i: month_detail(a, months[i]))
 
 
 def budget_editor(a: Analytics) -> None:
@@ -128,7 +143,9 @@ def budget_editor(a: Analytics) -> None:
         with ui.row().classes('items-center gap-2 w-full'):
             new_cat = ui.select(all_categories(a), label='Add category', with_input=True).classes('flex-1')
             new_amt = ui.number('Amount', min=0, prefix='$').classes('w-32')
-            override_month = ui.input('Month override (YYYY-MM)', placeholder='blank = every month').classes('w-48')
+            override_options = {'*': 'Every month'} | month_options(
+                [budget_engine.shift_month(a.current_month, i) for i in range(12, -25, -1)])
+            override_month = ui.select(override_options, value='*', label='Applies to').classes('w-44')
 
         def save() -> None:
             with state.store.tx() as conn:
@@ -138,7 +155,7 @@ def budget_editor(a: Analytics) -> None:
                     if new != old:
                         state.store.set_budget(c, '*', new, conn)
                 if new_cat.value and new_amt.value is not None:
-                    month = (override_month.value or '').strip()[:7] or '*'
+                    month = override_month.value or '*'
                     state.store.set_budget(new_cat.value, month, round(new_amt.value * 100), conn)
             dialog.close()
             ui.notify('Budgets saved.', type='positive')
@@ -167,7 +184,8 @@ def transactions_page(a: Analytics) -> None:
         end = ui.input('To').classes('w-36')
     count = ui.label().classes('text-sm text-gray-500')
     cols = [('date', 'Date'), ('description', 'Description'), ('category', 'Category'), ('kind', 'Type'),
-            ('amount', 'Amount', 'right'), ('account', 'Account'), ('status', 'Status'), ('source', 'Categorized by')]
+            ('amount', 'Amount', 'right'), ('account', 'Account'), ('status', 'Status'), ('catsource', 'Categorized by'),
+            ('origin', 'Source (file · where in it)')]
     t = table(cols, [], row_key='id', pagination=25)
     t.set_selection('multiple')
     t.add_slot('body-cell-amount', '''
@@ -175,6 +193,11 @@ def transactions_page(a: Analytics) -> None:
     t.add_slot('body-cell-category', '''
         <q-td :props="props"><span class="cursor-pointer text-primary" @click="$parent.$emit('edit', props.row)">
           {{ props.value }} ✎</span></q-td>''')
+    t.add_slot('body-cell-origin', '''
+        <q-td :props="props"><span class="cursor-pointer text-primary" @click="$parent.$emit('origin', props.row)">
+          {{ props.value }}</span></q-td>''')
+    t.on('origin', lambda e: txn_detail(e.args['id']))
+    sources = prov.txn_sources(state.store)
 
     def refresh() -> None:
         def parse(v):
@@ -185,8 +208,8 @@ def transactions_page(a: Analytics) -> None:
         found = a.search(search.value or '', cat_filter.value, acct_filter.value, parse(start.value), parse(end.value))
         t.rows = [{'id': x.id, 'date': x.date.isoformat(), 'description': x.description, 'category': x.category,
                    'kind': x.kind, 'amount': money(x.cents, decimals=2), 'cents': x.cents,
-                   'account': accounts.get(x.account_id, ''), 'status': x.status, 'source': x.category_source,
-                   'merchant': x.merchant} for x in found]
+                   'account': accounts.get(x.account_id, ''), 'status': x.status, 'catsource': x.category_source,
+                   'origin': sources.get(x.id, {}).get('label', ''), 'merchant': x.merchant} for x in found]
         t.update()
         count.set_text(f'{len(found):,} transactions' + (' (first 2,000 shown)' if len(found) >= 2000 else ''))
 
@@ -240,12 +263,14 @@ def transactions_page(a: Analytics) -> None:
             with ui.card().classes('w-full p-3').props('flat bordered'):
                 ui.label(d.reason).classes('text-sm font-medium')
                 for x in d.txns:
-                    ui.label(f'#{x.id} · {x.date} · {x.description} · {money(x.cents, decimals=2)}').classes('text-xs')
+                    ui.label(f'#{x.id} · {x.date} · {x.description} · {money(x.cents, decimals=2)} · '
+                             f'{sources.get(x.id, {}).get("label", "")}').classes(
+                        'text-xs cursor-pointer hover:text-primary').on('click', lambda _, i=x.id: txn_detail(i))
     if a.anomalies:
         section('Unusual transactions (last 90 days)')
         for x in a.anomalies:
             ui.label(f'{x.txn.date} · {x.txn.description} · {money(-x.txn.cents, decimals=2)}: {"; ".join(x.reasons)}'
-                     ).classes('text-sm')
+                     ).classes('text-sm cursor-pointer hover:text-primary').on('click', lambda _, i=x.txn.id: txn_detail(i))
 
 
 def add_dialog(a: Analytics) -> None:
@@ -296,18 +321,20 @@ def cashflow_page(a: Analytics) -> None:
         stat('Savings rate', pct(t['savings_rate']), 'Actual')
         stat('Essential spending / month', money(t['monthly_essential_cents']), 'Actual', 'Housing, food, utilities, insurance…')
     with ui.card().classes('w-full').props('flat bordered'):
-        ui.label('Monthly income, spending and net cash flow').classes('font-semibold')
-        bar_line_chart([m.month for m in s], [
+        with ui.row().classes('items-center gap-2'):
+            ui.label('Monthly income, spending and net cash flow').classes('font-semibold')
+            provenance('Actual')
+        bar_line_chart([month_label(m.month) for m in s], [
             {'name': 'Income', 'data': [m.income_cents / 100 for m in s], 'itemStyle': {'color': '#16a34a'}},
             {'name': 'Spending', 'data': [-m.expense_cents / 100 for m in s], 'itemStyle': {'color': '#dc2626'}},
             {'name': 'Net', 'type': 'line', 'data': [m.net_cents / 100 for m in s], 'itemStyle': {'color': '#111827'}},
-        ], '340px')
+        ], '340px', on_column=lambda i: month_detail(a, s[i].month))
     forecast = insights.cashflow_forecast(a)
     with ui.card().classes('w-full').props('flat bordered'):
         with ui.row().classes('items-center gap-2'):
             ui.label('Cash-flow forecast (next 12 months)').classes('font-semibold')
             provenance('Estimate')
-        bar_line_chart([f['month'] for f in forecast], [
+        bar_line_chart([month_label(f['month']) for f in forecast], [
             {'name': 'Income', 'data': [f['income_cents'] / 100 for f in forecast], 'itemStyle': {'color': '#86efac'}},
             {'name': 'Spending', 'data': [-f['expense_cents'] / 100 for f in forecast], 'itemStyle': {'color': '#fca5a5'}},
             {'name': 'Net', 'type': 'line', 'data': [f['net_cents'] / 100 for f in forecast]},
@@ -318,31 +345,38 @@ def cashflow_page(a: Analytics) -> None:
     if low:
         section('Months with low or negative cash flow')
         for month, reason in low:
-            ui.label(f'{month}: {reason}').classes('text-sm')
+            ui.label(f'{month_label(month)}: {reason}').classes('text-sm cursor-pointer hover:text-primary').on(
+                'click', lambda _, m=month: month_detail(a, m))
     subs = [r for r in a.recurring if r.is_subscription]
     others = [r for r in a.recurring if not r.is_subscription and not r.is_income]
     incomes = [r for r in a.recurring if r.is_income]
     with ui.row().classes('items-center gap-2'):
         section(f'Subscriptions: {money(sum(r.annual_cents for r in subs))}/year')
+    def merchant_rows(e, items) -> None:
+        r = items[e.args[1]['id']]
+        show_breakdown(prov.merchant_breakdown(a, r.merchant, r.is_income))
     rows = [{'id': i, 'merchant': r.merchant.title(), 'category': short_cat(r.category), 'cadence': r.cadence,
              'amount': money(r.typical_cents, decimals=2), 'annual': money(r.annual_cents),
              'change': pct(r.price_change_pct, sign=True) if r.price_change_pct else '',
              'last': r.last_date.isoformat(), 'next': r.next_expected.isoformat()} for i, r in enumerate(subs)]
     table([('merchant', 'Merchant'), ('category', 'Category'), ('cadence', 'Billed'), ('amount', 'Amount', 'right'),
            ('annual', 'Per year', 'right'), ('change', 'Price change', 'right'), ('last', 'Last charge'),
-           ('next', 'Next expected')], rows, pagination=None)
-    ui.label('Review subscriptions you rarely use: canceling one $15/month service saves $180 a year.').classes('text-xs text-gray-500')
+           ('next', 'Next expected')], rows, pagination=None).classes('cursor-pointer').on(
+        'rowClick', lambda e: merchant_rows(e, subs), [[], ['id'], None])
+    ui.label('Click a row to see every charge. Review subscriptions you rarely use: canceling one $15/month service saves $180 a year.').classes('text-xs text-gray-500')
     section('Other recurring bills and transfers')
     rows = [{'id': i, 'merchant': r.merchant.title(), 'category': short_cat(r.category), 'cadence': r.cadence,
              'amount': money(r.typical_cents), 'annual': money(r.annual_cents), 'next': r.next_expected.isoformat()}
             for i, r in enumerate(others)]
     table([('merchant', 'Merchant'), ('category', 'Category'), ('cadence', 'Frequency'), ('amount', 'Typical', 'right'),
-           ('annual', 'Per year', 'right'), ('next', 'Next expected')], rows, pagination=15)
+           ('annual', 'Per year', 'right'), ('next', 'Next expected')], rows, pagination=15).classes('cursor-pointer').on(
+        'rowClick', lambda e: merchant_rows(e, others), [[], ['id'], None])
     section('Recurring income')
     rows = [{'id': i, 'source': r.merchant.title(), 'cadence': r.cadence, 'amount': money(r.typical_cents),
              'annual': money(r.annual_cents)} for i, r in enumerate(incomes)]
     table([('source', 'Source'), ('cadence', 'Frequency'), ('amount', 'Typical', 'right'), ('annual', 'Per year', 'right')],
-          rows, pagination=None)
+          rows, pagination=None).classes('cursor-pointer').on('rowClick', lambda e: merchant_rows(e, incomes),
+                                                               [[], ['id'], None])
     changes = cashflow.detect_income_changes(a.posted)
     if changes:
         section('Income changes detected')

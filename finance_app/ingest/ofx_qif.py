@@ -59,7 +59,7 @@ def parse_ofx(path: Path, folder_hint: str | None = None) -> ParsedStatement:
         statement.last4 = re.sub(r'\D', '', acct_id)[-4:] or acct_id[-4:]
     statement.period_start = _ofx_date(_value(body, 'DTSTART'))
     statement.period_end = _ofx_date(_value(body, 'DTEND'))
-    for block in _blocks(body, 'STMTTRN') or _sgml_blocks(body, 'STMTTRN'):
+    for number, block in enumerate(_blocks(body, 'STMTTRN') or _sgml_blocks(body, 'STMTTRN'), start=1):
         when = _ofx_date(_value(block, 'DTPOSTED') or _value(block, 'DTUSER'))
         cents = _ofx_amount(_value(block, 'TRNAMT'))
         if when is None or cents is None:
@@ -67,8 +67,10 @@ def parse_ofx(path: Path, folder_hint: str | None = None) -> ParsedStatement:
         name = _value(block, 'NAME') or ''
         memo = _value(block, 'MEMO') or ''
         description = name if not memo or memo in name else f'{name} {memo}'.strip()
+        fitid = _value(block, 'FITID')
         statement.txns.append(ParsedTxn(date=when, description=description or 'Unknown', cents=cents,
-                                        external_id=_value(block, 'FITID'), type_hint=_value(block, 'TRNTYPE')))
+                                        external_id=fitid, type_hint=_value(block, 'TRNTYPE'),
+                                        location=f'Transaction {number}' + (f' (FITID {fitid})' if fitid else '')))
     ledger = _blocks(body, 'LEDGERBAL') or _sgml_blocks(body, 'LEDGERBAL')
     if ledger:
         balance = _ofx_amount(_value(ledger[0], 'BALAMT'))
@@ -76,6 +78,7 @@ def parse_ofx(path: Path, folder_hint: str | None = None) -> ParsedStatement:
         if balance is not None:
             # OFX reports card balances as negative (owed); we store liabilities as positive owed.
             statement.closing_cents = -balance if statement.account_type == 'credit_card' else balance
+            statement.closing_ref = 'Ledger balance (LEDGERBAL)'
     if statement.account_type == 'credit_card':
         fix_credit_card_signs(statement.txns)
     if statement.account_type == 'brokerage':
@@ -85,6 +88,7 @@ def parse_ofx(path: Path, folder_hint: str | None = None) -> ParsedStatement:
         total = sum(t.cents for t in statement.txns)
         statement.opening_cents = (statement.closing_cents + total if statement.account_type == 'credit_card'
                                    else statement.closing_cents - total)
+        statement.opening_ref = 'Derived: ledger balance minus the transactions in the file'
     if not statement.txns and not statement.holdings:
         raise ValueError('The OFX file contains no transactions or positions.')
     return statement
@@ -112,11 +116,12 @@ def _parse_investments(body: str, statement: ParsedStatement) -> None:
             price = float(_value(block, 'UNITPRICE') or 0)
             value = _ofx_amount(_value(block, 'MKTVAL')) or round(units * price * 100)
             statement.holdings.append(ParsedHolding(symbol=ticker.upper(), name=name, quantity=units, price=price,
-                                                    value_cents=value, asset_class=asset_class))
+                                                    value_cents=value, asset_class=asset_class,
+                                                    location=f'Position {ticker.upper()} ({tag})'))
     cash = _ofx_amount(_value(body, 'AVAILCASH'))
     if cash:
         statement.holdings.append(ParsedHolding(symbol='CASH', name='Cash & sweep', quantity=cash / 100, price=1.0,
-                                                value_cents=cash, asset_class='cash'))
+                                                value_cents=cash, asset_class='cash', location='Available cash (AVAILCASH)'))
     for tag, action in (('BUYMF', 'buy'), ('BUYSTOCK', 'buy'), ('SELLMF', 'sell'), ('SELLSTOCK', 'sell'),
                         ('INCOME', 'income'), ('REINVEST', 'reinvest')):
         for block in _blocks(body, tag):
@@ -129,6 +134,7 @@ def _parse_investments(body: str, statement: ParsedStatement) -> None:
                     cents=_ofx_amount(_value(block, 'TOTAL')) or 0))
     if statement.holdings:
         statement.closing_cents = sum(h.value_cents for h in statement.holdings)
+        statement.closing_ref = 'Sum of the positions listed'
 
 
 def parse_qif(path: Path, folder_hint: str | None = None) -> ParsedStatement:
@@ -139,16 +145,22 @@ def parse_qif(path: Path, folder_hint: str | None = None) -> ParsedStatement:
         detect_account_type(path.stem) or ('savings' if 'SAV' in header else folder_hint or 'checking'))
     statement.institution = detect_institution(path.stem)
     record: dict[str, str] = {}
-    for line in text.splitlines():
+    count, first_line = 0, None
+    for line_number, line in enumerate(text.splitlines(), start=1):
         if not line or line.startswith('!'):
             continue
         code, value = line[0], line[1:].strip()
+        if first_line is None:
+            first_line = line_number
         if code == '^':
+            count += 1
+            location = f'Record {count} (line {first_line})'
+            first_line = None
             when = _qif_date(record.get('D'))
             cents = parse_amount(record.get('T') or record.get('U'))
             if when and cents is not None:
                 statement.txns.append(ParsedTxn(date=when, description=record.get('P') or record.get('M') or 'Unknown',
-                                                cents=cents, statement_category=record.get('L')))
+                                                cents=cents, statement_category=record.get('L'), location=location))
             record = {}
         else:
             record[code] = value

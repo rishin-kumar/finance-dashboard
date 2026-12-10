@@ -2,7 +2,7 @@
 import importlib
 import sys
 
-PAGE_MODULES = ('auth', 'dashboard', 'spending', 'wealth', 'planning', 'overview', 'data')
+PAGE_MODULES = ('auth', 'sources', 'dashboard', 'spending', 'wealth', 'planning', 'overview', 'data')
 
 
 def register_pages() -> None:

@@ -5,6 +5,7 @@ from nicegui import ui
 
 from ..advisor.claude_advisor import ClaudeAdvisor
 from ..advisor.local_advisor import LocalAdvisor
+from ..engine.budget import month_label
 from ..services import insights
 from ..services.analytics import Analytics
 from .common import (app_page, compute, disclaimer, dollars, echart, money, pct, provenance, section, severity_icon,
@@ -45,7 +46,7 @@ async def plan_page(a: Analytics) -> None:
         if len(history) > 1:
             with ui.card().classes('min-w-[320px] flex-1').props('flat bordered'):
                 ui.label('Score over time').classes('font-semibold')
-                echart({'xAxis': {'type': 'category', 'data': [h['month'] for h in history]},
+                echart({'xAxis': {'type': 'category', 'data': [month_label(h['month']) for h in history]},
                         'yAxis': {'type': 'value', 'min': 0, 'max': 100},
                         'series': [{'type': 'line', 'data': [round(h['score']) for h in history]}]}, '220px')
     section('Your action plan', 'Ordered by priority. Impact figures are estimates in today\'s dollars.')

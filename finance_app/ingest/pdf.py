@@ -143,13 +143,15 @@ def parse_pdf(path: Path, folder_hint: str | None = None) -> ParsedStatement:
         match = pattern.search(full_text)
         if match:
             statement.opening_cents = parse_amount(match.group('v').replace(' ', ''))
+            statement.opening_ref = _page_of(pages, match.start()) + ' (opening/previous balance)'
             break
     for pattern in CLOSING_PATTERNS:
         match = pattern.search(full_text)
         if match:
             statement.closing_cents = parse_amount(match.group('v').replace(' ', ''))
+            statement.closing_ref = _page_of(pages, match.start()) + ' (closing/new balance)'
             break
-    _read_transactions(full_text, statement)
+    _read_transactions(pages, statement)
     if not statement.txns:
         raise ValueError('No transaction lines were recognized in this PDF. Export CSV or OFX from your bank '
                          'if possible; the original PDF is still archived.')
@@ -159,13 +161,29 @@ def parse_pdf(path: Path, folder_hint: str | None = None) -> ParsedStatement:
     return statement
 
 
-def _read_transactions(text: str, statement: ParsedStatement) -> None:
+def _page_of(pages: list[str], offset: int) -> str:
+    """Page number of a character offset in the pages joined with newlines."""
+    for number, page in enumerate(pages, start=1):
+        if offset <= len(page):
+            return f'Page {number}'
+        offset -= len(page) + 1
+    return f'Page {len(pages)}'
+
+
+def _numbered_lines(pages: list[str]):
+    for page_number, page in enumerate(pages, start=1):
+        for line_number, line in enumerate(page.splitlines(), start=1):
+            yield f'Page {page_number}, line {line_number}', line
+
+
+def _read_transactions(pages: list[str], statement: ParsedStatement) -> None:
+    text = '\n'.join(pages)
     period = (statement.period_start, statement.period_end)
     is_card = statement.account_type == 'credit_card'
     section_sign = 0
     uses_explicit_signs = bool(re.search(r'(^|\s)[-−(]\$?\d[\d,]*\.\d{2}', text, re.M))
     previous_balance = statement.opening_cents
-    for raw_line in text.splitlines():
+    for where, raw_line in _numbered_lines(pages):
         line = ' '.join(raw_line.split())
         upper = line.upper()
         match = TXN_LINE.match(line)
@@ -210,6 +228,7 @@ def _read_transactions(text: str, statement: ParsedStatement) -> None:
             cents = magnitude if any(w in upper for w in INCOME_WORDS) else -magnitude
         if balance is not None:
             previous_balance = balance
-        statement.txns.append(ParsedTxn(date=when, description=description, cents=cents, balance_cents=balance))
+        statement.txns.append(ParsedTxn(date=when, description=description, cents=cents, balance_cents=balance,
+                                        location=where))
     if not section_sign and not uses_explicit_signs and statement.txns and statement.txns[0].balance_cents is None:
         statement.warnings.append('Debit/credit direction was inferred from descriptions; please review this statement.')

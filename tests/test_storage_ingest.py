@@ -160,3 +160,90 @@ def test_reports_are_written(demo, tmp_path):
         names = zf.namelist()
         assert 'transactions.csv' in names and 'profile.json' in names
         assert 'api_key' not in zf.read('settings.json').decode()
+
+
+# --------------------------------------------------------------------------- provenance, edited files, rescan
+def _bank_csv(rows: list[tuple[str, str, str]]) -> str:
+    return 'Date,Description,Amount\n' + ''.join(f'{d},{desc},{amt}\n' for d, desc, amt in rows)
+
+
+def test_every_record_points_to_its_file(demo_store):
+    missing = demo_store.one('SELECT COUNT(*) AS n FROM transactions WHERE statement_id IS NULL OR source_ref IS NULL')
+    assert missing['n'] == 0
+    assert demo_store.one('SELECT COUNT(*) AS n FROM balances WHERE statement_id IS NULL')['n'] == 0
+    refs = {r['file_type']: r['source_ref'] for r in demo_store.query(
+        'SELECT s.file_type, t.source_ref FROM transactions t JOIN statements s ON s.id = t.statement_id')}
+    assert refs['csv'].startswith('Row ') and refs['pdf'].startswith('Page ')
+    assert refs['ofx'].startswith('Transaction ') and refs['qif'].startswith('Record ')
+
+
+def test_csv_row_numbers_match_the_file(fresh_store):
+    path = fresh_store.paths.inbox / 'Bank Accounts' / 'Test_Checking_1234.csv'
+    path.write_text('Date,Description,Amount\n01/05/2026,COFFEE SHOP,-4.50\n\n01/07/2026,PAYROLL ACME,2000.00\n')
+    scan_inbox(fresh_store, fresh_store.paths)
+    refs = {r['description']: r['source_ref'] for r in fresh_store.query('SELECT description, source_ref FROM transactions')}
+    assert refs == {'COFFEE SHOP': 'Row 2', 'PAYROLL ACME': 'Row 4'}  # the blank line still counts
+
+
+def test_edited_file_replaces_its_earlier_version(fresh_store):
+    from finance_app.ingest.scanner import recategorize
+    path = fresh_store.paths.inbox / 'Bank Accounts' / 'Test_Checking_1234.csv'
+    path.write_text(_bank_csv([('01/05/2026', 'COFFEE SHOP', '-4.50'), ('01/06/2026', 'BOOK STORE', '-20.00'),
+                               ('01/07/2026', 'HARDWARE STORE', '-35.00')]))
+    scan_inbox(fresh_store, fresh_store.paths)
+    coffee = fresh_store.one("SELECT id FROM transactions WHERE description = 'COFFEE SHOP'")['id']
+    recategorize(fresh_store, coffee, 'Food & Dining > Restaurants', learn=False)
+    # Edit the file: delete one row, change an amount.
+    path.write_text(_bank_csv([('01/05/2026', 'COFFEE SHOP', '-4.50'), ('01/07/2026', 'HARDWARE STORE', '-40.00')]))
+    result = scan_inbox(fresh_store, fresh_store.paths)
+    assert len(result.imported) == 1 and 'Replaced' in result.imported[0].message
+    rows = {r['description']: dict(r) for r in fresh_store.query('SELECT * FROM transactions')}
+    assert set(rows) == {'COFFEE SHOP', 'HARDWARE STORE'}
+    assert rows['HARDWARE STORE']['cents'] == -4000
+    assert rows['COFFEE SHOP']['category'] == 'Food & Dining > Restaurants'  # manual change kept
+    statuses = sorted(f['status'] for f in fresh_store.rows('imported_files', 'file_hash'))
+    assert statuses == ['imported', 'replaced']
+    assert len(fresh_store.rows('statements')) == 1
+
+
+def test_rescan_all_rebuilds_the_same_numbers(fresh_demo_store):
+    from finance_app.ingest.scanner import add_manual_transaction, recategorize, rescan_all
+    from finance_app.services.analytics import get_analytics
+    store = fresh_demo_store
+    target = store.one("SELECT id, dedupe_key FROM transactions WHERE category_source != 'transfer-match' "
+                       "AND kind = 'expense' LIMIT 1")
+    recategorize(store, target['id'], 'Shopping > Hobbies', learn=False)
+    checking = store.one("SELECT id FROM accounts WHERE type = 'checking'")['id']
+    add_manual_transaction(store, checking, date(2026, 12, 1), 'CASH GIFT', 5000)
+    before = get_analytics(store, TODAY)
+    summaries = [(s.month, s.income_cents, s.expense_cents, s.savings_contrib_cents) for s in before.summaries]
+    networth = before.networth_now.net_worth
+    count = store.one('SELECT COUNT(*) AS n FROM transactions')['n']
+
+    result = rescan_all(store, store.paths)
+    assert not result.errors and result.edits_restored >= 1
+    after = get_analytics(store, TODAY)
+    assert [(s.month, s.income_cents, s.expense_cents, s.savings_contrib_cents) for s in after.summaries] == summaries
+    assert after.networth_now.net_worth == networth
+    assert store.one('SELECT COUNT(*) AS n FROM transactions')['n'] == count
+    assert store.one("SELECT category FROM transactions WHERE dedupe_key = ?", (target['dedupe_key'],))['category'] == \
+        'Shopping > Hobbies'
+    assert store.one("SELECT COUNT(*) AS n FROM transactions WHERE description = 'CASH GIFT'")['n'] == 1
+
+    # A file deleted from the inbox: its records disappear on the next full rescan.
+    qif = next((store.paths.inbox / 'Bank Accounts').glob('*.qif'))
+    qif.unlink()
+    rescan_all(store, store.paths)
+    assert not store.query('SELECT 1 FROM statements WHERE file_name = ?', (qif.name,))
+    assert store.one('SELECT COUNT(*) AS n FROM transactions')['n'] < count
+
+
+def test_old_database_is_migrated(fresh_store):
+    paths, key = fresh_store.paths, fresh_store.data_key
+    with fresh_store.tx() as conn:
+        conn.execute('ALTER TABLE transactions DROP COLUMN source_ref')
+        conn.execute('ALTER TABLE balances DROP COLUMN statement_id')
+    reopened = Store(paths, key, 'tester', 'owner')
+    columns = {r[1] for r in reopened.query('PRAGMA table_info(transactions)')}
+    assert 'source_ref' in columns
+    assert 'statement_id' in {r[1] for r in reopened.query('PRAGMA table_info(balances)')}

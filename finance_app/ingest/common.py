@@ -18,6 +18,7 @@ class ParsedTxn:
     external_id: str | None = None
     balance_cents: int | None = None   # running balance after this txn, if the source has one
     type_hint: str | None = None       # e.g. OFX TRNTYPE
+    location: str | None = None        # where in the file: "Row 14", "Page 2, line 31", "Transaction 5 (FITID …)"
 
 
 @dataclass
@@ -30,6 +31,7 @@ class ParsedHolding:
     cost_basis_cents: int | None = None
     asset_class: str | None = None
     account_hint: str | None = None
+    location: str | None = None
 
 
 @dataclass
@@ -58,6 +60,8 @@ class ParsedStatement:
     holdings: list[ParsedHolding] = field(default_factory=list)
     investment_txns: list[ParsedInvestmentTxn] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    opening_ref: str | None = None     # where the opening/closing balances were read
+    closing_ref: str | None = None
 
 
 INSTITUTIONS: list[tuple[str, tuple[str, ...]]] = [

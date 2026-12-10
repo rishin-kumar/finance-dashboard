@@ -13,11 +13,20 @@ re-imported):
 
 After all files: match transfers between accounts (including credit-card
 payments) so they are never counted as spending, then back up.
+
+Edited files: when a file at the same place (folder + name) comes back with
+different content, the earlier version's records are removed and the new
+version is imported in their place, keeping manual category changes and notes.
+``rescan_all`` rebuilds every file-derived record from the source files.
+
+Provenance: every transaction, balance and holding records the file it came
+from (``statement_id``) and where in it (``source_ref``).
 """
 from __future__ import annotations
 
 import hashlib
 import logging
+import tempfile
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
@@ -58,6 +67,8 @@ class FileResult:
 class ScanResult:
     files: list[FileResult] = field(default_factory=list)
     transfers_matched: int = 0
+    edits_restored: int = 0      # rescan: manual category changes / notes re-applied
+    accounts_removed: int = 0    # rescan: accounts whose only source file is gone
 
     @property
     def imported(self) -> list[FileResult]:
@@ -81,46 +92,90 @@ def inbox_files(paths: DataPaths) -> list[Path]:
     return sorted(files, key=lambda f: (f.relative_to(paths.inbox).parts[0] != 'Manual Data', str(f)))
 
 
+@dataclass
+class SourceFile:
+    folder: str
+    name: str
+    data: bytes
+    path: Path | None = None    # None: read back from the encrypted archive
+
+
+def _inbox_sources(paths: DataPaths) -> list[SourceFile]:
+    sources = []
+    for path in inbox_files(paths):
+        parts = path.relative_to(paths.inbox).parts
+        sources.append(SourceFile(parts[0] if len(parts) > 1 else '', path.name, path.read_bytes(), path))
+    return sources
+
+
 def scan_inbox(store: Store, paths: DataPaths, progress=None) -> ScanResult:
     store.require('editor')
+    return _import_sources(store, _inbox_sources(paths), progress)
+
+
+def _import_sources(store: Store, sources: list[SourceFile], progress=None, rebuilding: bool = False,
+                    edits: list[dict] | None = None) -> ScanResult:
     result = ScanResult()
     known = {r['file_hash']: r for r in store.rows('imported_files', 'file_hash')}
-    files = inbox_files(paths)
-    for index, path in enumerate(files):
-        folder = path.relative_to(paths.inbox).parts[0] if len(path.relative_to(paths.inbox).parts) > 1 else ''
-        if progress:
-            progress(index, len(files), path.name)
-        data = path.read_bytes()
-        digest = file_hash(data)
-        previous = known.get(digest)
-        if previous and previous['status'] == 'imported':
-            result.files.append(FileResult(path.name, folder, 'skipped', 'Already imported.'))
-            continue
-        try:
-            outcome = import_file(store, path, folder, data, digest)
-        except Exception as exc:  # report every failure; never stop the whole scan
-            log.exception('Import failed for %s', path)
-            outcome = FileResult(path.name, folder, 'error', str(exc) or exc.__class__.__name__)
-        with store.tx() as conn:
-            conn.execute('INSERT OR REPLACE INTO imported_files(file_hash, file_name, folder, imported_at, status, message, kind) '
-                         'VALUES (?,?,?,?,?,?,?)', (digest, path.name, folder, datetime.now().isoformat(timespec='seconds'),
-                                                    outcome.status, outcome.message, path.suffix.lower()))
-        if outcome.status == 'imported' and store.get_setting('remove_originals_after_import'):
-            path.unlink(missing_ok=True)
-        result.files.append(outcome)
-    if result.imported:
+    # Earlier imported versions of each file, by place in the inbox.
+    versions: dict[tuple[str, str], list[str]] = {}
+    for r in known.values():
+        if r['status'] == 'imported':
+            versions.setdefault((r['folder'] or '', r['file_name']), []).append(r['file_hash'])
+    seen: set[str] = set()
+    with tempfile.TemporaryDirectory(prefix='finance-import-') as scratch:
+        for index, src in enumerate(sources):
+            if progress:
+                progress(index, len(sources), src.name)
+            digest = file_hash(src.data)
+            previous = known.get(digest)
+            if digest in seen or (previous and previous['status'] == 'imported'):
+                result.files.append(FileResult(src.name, src.folder, 'skipped', 'Already imported.'))
+                continue
+            seen.add(digest)
+            replaces = [h for h in versions.get((src.folder, src.name), []) if h != digest]
+            path = src.path
+            if path is None:  # an archived original: the parsers need a file with its real name
+                path = Path(scratch) / f'{index}' / src.name
+                path.parent.mkdir()
+                path.write_bytes(src.data)
+            try:
+                outcome = import_file(store, path, src.folder, src.data, digest, replaces)
+            except Exception as exc:  # report every failure; never stop the whole scan
+                log.exception('Import failed for %s', src.name)
+                outcome = FileResult(src.name, src.folder, 'error', str(exc) or exc.__class__.__name__)
+            with store.tx() as conn:
+                conn.execute('INSERT OR REPLACE INTO imported_files(file_hash, file_name, folder, imported_at, status, '
+                             'message, kind) VALUES (?,?,?,?,?,?,?)',
+                             (digest, src.name, src.folder, datetime.now().isoformat(timespec='seconds'), outcome.status,
+                              outcome.message, Path(src.name).suffix.lower()))
+            if outcome.status == 'imported':
+                versions[(src.folder, src.name)] = [digest]
+                if src.path is not None and store.get_setting('remove_originals_after_import'):
+                    src.path.unlink(missing_ok=True)
+            result.files.append(outcome)
+    if edits:
+        result.edits_restored = reapply_edits(store, edits)
+    if result.imported or rebuilding:
         result.transfers_matched = reconcile_transfers(store)
         store.apply_retention()
-        store.backup('import')
+        store.backup('rescan' if rebuilding else 'import')
     return result
 
 
-def import_file(store: Store, path: Path, folder: str, data: bytes, digest: str) -> FileResult:
+def import_file(store: Store, path: Path, folder: str, data: bytes, digest: str,
+                replaces: list[str] | tuple = ()) -> FileResult:
+    """Import one file. ``replaces``: hashes of earlier versions of the same file,
+    whose records are removed so edits and deletions in the file take effect."""
     suffix = path.suffix.lower()
     if folder == 'Manual Data' or suffix in ('.yaml', '.yml', '.json'):
-        message = import_manual_file(store, path)
-        store.archive_file(digest, data)
-        return FileResult(path.name, folder, 'imported', message)
+        outcome = _import_manual(store, path, folder, data, digest)
+        if replaces:
+            # Manual entries are upserts, so the old version is dropped only after the new one
+            # succeeded; what is left of it (balances no longer in the file) goes with it.
+            forget_files(store, replaces)
+            outcome.message = 'Replaced the earlier version of this file. ' + outcome.message
+        return outcome
     hint = FOLDER_TYPE_HINTS.get(folder)
     if suffix in ('.csv', '.tsv', '.xlsx', '.xlsm', '.xls'):
         parsed = parse_tabular(path, hint)
@@ -132,7 +187,137 @@ def import_file(store: Store, path: Path, folder: str, data: bytes, digest: str)
         parsed = parse_pdf(path, hint)
     else:
         raise ValueError(f'Unsupported file type {suffix}')
-    return store_statement(store, parsed, path.name, folder, data, digest)
+    # Parsed without error: now it is safe to drop the earlier version.
+    edits = forget_files(store, replaces) if replaces else []
+    outcome = store_statement(store, parsed, path.name, folder, data, digest)
+    if replaces:
+        reapply_edits(store, edits)
+        outcome.message = 'Replaced the earlier version of this file. ' + outcome.message
+    return outcome
+
+
+def _import_manual(store: Store, path: Path, folder: str, data: bytes, digest: str) -> FileResult:
+    """Manual files get a ``statements`` row too, so every source file is listed in
+    one place and balances read from it can point back to it."""
+    with store.tx() as conn:
+        statement_id = conn.execute(
+            'INSERT INTO statements(file_hash, file_name, folder, file_type, txn_count, imported_at, status) '
+            'VALUES (?,?,?,?,?,?,?)', (digest, path.name, folder, 'manual-' + path.suffix.lower().lstrip('.'), 0,
+                                       datetime.now().isoformat(timespec='seconds'), 'imported')).lastrowid
+    try:
+        message = import_manual_file(store, path, statement_id)
+    except Exception:
+        with store.tx() as conn:
+            conn.execute('DELETE FROM statements WHERE id = ?', (statement_id,))
+        raise
+    archive_name = store.archive_file(digest, data)
+    with store.tx() as conn:
+        conn.execute('UPDATE statements SET message = ?, archive_name = ? WHERE id = ?', (message, archive_name, statement_id))
+    return FileResult(path.name, folder, 'imported', message)
+
+
+# --------------------------------------------------------------------------- replacing & rebuilding
+_EDIT_COLUMNS = ('category', 'kind', 'category_source', 'notes', 'review_flag')
+
+
+def _drop_records(conn, txn_where: str, params: list, statement_ids: list[int]) -> list[dict]:
+    """Delete file-derived records; return the user's edits to those transactions
+    (manual categories, notes) keyed by dedupe key, to re-apply after re-import."""
+    edits = [dict(r) for r in conn.execute(
+        f'SELECT dedupe_key, {", ".join(_EDIT_COLUMNS)} FROM transactions WHERE ({txn_where}) '
+        "AND (category_source = 'manual' OR IFNULL(notes, '') != '' OR review_flag IS NOT NULL)", params).fetchall()]
+    groups = [r[0] for r in conn.execute(
+        f'SELECT DISTINCT transfer_group FROM transactions WHERE ({txn_where}) AND transfer_group IS NOT NULL',
+        params).fetchall()]
+    conn.execute(f'DELETE FROM transactions WHERE {txn_where}', params)
+    for group in groups:  # the other leg of a transfer may live in a file that stays
+        conn.execute('UPDATE transactions SET transfer_group = NULL WHERE transfer_group = ?', (group,))
+    if statement_ids:
+        marks = ','.join('?' * len(statement_ids))
+        for table in ('balances', 'holdings', 'investment_txns'):
+            conn.execute(f'DELETE FROM {table} WHERE statement_id IN ({marks})', statement_ids)
+        conn.execute(f'DELETE FROM statements WHERE id IN ({marks})', statement_ids)
+    return edits
+
+
+def forget_files(store: Store, hashes: list[str]) -> list[dict]:
+    """Remove everything imported from these files (earlier versions of an edited file)."""
+    marks = ','.join('?' * len(hashes))
+    with store.tx() as conn:
+        rows = conn.execute(f'SELECT id, archive_name FROM statements WHERE file_hash IN ({marks})', hashes).fetchall()
+        ids = [r['id'] for r in rows]
+        edits = _drop_records(conn, f'statement_id IN ({",".join("?" * len(ids))})', ids, ids) if ids else []
+        conn.execute(f"UPDATE imported_files SET status = 'replaced', message = 'Replaced by a newer version of this file.' "
+                     f'WHERE file_hash IN ({marks})', hashes)
+        store.audit(conn, 'replace', 'statement', None, {'files': hashes, 'statements': ids})
+    for r in rows:
+        if r['archive_name']:
+            (store.paths.archive / r['archive_name']).unlink(missing_ok=True)
+    return edits
+
+
+def reapply_edits(store: Store, edits: list[dict]) -> int:
+    if not edits:
+        return 0
+    restored = 0
+    with store.tx() as conn:
+        for e in edits:
+            restored += conn.execute(f'UPDATE transactions SET {", ".join(f"{c} = ?" for c in _EDIT_COLUMNS)} '
+                                     'WHERE dedupe_key = ?', [e[c] for c in _EDIT_COLUMNS] + [e['dedupe_key']]).rowcount
+    return restored
+
+
+def rescan_sources(store: Store, paths: DataPaths) -> list[SourceFile]:
+    """The files a full rescan rebuilds from: everything in the inbox, plus (when
+    originals are removed after import) the archived copy of each file no longer
+    there, latest version only."""
+    sources = _inbox_sources(paths)
+    if store.get_setting('remove_originals_after_import'):
+        present = {(s.folder, s.name) for s in sources}
+        latest: dict[tuple[str, str], dict] = {}
+        for r in store.rows('imported_files', 'imported_at'):
+            if r['status'] == 'imported':
+                latest[(r['folder'] or '', r['file_name'])] = r
+        for (folder, name), r in latest.items():
+            archive = paths.archive / f'{r["file_hash"]}.bin'
+            if (folder, name) not in present and archive.exists():
+                sources.append(SourceFile(folder, name, store.read_archived(archive.name)))
+    return sorted(sources, key=lambda s: (s.folder != 'Manual Data', s.folder, s.name))
+
+
+def rescan_all(store: Store, paths: DataPaths, progress=None) -> ScanResult:
+    """Rebuild every file-derived record from the source files, so edits and
+    deletions inside files take effect everywhere.
+
+    Kept: accounts and their settings, manual transactions and balances typed into
+    the app, bank-connection data, budgets, goals, rules, profile and settings.
+    Manual category changes and notes are re-applied to the same transactions.
+    A backup is made first."""
+    store.require('editor')
+    sources = rescan_sources(store, paths)
+    store.backup('pre-rescan')
+    with store.tx() as conn:
+        file_ids = [r['id'] for r in conn.execute("SELECT id FROM statements WHERE IFNULL(file_type, '') != 'plaid'")]
+        marks = ','.join('?' * len(file_ids)) or 'NULL'
+        edits = _drop_records(conn, f"source LIKE 'statement%' OR statement_id IN ({marks})", file_ids, file_ids)
+        # Records from files imported before provenance was tracked carry no file link.
+        conn.execute("DELETE FROM balances WHERE statement_id IS NULL AND source IN ('statement', 'holdings', 'running')")
+        conn.execute("DELETE FROM holdings WHERE statement_id IS NULL AND source LIKE 'statement%'")
+        conn.execute('DELETE FROM investment_txns WHERE statement_id IS NULL')
+        conn.execute('DELETE FROM imported_files')
+        store.audit(conn, 'rescan', 'database', None, {'files': len(sources), 'statements_removed': len(file_ids)})
+    result = _import_sources(store, sources, progress, rebuilding=True, edits=edits)
+    with store.tx() as conn:
+        # Accounts that only existed because of a file that is gone.
+        result.accounts_removed = conn.execute(
+            "DELETE FROM accounts WHERE IFNULL(source, '') LIKE 'statement%' "
+            'AND id NOT IN (SELECT account_id FROM transactions) AND id NOT IN (SELECT account_id FROM balances) '
+            'AND id NOT IN (SELECT account_id FROM holdings)').rowcount
+    referenced = {r['archive_name'] for r in store.query('SELECT archive_name FROM statements WHERE archive_name IS NOT NULL')}
+    for archived in paths.archive.glob('*.bin'):
+        if archived.name not in referenced:
+            archived.unlink(missing_ok=True)
+    return result
 
 
 def _resolve_account_type(parsed: ParsedStatement, folder: str) -> str:
@@ -178,10 +363,10 @@ def store_statement(store: Store, parsed: ParsedStatement, file_name: str, folde
                                                'tax_treatment': TAX_TREATMENT_DEFAULTS.get(acct_type, 'none'),
                                                'source': source}, conn)
             owner = 'Joint'
-        cur = conn.execute('INSERT INTO statements(file_hash, file_name, file_type, institution, account_id, period_start, '
-                           'period_end, opening_cents, closing_cents, txn_count, imported_at, archive_name, status) '
-                           'VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                           (digest, file_name, parsed.file_type, institution, account_id,
+        cur = conn.execute('INSERT INTO statements(file_hash, file_name, folder, file_type, institution, account_id, '
+                           'period_start, period_end, opening_cents, closing_cents, txn_count, imported_at, archive_name, '
+                           'status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                           (digest, file_name, folder, parsed.file_type, institution, account_id,
                             parsed.period_start.isoformat() if parsed.period_start else None,
                             parsed.period_end.isoformat() if parsed.period_end else None,
                             parsed.opening_cents, parsed.closing_cents, len(parsed.txns),
@@ -218,11 +403,11 @@ def store_statement(store: Store, parsed: ParsedStatement, file_name: str, folde
             category = attribute_income(category, cat_source, p.description, p.cents, employers)
             kind = infer_kind(category, p.cents, acct_type, cash_is_spending)
             conn.execute('INSERT INTO transactions(account_id, statement_id, date, description, merchant, cents, category, '
-                         'kind, status, external_id, dedupe_key, source, category_source, member, review_flag, created_at) '
-                         'VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                         'kind, status, external_id, dedupe_key, source, category_source, member, review_flag, created_at, '
+                         'source_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                          (account_id, statement_id, p.date.isoformat(), p.description, merchant, p.cents, category, kind,
                           p.status, p.external_id, key, source, cat_source, owner, None,
-                          datetime.now().isoformat(timespec='seconds')))
+                          datetime.now().isoformat(timespec='seconds'), p.location))
             new_count += 1
         # Balances: closing at period end; opening the day before the period.
         reconciled, diff, note = None, None, None
@@ -231,22 +416,26 @@ def store_statement(store: Store, parsed: ParsedStatement, file_name: str, folde
             as_of = (parsed.as_of or parsed.period_end or date.today()).isoformat()
             for h in parsed.holdings:
                 conn.execute('INSERT OR REPLACE INTO holdings(account_id, symbol, name, asset_class, quantity, price, '
-                             'value_cents, cost_basis_cents, as_of, source) VALUES (?,?,?,?,?,?,?,?,?,?)',
+                             'value_cents, cost_basis_cents, as_of, source, statement_id, source_ref) '
+                             'VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
                              (account_id, h.symbol, h.name, h.asset_class, h.quantity, h.price, h.value_cents,
-                              h.cost_basis_cents, as_of, source))
-            store.set_balance(account_id, as_of, sum(h.value_cents for h in parsed.holdings), 'holdings', conn)
+                              h.cost_basis_cents, as_of, source, statement_id, h.location))
+            store.set_balance(account_id, as_of, sum(h.value_cents for h in parsed.holdings), 'holdings', conn,
+                              statement_id, 'Sum of the positions listed')
         for it in parsed.investment_txns:
             key = dedupe_key(account_id, it.date, it.cents, f'{it.symbol}{it.action}{it.quantity}', 1)
             conn.execute('INSERT OR IGNORE INTO investment_txns(account_id, date, symbol, action, quantity, cents, '
-                         'realized_gain_cents, dedupe_key) VALUES (?,?,?,?,?,?,?,?)',
+                         'realized_gain_cents, dedupe_key, statement_id) VALUES (?,?,?,?,?,?,?,?,?)',
                          (account_id, it.date.isoformat(), it.symbol, it.action, it.quantity, it.cents,
-                          it.realized_gain_cents, key))
+                          it.realized_gain_cents, key, statement_id))
         if parsed.closing_cents is not None and not parsed.holdings:
             end = parsed.as_of or parsed.period_end or (parsed.txns[-1].date if parsed.txns else date.today())
-            store.set_balance(account_id, end.isoformat(), parsed.closing_cents, 'statement', conn)
+            store.set_balance(account_id, end.isoformat(), parsed.closing_cents, 'statement', conn, statement_id,
+                              parsed.closing_ref or 'Closing balance')
             if parsed.opening_cents is not None and parsed.txns:
                 start = (parsed.period_start or parsed.txns[0].date) - timedelta(days=1)
-                store.set_balance(account_id, start.isoformat(), parsed.opening_cents, 'statement', conn)
+                store.set_balance(account_id, start.isoformat(), parsed.opening_cents, 'statement', conn, statement_id,
+                                  parsed.opening_ref or 'Opening balance')
                 flow = sum(t.cents for t in parsed.txns if t.status == 'posted')
                 expected = parsed.opening_cents - flow if acct_type in LIABILITY_TYPES else parsed.opening_cents + flow
                 diff = parsed.closing_cents - expected
@@ -254,7 +443,9 @@ def store_statement(store: Store, parsed: ParsedStatement, file_name: str, folde
                 note = 'Statement totals reconcile.' if reconciled else \
                     f'Opening + transactions differs from the closing balance by ${diff / 100:,.2f}.'
         elif parsed.txns and parsed.txns[-1].balance_cents is not None and not parsed.holdings:
-            store.set_balance(account_id, parsed.txns[-1].date.isoformat(), parsed.txns[-1].balance_cents, 'running', conn)
+            last = parsed.txns[-1]
+            store.set_balance(account_id, last.date.isoformat(), last.balance_cents, 'running', conn, statement_id,
+                              f'Running balance at {last.location}' if last.location else 'Running balance')
         conn.execute('UPDATE statements SET new_txn_count = ?, duplicate_count = ?, reconciled = ?, reconcile_diff_cents = ?, '
                      'reconcile_note = ?, message = ? WHERE id = ?',
                      (new_count, dup_count, None if reconciled is None else int(reconciled), diff, note,

@@ -22,6 +22,19 @@ def month_key(d: date) -> str:
     return d.strftime('%Y-%m')
 
 
+_MONTH_NAMES = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+
+
+def month_label(month: str) -> str:
+    """'2026-12' -> 'Dec 2026' (how months are shown everywhere in the app).
+    Anything that is not a YYYY-MM key is returned unchanged."""
+    try:
+        year, mon = str(month).split('-')[:2]
+        return f'{_MONTH_NAMES[int(mon) - 1]} {int(year)}'
+    except (ValueError, IndexError):
+        return str(month)
+
+
 def shift_month(month: str, delta: int) -> str:
     year, mon = (int(p) for p in month.split('-'))
     index = year * 12 + (mon - 1) + delta

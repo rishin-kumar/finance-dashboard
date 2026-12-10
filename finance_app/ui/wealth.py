@@ -12,7 +12,9 @@ from ..services import insights
 from ..services.analytics import Analytics
 from .common import (app_page, bar_line_chart, disclaimer, dollars, donut, echart, empty, guard, money, money_axis,
                      pct, provenance, section, stat, table)
+from ..services import provenance as prov
 from .dashboard import networth_history_chart
+from .sources import balance_dialog
 from .state import state
 
 ACCOUNT_TYPES = sorted(ASSET_TYPES) + sorted(LIABILITY_TYPES)
@@ -51,20 +53,33 @@ def networth_page(a: Analytics) -> None:
         ui.button('Add account / asset / debt', icon='add', on_click=lambda: account_dialog(a, None)).props('outline')
         ui.button('Merge two accounts', icon='merge', on_click=lambda: merge_dialog(a)).props('flat')
     rows = []
+    latest_source = {}
+    for b in state.store.query('SELECT b.account_id, b.date, b.source, b.source_ref, s.file_name FROM balances b '
+                               'LEFT JOIN statements s ON s.id = b.statement_id ORDER BY b.date'):
+        latest_source[b['account_id']] = prov.balance_source_text(dict(b))
     for acct in sorted(a.accounts, key=lambda x: (is_liability(x.type), account_bucket(x.type), x.name)):
         last = acct.balance_history[-1][0].isoformat() if acct.balance_history else ''
         rows.append({'id': acct.id, 'name': acct.name, 'type': acct.type, 'group': LIABILITY_TYPES.get(acct.type)
                      or account_bucket(acct.type), 'owner': acct.owner, 'institution': acct.institution or '',
                      'balance': money(acct.current_balance) if acct.balance_history else '—',
                      'as_of': last, 'rate': f'{acct.interest_rate}%' if acct.interest_rate else '',
-                     'closed': 'closed' if acct.closed else ''})
+                     'source': latest_source.get(acct.id, ''), 'closed': 'closed' if acct.closed else ''})
     t = table([('name', 'Account'), ('group', 'Group'), ('type', 'Type'), ('owner', 'Owner'), ('institution', 'Institution'),
-               ('balance', 'Balance', 'right'), ('as_of', 'As of'), ('rate', 'Rate'), ('closed', '')], rows, pagination=30)
+               ('balance', 'Balance', 'right'), ('as_of', 'As of'), ('rate', 'Rate'), ('source', 'Balance from'),
+               ('closed', '')], rows, pagination=30)
+    t.add_slot('body-cell-balance', '''
+        <q-td :props="props"><span class="cursor-pointer text-primary" @click="$parent.$emit('balance', props.row)">
+          {{ props.value }}</span></q-td>''')
+    t.add_slot('body-cell-source', '''
+        <q-td :props="props"><span class="cursor-pointer text-primary text-xs" @click="$parent.$emit('balance', props.row)">
+          {{ props.value }}</span></q-td>''')
+    ui.label('Click a balance to see where it comes from. Click a name to edit the account.').classes('text-xs text-gray-500')
     t.add_slot('body-cell-name', '''
         <q-td :props="props"><span class="cursor-pointer text-primary" @click="$parent.$emit('open', props.row)">
           {{ props.value }}</span></q-td>''')
     by_id = {x.id: x for x in a.accounts}
     t.on('open', lambda e: account_dialog(a, by_id.get(e.args['id'])))
+    t.on('balance', lambda e: balance_dialog(a, by_id[e.args['id']]))
     plans = a.debt_plans
     if plans:
         section('Debt payoff forecast')
@@ -131,6 +146,8 @@ def account_dialog(a: Analytics, acct) -> None:
                 ui.label('Recent recorded balances: ' + ', '.join(
                     f'{h["date"]}: {money(h["cents"])} ({SOURCE_LABELS.get(h["source"], h["source"])})' for h in history)
                          ).classes('text-xs text-gray-500')
+                ui.button('Where do these balances come from?', icon='source',
+                          on_click=lambda: balance_dialog(a, acct)).props('flat dense size=sm')
 
         def save() -> None:
             if not name.value:

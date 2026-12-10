@@ -129,6 +129,7 @@ def sync_connection(store: Store, connection: dict) -> str:
         balance = (acct.get('balances') or {}).get('current')
         if balance is not None:
             parsed.closing_cents = round(float(balance) * 100)
+            parsed.closing_ref = 'Current balance reported by the bank connection'
         for t in by_account.get(acct['account_id'], []):
             # Plaid: positive amount = money leaving the account.
             parsed.txns.append(ParsedTxn(date=date.fromisoformat(t['date']), description=t.get('merchant_name') or t['name'],
@@ -136,7 +137,8 @@ def sync_connection(store: Store, connection: dict) -> str:
                                          statement_category=' > '.join((t.get('personal_finance_category') or {}).values())
                                          if isinstance(t.get('personal_finance_category'), dict) else None,
                                          status='pending' if t.get('pending') else 'posted',
-                                         external_id=t['transaction_id']))
+                                         external_id=t['transaction_id'],
+                                         location=f'Bank connection transaction {t["transaction_id"]}'))
         if not is_card_or_loan and parsed.closing_cents is not None and parsed.closing_cents < 0:
             parsed.closing_cents = -parsed.closing_cents
         digest = f'plaid:{connection["item_id"]}:{acct["account_id"]}:{datetime.now().isoformat()}'

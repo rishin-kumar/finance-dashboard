@@ -21,7 +21,7 @@ from typing import Any, Iterator
 from ..config import DataPaths
 from .vault import atomic_write, decrypt, encrypt, role_allows
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -109,6 +109,29 @@ CREATE TABLE IF NOT EXISTS imported_files (
 );
 """
 
+# Columns added after the first release. ``_migrate`` adds any that an older
+# database is missing (CREATE TABLE IF NOT EXISTS never alters a table).
+# They record provenance: which imported file (``statement_id``) and where in it
+# (``source_ref``: "Row 14", "Page 2, line 31", ...) each record came from.
+MIGRATIONS: list[tuple[str, str, str]] = [
+    ('transactions', 'source_ref', 'TEXT'),
+    ('balances', 'statement_id', 'INTEGER'),
+    ('balances', 'source_ref', 'TEXT'),
+    ('holdings', 'statement_id', 'INTEGER'),
+    ('holdings', 'source_ref', 'TEXT'),
+    ('investment_txns', 'statement_id', 'INTEGER'),
+    ('statements', 'folder', 'TEXT'),
+]
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    for table, column, decl in MIGRATIONS:
+        existing = {r[1] for r in conn.execute(f'PRAGMA table_info({table})').fetchall()}
+        if column not in existing:
+            conn.execute(f'ALTER TABLE {table} ADD COLUMN {column} {decl}')
+    conn.execute('CREATE INDEX IF NOT EXISTS ix_txn_statement ON transactions(statement_id)')
+    conn.execute("INSERT OR REPLACE INTO meta(key, value) VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),))
+
 DEFAULT_SETTINGS: dict[str, Any] = {
     'auto_lock_minutes': 10,
     'backup_keep': 14,
@@ -154,7 +177,7 @@ class Store:
             self.conn.deserialize(plaintext)
         self.conn.execute('PRAGMA foreign_keys = ON')
         self.conn.executescript(SCHEMA)
-        self.conn.execute("INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),))
+        _migrate(self.conn)
         self.conn.commit()
         self._persist()
 
@@ -232,6 +255,7 @@ class Store:
             self.conn.deserialize(plaintext)
             self.conn.execute('PRAGMA foreign_keys = ON')
             self.conn.executescript(SCHEMA)
+            _migrate(self.conn)
             self.audit(self.conn, 'restore', 'database', details={'backup': backup.name})
             self.conn.commit()
             self.version += 1
@@ -329,10 +353,13 @@ class Store:
             self.audit(conn, 'merge', 'account', keep_id, {'merged': remove_id})
 
     def set_balance(self, account_id: int, on: date | str, cents: int, source: str = 'manual',
-                    conn: sqlite3.Connection | None = None) -> None:
+                    conn: sqlite3.Connection | None = None, statement_id: int | None = None,
+                    source_ref: str | None = None) -> None:
+        """``statement_id``/``source_ref`` record the file and place a balance came from
+        (None for a balance typed into the app)."""
         def _do(c: sqlite3.Connection) -> None:
-            c.execute('INSERT OR REPLACE INTO balances(account_id, date, cents, source) VALUES (?,?,?,?)',
-                      (account_id, str(on), int(cents), source))
+            c.execute('INSERT OR REPLACE INTO balances(account_id, date, cents, source, statement_id, source_ref) '
+                      'VALUES (?,?,?,?,?,?)', (account_id, str(on), int(cents), source, statement_id, source_ref))
             self.audit(c, 'set', 'balance', account_id, {'date': str(on), 'cents': cents, 'source': source})
         if conn is not None:
             _do(conn)

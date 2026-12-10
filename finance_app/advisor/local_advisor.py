@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 
+from ..engine.budget import month_label
 from ..services.analytics import Analytics
 from .tools import AdvisorTools, previous_month
 
@@ -140,7 +141,7 @@ class LocalAdvisor:
         sr = o['savings_rate_pct']
         verdict = []
         if b['total_variance'] is not None:
-            verdict.append(f'In {month} you spent {money(b["actual_in_budgeted_categories"])} in budgeted categories '
+            verdict.append(f'In {month_label(month)} you spent {money(b["actual_in_budgeted_categories"])} in budgeted categories '
                            f'against a {money(b["total_budget"])} budget ({money(b["total_variance"])}, '
                            f'{b["total_variance_pct"]:+.1f}%).')
         if sr is not None:
@@ -178,9 +179,9 @@ class LocalAdvisor:
             d = self.tools.tool_category_changes(month)
             top = d['largest_increases'][:3]
         if not top or (top[0]['change_vs_previous_month'] or 0) <= 0:
-            return Answer(q, f'No category increased in {month} compared with the month before.')
+            return Answer(q, f'No category increased in {month_label(month)} compared with the month before.')
         first = top[0]
-        answer = (f'{first["category"]} increased the most in {month}: {money(first["actual"])}, up '
+        answer = (f'{first["category"]} increased the most in {month_label(month)}: {money(first["actual"])}, up '
                   f'{money(first["change_vs_previous_month"])} from the previous month'
                   + (f' and {money(first["change_vs_12m_average"])} vs. its 12-month average' if first['change_vs_12m_average'] is not None else '')
                   + '.')
@@ -213,12 +214,12 @@ class LocalAdvisor:
             r = self.a.budget_report(month)
             rows = [x for x in r.rows if needle in x.category.lower()]
         if not rows:
-            return Answer(q, f'I found no "{needle}" spending in {month}.',
+            return Answer(q, f'I found no "{needle}" spending in {month_label(month)}.',
                           alternatives=['Which expense category increased the most this month?'])
         row = max(rows, key=lambda x: x.actual_cents - x.previous_month_cents)
         change = row.actual_cents - row.previous_month_cents
         direction = 'up' if change > 0 else 'down'
-        answer = (f'{row.category} was {money(row.actual_cents / 100)} in {month}, {direction} '
+        answer = (f'{row.category} was {money(row.actual_cents / 100)} in {month_label(month)}, {direction} '
                   f'{money(abs(change) / 100)} from the month before')
         if row.avg_12m_cents is not None:
             answer += f' (12-month average {money(row.avg_12m_cents / 100)})'
@@ -255,7 +256,7 @@ class LocalAdvisor:
             pm = previous_month(self.a)
             y, mo = map(int, pm.split('-'))
             import calendar
-            start, end, label = date(y, mo, 1), date(y, mo, calendar.monthrange(y, mo)[1]), f'in {pm}'
+            start, end, label = date(y, mo, 1), date(y, mo, calendar.monthrange(y, mo)[1]), f'in {month_label(pm)}'
         else:
             start, end, label = date(today.year, 1, 1), today, f'so far in {today.year}'
         d = self.tools.tool_spending_by_category(start.isoformat(), end.isoformat(), needle or None)

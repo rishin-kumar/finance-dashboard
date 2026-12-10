@@ -39,19 +39,29 @@ SYNONYMS = {
 
 
 def read_rows(path: Path) -> list[list[str]]:
+    return read_rows_located(path)[0]
+
+
+def read_rows_located(path: Path) -> tuple[list[list[str]], list[str]]:
+    """Non-blank rows, plus where each one is in the file ("Row 14", or
+    "Sheet 'Activity', row 14" for a workbook), so every imported record can
+    be traced back to the exact spot it came from."""
     suffix = path.suffix.lower()
     if suffix in ('.xlsx', '.xlsm'):
         import openpyxl
         workbook = openpyxl.load_workbook(path, read_only=True, data_only=True)
         rows: list[list[str]] = []
+        where: list[str] = []
+        named = len(workbook.worksheets) > 1
         for sheet in workbook.worksheets:
-            for row in sheet.iter_rows(values_only=True):
+            for number, row in enumerate(sheet.iter_rows(values_only=True), start=1):
                 if any(v not in (None, '') for v in row):
                     rows.append(['' if v is None else v for v in row])
+                    where.append(f"Sheet '{sheet.title}', row {number}" if named else f'Row {number}')
             if rows:
                 break
         workbook.close()
-        return rows
+        return rows, where
     if suffix == '.xls':
         raise ValueError('Legacy .xls files are not supported. Open it in Excel/Numbers and save as .xlsx or .csv.')
     raw = path.read_bytes()
@@ -67,7 +77,15 @@ def read_rows(path: Path) -> list[list[str]]:
             dialect_delim = csv.Sniffer().sniff(text[:4096], delimiters=',;\t|').delimiter
         except csv.Error:
             dialect_delim = ','
-    return [row for row in csv.reader(io.StringIO(text), delimiter=dialect_delim) if any(c.strip() for c in row)]
+    rows, where = [], []
+    reader = csv.reader(io.StringIO(text), delimiter=dialect_delim)
+    line = 1
+    for row in reader:
+        if any(c.strip() for c in row):
+            rows.append(row)
+            where.append(f'Row {line}')
+        line = reader.line_num + 1
+    return rows, where
 
 
 def _find_header(rows: list[list]) -> tuple[int, dict[str, int]]:
@@ -92,7 +110,7 @@ def is_holdings_table(mapping: dict[str, int]) -> bool:
 
 
 def parse_tabular(path: Path, folder_hint: str | None = None) -> ParsedStatement:
-    rows = read_rows(path)
+    rows, where = read_rows_located(path)
     if not rows:
         raise ValueError('The file is empty.')
     header_index, mapping = _find_header(rows)
@@ -105,13 +123,12 @@ def parse_tabular(path: Path, folder_hint: str | None = None) -> ParsedStatement
     if header_index < 0:
         raise ValueError('Could not find a header row with date/description/amount columns.')
     if is_holdings_table(mapping):
-        return _parse_holdings(rows, header_index, mapping, statement)
+        return _parse_holdings(rows, header_index, mapping, statement, where)
     if 'date' not in mapping or not ({'amount', 'debit', 'credit'} & mapping.keys()):
         raise ValueError('Could not identify date and amount columns. Expected headers like "Date", '
                          '"Description", "Amount" (or "Debit"/"Credit").')
-    data_rows = rows[header_index + 1:]
     account_values = set()
-    for row in data_rows:
+    for offset, row in enumerate(rows[header_index + 1:], start=header_index + 1):
         def cell(field: str) -> str:
             idx = mapping.get(field)
             return str(row[idx]).strip() if idx is not None and idx < len(row) and row[idx] is not None else ''
@@ -139,7 +156,7 @@ def parse_tabular(path: Path, folder_hint: str | None = None) -> ParsedStatement
         statement.txns.append(ParsedTxn(date=when, description=description, cents=cents,
                                         statement_category=cell('category') or None, status=status,
                                         external_id=cell('id') or None, balance_cents=balance,
-                                        type_hint=cell('type') or None))
+                                        type_hint=cell('type') or None, location=where[offset]))
     if not statement.txns:
         raise ValueError('No transactions with valid dates and amounts were found.')
     if len(account_values) == 1 and not statement.last4:
@@ -168,21 +185,28 @@ def _balances_from_running(statement: ParsedStatement, rows: list[list], header_
     first, last = with_balance[0], with_balance[-1]
     same_day_first = [t for t in with_balance if t.date == first.date]
     same_day_last = [t for t in with_balance if t.date == last.date]
-    opening_candidates = [t.balance_cents - t.cents for t in same_day_first]
-    closing_candidates = [t.balance_cents for t in same_day_last]
+    opening_candidates = [(t.balance_cents - t.cents, t) for t in same_day_first]
+    closing_candidates = [(t.balance_cents, t) for t in same_day_last]
     # Pick the candidates that make the arithmetic consistent.
     total = sum(t.cents for t in statement.txns)
+    chosen = (opening_candidates[0], closing_candidates[-1])
     for opening in opening_candidates:
         for closing in closing_candidates:
-            if opening + total == closing:
-                statement.opening_cents, statement.closing_cents = opening, closing
-                return
-    statement.opening_cents, statement.closing_cents = opening_candidates[0], closing_candidates[-1]
+            if opening[0] + total == closing[0]:
+                chosen = (opening, closing)
+                break
+        else:
+            continue
+        break
+    (statement.opening_cents, first_txn), (statement.closing_cents, last_txn) = chosen
+    statement.opening_ref = f'Running balance before {first_txn.location or "the first transaction"}'
+    statement.closing_ref = f'Running balance at {last_txn.location or "the last transaction"}'
 
 
-def _parse_holdings(rows: list[list], header_index: int, mapping: dict[str, int], statement: ParsedStatement) -> ParsedStatement:
+def _parse_holdings(rows: list[list], header_index: int, mapping: dict[str, int], statement: ParsedStatement,
+                    where: list[str]) -> ParsedStatement:
     statement.file_type += '-holdings'
-    for row in rows[header_index + 1:]:
+    for offset, row in enumerate(rows[header_index + 1:], start=header_index + 1):
         def cell(field: str) -> str:
             idx = mapping.get(field)
             return str(row[idx]).strip() if idx is not None and idx < len(row) and row[idx] is not None else ''
@@ -202,10 +226,11 @@ def _parse_holdings(rows: list[list], header_index: int, mapping: dict[str, int]
         cost = parse_amount(cell('cost_basis'))
         statement.holdings.append(ParsedHolding(
             symbol=symbol, name=cell('security_name') or cell('description') or symbol, quantity=qty, price=px, value_cents=value_cents,
-            cost_basis_cents=cost, asset_class=cell('asset_class') or None, account_hint=None))
+            cost_basis_cents=cost, asset_class=cell('asset_class') or None, account_hint=None, location=where[offset]))
     if not statement.holdings:
         raise ValueError('Holdings table found but no positions could be read.')
     statement.closing_cents = sum(h.value_cents for h in statement.holdings)
+    statement.closing_ref = 'Sum of the positions listed'
     if statement.account_type in (None, 'checking', 'savings'):
         statement.account_type = 'brokerage'
     return statement

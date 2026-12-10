@@ -29,7 +29,9 @@ def _cents(value) -> int | None:
     return round(float(str(value).replace(',', '').replace('$', '')) * 100)
 
 
-def import_manual_file(store: Store, path: Path) -> str:
+def import_manual_file(store: Store, path: Path, statement_id: int | None = None) -> str:
+    """``statement_id`` is the file's row in ``statements``: balances read from the file
+    point back to it (and to the entry they came from) so every number is traceable."""
     suffix = path.suffix.lower()
     text = path.read_text()
     if suffix in ('.yaml', '.yml'):
@@ -37,7 +39,7 @@ def import_manual_file(store: Store, path: Path) -> str:
     elif suffix == '.json':
         data = json.loads(text)
     elif suffix in ('.csv', '.tsv'):
-        return _import_manual_csv(store, path, text)
+        return _import_manual_csv(store, path, text, statement_id)
     else:
         raise ValueError(f'Unsupported manual data file type: {suffix}')
     if not isinstance(data, dict):
@@ -65,7 +67,7 @@ def import_manual_file(store: Store, path: Path) -> str:
     if 'accounts' in data:
         today = date.today().isoformat()
         with store.tx() as conn:
-            for item in data['accounts'] or []:
+            for number, item in enumerate(data['accounts'] or [], start=1):
                 fields = {k: v for k, v in item.items() if k in ACCOUNT_FIELDS}
                 if not fields.get('name') or not fields.get('type'):
                     raise ValueError('Each account needs at least "name" and "type".')
@@ -76,11 +78,13 @@ def import_manual_file(store: Store, path: Path) -> str:
                     fields['last4'] = str(fields['last4'])[-4:]
                 account_id = store.upsert_account(fields, conn)
                 balance = item.get('balance', item.get('value'))
+                where = f'accounts, entry {number} ("{fields["name"]}")'
                 if balance is not None:
-                    store.set_balance(account_id, str(item.get('as_of') or today), _cents(balance), 'manual', conn)
+                    store.set_balance(account_id, str(item.get('as_of') or today), _cents(balance), 'manual', conn,
+                                      statement_id, f'{where}, balance')
                 for point in item.get('history', []) or []:
                     store.set_balance(account_id, str(point['date']), _cents(point.get('balance', point.get('value'))),
-                                      'manual', conn)
+                                      'manual', conn, statement_id, f'{where}, history {point["date"]}')
         done.append(f'{len(data["accounts"] or [])} accounts')
     if 'budgets' in data:
         count = 0
@@ -139,7 +143,7 @@ def _deep_update(base: dict, override: dict) -> None:
             base[key] = value
 
 
-def _import_manual_csv(store: Store, path: Path, text: str) -> str:
+def _import_manual_csv(store: Store, path: Path, text: str, statement_id: int | None = None) -> str:
     rows = list(csv.DictReader(io.StringIO(text)))
     if not rows:
         raise ValueError('CSV is empty.')
@@ -155,12 +159,12 @@ def _import_manual_csv(store: Store, path: Path, text: str) -> str:
     if 'ACCOUNT' in headers and 'BALANCE' in headers:
         today = date.today().isoformat()
         with store.tx() as conn:
-            for r in rows:
+            for number, r in enumerate(rows, start=2):  # row 1 is the header
                 fields = {'name': r[headers['ACCOUNT']].strip(), 'type': (r.get(headers.get('TYPE', ''), '') or 'other_asset').strip().lower(),
                           'source': 'manual'}
                 account_id = store.upsert_account(fields, conn)
                 store.set_balance(account_id, (r.get(headers.get('DATE', ''), '') or today).strip(),
-                                  _cents(r[headers['BALANCE']]), 'manual', conn)
+                                  _cents(r[headers['BALANCE']]), 'manual', conn, statement_id, f'Row {number}')
         return f'Imported {len(rows)} account balances'
     raise ValueError('Manual CSV must be a budget file (Category, Amount[, Month]) or a balance file '
                      '(Account, Type, Balance[, Date]).')

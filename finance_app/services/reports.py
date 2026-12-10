@@ -16,6 +16,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+from ..engine.budget import month_label
 from . import insights, reporting
 from .analytics import Analytics
 
@@ -76,12 +77,12 @@ def excel_report(a: Analytics, folder: Path) -> Path:
     summary.column_dimensions['B'].width = 20
 
     _sheet(wb, 'Monthly cash flow', ['Month', 'Income', 'Spending', 'Net', 'Savings rate %', 'Saved & invested'],
-           [[m.month, m.income_cents / 100, m.expense_cents / 100, m.net_cents / 100, m.savings_rate,
+           [[month_label(m.month), m.income_cents / 100, m.expense_cents / 100, m.net_cents / 100, m.savings_rate,
              m.savings_contrib_cents / 100] for m in a.summaries], {2, 3, 4, 6})
     from ..engine.budget import shift_month
     for month in (shift_month(a.current_month, -1), a.current_month):
         r = a.budget_report(month)
-        _sheet(wb, f'Budget {month}', ['Category', 'Budget', 'Actual', '$ variance', '% variance', 'Previous month',
+        _sheet(wb, f'Budget {month_label(month)}', ['Category', 'Budget', 'Actual', '$ variance', '% variance', 'Previous month',
                                        'Same month last year', '12-month average', 'Trend', 'Month-end forecast', 'Status',
                                        'Increase type', 'Explanation'],
                [[x.category, (x.budget_cents or 0) / 100 if x.budget_cents is not None else None, x.actual_cents / 100,

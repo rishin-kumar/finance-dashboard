@@ -8,6 +8,7 @@ from typing import Any, Callable
 
 from nicegui import run, ui
 
+from ..engine.budget import month_label
 from ..services.analytics import Analytics
 from .state import state
 
@@ -21,17 +22,20 @@ NAV = [
                   ('/goals', 'flag', 'Goals'), ('/tax', 'request_quote', 'Tax'),
                   ('/protection', 'health_and_safety', 'Emergency, insurance & estate'),
                   ('/review', 'event_note', 'Annual review')]),
-    ('Data', [('/import', 'move_to_inbox', 'Import & inbox'), ('/reports', 'description', 'Reports & export'),
+    ('Data', [('/import', 'move_to_inbox', 'Import & inbox'), ('/sources', 'source', 'Data sources'),
+              ('/reports', 'description', 'Reports & export'),
               ('/settings', 'settings', 'Settings'), ('/audit', 'policy', 'Audit log')]),
 ]
 
 PROVENANCE_COLORS = {'Actual': 'green-7', 'Current balance': 'blue-7', 'Assumption': 'orange-8', 'Estimate': 'purple-6'}
 PROVENANCE_HELP = {
-    'Actual': 'From your imported transactions: what really happened.',
-    'Current balance': 'Latest balance from a statement, holdings file or manual entry.',
-    'Assumption': 'A value you or the app chose (editable in Settings > Assumptions).',
-    'Estimate': 'A projection from the models. Not guaranteed: real results will differ.',
+    'Actual': 'From your imported transactions: what really happened. Click to see every source file.',
+    'Current balance': 'Latest balance from a statement, holdings file or manual entry. Click to see each account\'s source.',
+    'Assumption': 'A value you or the app chose. Click to open Settings > Assumptions.',
+    'Estimate': 'A projection from the models. Not guaranteed: real results will differ. Click to see the inputs.',
 }
+PROVENANCE_LINKS = {'Actual': '/sources', 'Current balance': '/networth', 'Assumption': '/settings?tab=assumptions',
+                    'Estimate': '/sources'}
 CHART_COLORS = ['#2563eb', '#16a34a', '#f59e0b', '#9333ea', '#dc2626', '#0891b2', '#65a30d', '#db2777', '#64748b', '#ea580c']
 
 
@@ -58,14 +62,23 @@ def short_cat(category: str) -> str:
     return category.split(' > ')[-1]
 
 
+def month_options(months: list[str]) -> dict[str, str]:
+    """Select options {'2026-12': 'Dec 2026', ...}, in the order given."""
+    return {m: month_label(m) for m in months}
+
+
 # --------------------------------------------------------------------------- building blocks
 def provenance(kind: str) -> None:
-    ui.badge(kind, color=PROVENANCE_COLORS.get(kind, 'grey')).props('outline').classes('text-xs').tooltip(
-        PROVENANCE_HELP.get(kind, ''))
+    badge = ui.badge(kind, color=PROVENANCE_COLORS.get(kind, 'grey')).props('outline').classes('text-xs cursor-pointer')
+    badge.tooltip(PROVENANCE_HELP.get(kind, ''))
+    if kind in PROVENANCE_LINKS:
+        badge.on('click.stop', lambda: ui.navigate.to(PROVENANCE_LINKS[kind]))
 
 
 def stat(label: str, value: str, kind: str | None = None, caption: str | None = None, color: str | None = None,
-         link: str | None = None) -> None:
+         link: str | None = None, on_click: Callable[[], Any] | None = None) -> None:
+    """A figure card. ``on_click`` (e.g. show the transactions behind it) or ``link``
+    makes it clickable."""
     with ui.card().classes('p-4 min-w-[190px] flex-1').props('flat bordered') as card:
         with ui.row().classes('items-center justify-between w-full no-wrap gap-2'):
             ui.label(label).classes('text-xs uppercase tracking-wide text-gray-500')
@@ -74,7 +87,11 @@ def stat(label: str, value: str, kind: str | None = None, caption: str | None = 
         ui.label(value).classes(f'text-2xl font-semibold {color or ""}')
         if caption:
             ui.label(caption).classes('text-xs text-gray-500')
-        if link:
+        if on_click:
+            card.classes('cursor-pointer hover:shadow-md')
+            card.on('click', on_click)
+            card.tooltip('Click to see where this number comes from')
+        elif link:
             card.classes('cursor-pointer hover:shadow-md')
             card.on('click', lambda: ui.navigate.to(link))
 
@@ -139,13 +156,56 @@ def money_axis() -> dict:
                                                            'Math.abs(v) >= 1e3 ? (v/1e3).toFixed(0) + "k" : v)'}}
 
 
-def bar_line_chart(categories: list[str], series: list[dict], height: str = '320px', stacked: bool = False):
+def bar_line_chart(categories: list[str], series: list[dict], height: str = '320px', stacked: bool = False,
+                   on_column: Callable[[int], Any] | None = None):
+    """``on_column(index)`` is called when a column (any bar, or the empty space above
+    or below it) is double-clicked."""
     for s in series:
         s.setdefault('type', 'bar')
         if stacked and s['type'] == 'bar':
             s['stack'] = 'total'
-    return echart({'legend': {'top': 0}, 'xAxis': {'type': 'category', 'data': categories}, 'yAxis': money_axis(),
-                   'series': series}, height)
+    options = {'legend': {'top': 0}, 'xAxis': {'type': 'category', 'data': categories}, 'yAxis': money_axis(),
+               'series': series}
+    if on_column:
+        options['tooltip'] = {'trigger': 'axis', 'axisPointer': {'type': 'shadow'}}
+    chart = echart(options, height)
+    if on_column:
+        on_column_dblclick(chart, len(categories), on_column)
+    return chart
+
+
+COLUMN_DBLCLICK_JS = '''
+(() => {
+  const hook = (tries) => {
+    const el = getElement(%d);
+    if (!el || !el.chart) { if (tries < 100) setTimeout(() => hook(tries + 1), 100); return; }
+    if (el.__columnHooked) return;
+    el.__columnHooked = true;
+    el.chart.getZr().on('dblclick', (p) => {
+      const point = [p.offsetX, p.offsetY];
+      if (!el.chart.containPixel({gridIndex: 0}, point)) return;
+      const xy = el.chart.convertFromPixel({gridIndex: 0}, point);
+      if (xy) el.$emit('column_dblclick', Math.round(xy[0]));
+    });
+  };
+  hook(0);
+})();
+'''
+
+
+def on_column_dblclick(chart, count: int, callback: Callable[[int], Any]) -> None:
+    """Double-click anywhere in a category column of a bar/line chart."""
+    def handle(e) -> None:
+        index = e.args if isinstance(e.args, int) else (e.args or [None])[0] if isinstance(e.args, list) else None
+        if isinstance(index, int) and 0 <= index < count:
+            result = callback(index)
+            if inspect.isawaitable(result):
+                import asyncio
+                asyncio.ensure_future(result)
+    chart.on('column_dblclick', handle)
+    chart.classes('cursor-pointer')
+    ui.run_javascript(COLUMN_DBLCLICK_JS % chart.id)
+    ui.label('Double-click a column to see the transactions behind it.').classes('text-xs text-gray-500')
 
 
 def donut(items: list[tuple[str, float]], height: str = '300px', money_values: bool = True):

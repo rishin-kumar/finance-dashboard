@@ -7,7 +7,8 @@ from ..engine.retirement import projected_retirement_age
 from ..services import insights, reporting
 from ..services.analytics import Analytics
 from .common import (app_page, bar_line_chart, compute, disclaimer, dollars, donut, echart, empty, money, money_axis,
-                     pct, provenance, section, severity_icon, short_cat, stat, table)
+                     month_options, pct, provenance, section, severity_icon, short_cat, stat, table)
+from .sources import balance_dialog, category_from_short, month_detail, show_measure, txn_detail
 from .walkthrough import maybe_show_walkthrough
 
 
@@ -60,7 +61,11 @@ async def _alert_strip(a: Analytics) -> None:
 
 # --------------------------------------------------------------------------- monthly
 def monthly_view(a: Analytics) -> None:
-    months = list(reversed(a.months_available)) or [a.current_month]
+    months = sorted(a.months_available, reverse=True) or [a.current_month]  # newest first
+    with ui.row().classes('items-center gap-3'):
+        select = ui.select(month_options(months), value=months[0], label='Month').classes('w-44')
+        ui.label('Spending excludes transfers, card payments and savings contributions (no double counting). '
+                 'Click a figure to see the transactions behind it.').classes('text-xs text-gray-500')
     holder = ui.column().classes('w-full gap-3')
 
     def render(month: str) -> None:
@@ -68,10 +73,7 @@ def monthly_view(a: Analytics) -> None:
         with holder:
             _monthly(a, month)
 
-    with ui.row().classes('items-center gap-3'):
-        ui.select(months, value=months[0], label='Month', on_change=lambda e: render(e.value)).classes('w-40')
-        ui.label('Spending excludes transfers, card payments and savings contributions (no double counting).'
-                 ).classes('text-xs text-gray-500')
+    select.on_value_change(lambda e: render(e.value))
     render(months[0])
 
 
@@ -79,11 +81,16 @@ def _monthly(a: Analytics, month: str) -> None:
     d = reporting.month_dashboard(a, month)
     partial = ' (month in progress)' if d['is_current'] else ''
     with ui.row().classes('w-full gap-3'):
-        stat('Income' + partial, money(d['income']), 'Actual', 'Take-home deposits')
-        stat('Expenses' + partial, money(d['expenses']), 'Actual', 'Net of refunds and reimbursements')
-        stat('Net cash flow', money(d['net']), 'Actual', color='text-green-700' if d['net'] >= 0 else 'text-red-700')
-        stat('Savings rate', pct(d['savings_rate']), 'Actual', f'Target {a.profile.get("savings_target_pct", 20)}%')
-        stat('Saved & invested', money(d['contributions']), 'Actual', 'Transfers to savings/investment accounts')
+        stat('Income' + partial, money(d['income']), 'Actual', 'Take-home deposits',
+             on_click=lambda: show_measure(a, 'income', month=month))
+        stat('Expenses' + partial, money(d['expenses']), 'Actual', 'Net of refunds and reimbursements',
+             on_click=lambda: show_measure(a, 'expenses', month=month))
+        stat('Net cash flow', money(d['net']), 'Actual', color='text-green-700' if d['net'] >= 0 else 'text-red-700',
+             on_click=lambda: month_detail(a, month))
+        stat('Savings rate', pct(d['savings_rate']), 'Actual', f'Target {a.profile.get("savings_target_pct", 20)}%',
+             on_click=lambda: month_detail(a, month))
+        stat('Saved & invested', money(d['contributions']), 'Actual', 'Transfers to savings/investment accounts',
+             on_click=lambda: show_measure(a, 'savings', month=month))
     with ui.row().classes('w-full gap-3'):
         with ui.card().classes('flex-1 min-w-[420px]').props('flat bordered'):
             with ui.row().classes('items-center gap-2'):
@@ -100,7 +107,8 @@ def _monthly(a: Analytics, month: str) -> None:
                 if d['is_current']:
                     series.append({'name': 'Month-end forecast', 'type': 'scatter', 'data': [r.forecast_cents / 100 for r in rows],
                                    'itemStyle': {'color': '#9333ea'}, 'symbol': 'diamond'})
-                bar_line_chart([short_cat(r.category) for r in rows], series, '300px')
+                bar_line_chart([short_cat(r.category) for r in rows], series, '300px',
+                               on_column=lambda i: show_measure(a, 'category', month=month, category=rows[i].category))
                 var = d['budget_actual'] - d['budget_total']
                 ui.label(f'Budgeted categories: {money(d["budget_actual"])} of {money(d["budget_total"])} '
                          f'({"over" if var > 0 else "under"} by {money(abs(var))}).').classes('text-sm')
@@ -109,14 +117,19 @@ def _monthly(a: Analytics, month: str) -> None:
                 empty('No budgets set yet.', '/budget', 'Set budgets')
         with ui.card().classes('flex-1 min-w-[320px]').props('flat bordered'):
             ui.label('Top spending categories').classes('font-semibold')
-            donut([(short_cat(c), v / 100) for c, v in d['top_categories']])
+            full = {short_cat(c): c for c, _ in d['top_categories']}
+            donut([(short_cat(c), v / 100) for c, v in d['top_categories']]).on_point_click(
+                lambda e: show_measure(a, 'category', month=month, category=full.get(e.name) or category_from_short(a, month, e.name)))
+            ui.label('Click a slice to see its transactions.').classes('text-xs text-gray-500')
     with ui.row().classes('w-full gap-3'):
         with ui.card().classes('flex-1 min-w-[300px]').props('flat bordered'):
             with ui.row().classes('items-center gap-2'):
                 ui.label('Bank balances').classes('font-semibold')
                 provenance('Current balance')
+            by_name = {x.name: x for x in a.accounts}
             for name, bal in d['banks']:
-                with ui.row().classes('w-full justify-between'):
+                with ui.row().classes('w-full justify-between cursor-pointer hover:bg-gray-50').on(
+                        'click', lambda _, n=name: balance_dialog(a, by_name[n])):
                     ui.label(name).classes('text-sm')
                     ui.label(money(bal)).classes('text-sm font-medium')
             ui.separator()
@@ -124,7 +137,8 @@ def _monthly(a: Analytics, month: str) -> None:
                 ui.label('Credit card balances').classes('font-semibold')
                 provenance('Current balance')
             for name, bal in d['cards']:
-                with ui.row().classes('w-full justify-between'):
+                with ui.row().classes('w-full justify-between cursor-pointer hover:bg-gray-50').on(
+                        'click', lambda _, n=name: balance_dialog(a, by_name[n])):
                     ui.label(name).classes('text-sm')
                     ui.label(money(bal)).classes('text-sm font-medium')
             if not d['cards']:
@@ -132,7 +146,7 @@ def _monthly(a: Analytics, month: str) -> None:
         with ui.card().classes('flex-1 min-w-[300px]').props('flat bordered'):
             ui.label('Unusual transactions').classes('font-semibold')
             for x in d['unusual'][:6]:
-                with ui.column().classes('gap-0 py-1'):
+                with ui.column().classes('gap-0 py-1 cursor-pointer').on('click', lambda _, i=x.txn.id: txn_detail(i)):
                     ui.label(f'{x.txn.date:%b %d} · {x.txn.merchant.title()} · {money(-x.txn.cents)}').classes('text-sm font-medium')
                     ui.label('; '.join(x.reasons)).classes('text-xs text-gray-500')
             if not d['unusual']:
@@ -149,6 +163,7 @@ def _monthly(a: Analytics, month: str) -> None:
 # --------------------------------------------------------------------------- annual
 def annual_view(a: Analytics) -> None:
     years = reporting.years_available(a)
+    select = ui.select(years, value=years[0], label='Year').classes('w-32')
     holder = ui.column().classes('w-full gap-3')
 
     def render(year: int) -> None:
@@ -156,7 +171,7 @@ def annual_view(a: Analytics) -> None:
         with holder:
             _annual(a, year)
 
-    ui.select(years, value=years[0], label='Year', on_change=lambda e: render(e.value)).classes('w-32')
+    select.on_value_change(lambda e: render(e.value))
     render(years[0])
 
 
@@ -165,14 +180,16 @@ def _annual(a: Analytics, year: int) -> None:
     note = f' ({y["months"]} months so far)' if y['partial'] else ''
     with ui.row().classes('w-full gap-3'):
         stat('Gross income (profile)', dollars(y['gross_income_profile']), 'Assumption', 'Salaries + bonuses you entered')
-        stat('Net income' + note, money(y['net_income']), 'Actual', 'Take-home deposits')
+        stat('Net income' + note, money(y['net_income']), 'Actual', 'Take-home deposits',
+             on_click=lambda: show_measure(a, 'income', year=year))
         stat('Expenses' + note, money(y['expenses']), 'Actual',
              f'{pct((y["expenses"] - y["prev_expenses"]) / y["prev_expenses"] * 100, sign=True)} vs. {year - 1}'
-             if y['prev_expenses'] else None)
-        stat('Savings', money(y['savings']), 'Actual')
+             if y['prev_expenses'] else None, on_click=lambda: show_measure(a, 'expenses', year=year))
+        stat('Savings', money(y['savings']), 'Actual', on_click=lambda: show_measure(a, 'net', year=year))
     with ui.row().classes('w-full gap-3'):
         stat('Invested (from bank)', money(y['contributions']), 'Actual',
-             f'+ ~{money(y["payroll_contributions_est"])} payroll 401(k)/HSA (estimate)')
+             f'+ ~{money(y["payroll_contributions_est"])} payroll 401(k)/HSA (estimate)',
+             on_click=lambda: show_measure(a, 'savings', year=year))
         stat('Investment returns', money(y['investment_returns']), 'Estimate', 'Balance change minus contributions')
         stat('Net worth growth', money(y['nw_end'] - y['nw_start']), 'Actual',
              f'{money(y["nw_start"])} → {money(y["nw_end"])}')
@@ -185,7 +202,8 @@ def _annual(a: Analytics, year: int) -> None:
             rows = [r for r in y['yoy'] if r[1] or r[2]][:10]
             bar_line_chart([short_cat(c) for c, _, _ in rows],
                            [{'name': str(year - 1), 'data': [p / 100 for _, _, p in rows], 'itemStyle': {'color': '#94a3b8'}},
-                            {'name': str(year), 'data': [t / 100 for _, t, _ in rows]}], '320px')
+                            {'name': str(year), 'data': [t / 100 for _, t, _ in rows]}], '320px',
+                           on_column=lambda i: show_measure(a, 'category', year=year, category=rows[i][0]))
         with ui.card().classes('flex-1 min-w-[320px]').props('flat bordered'):
             ui.label('Progress toward goals').classes('font-semibold')
             for g in y['goals']:

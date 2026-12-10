@@ -201,3 +201,22 @@ def test_health_score_renormalizes_missing_inputs():
     score, parts = health_score({'savings_rate': 20, 'emergency_months_ratio': 1.0})
     assert score == 100 and set(parts) == {'savings_rate', 'emergency_fund'}
     assert health_score({})[0] == 0
+
+
+def test_month_label():
+    from finance_app.engine.budget import month_label
+    assert month_label('2026-12') == 'Dec 2026'
+    assert month_label('2025-01') == 'Jan 2025'
+    assert month_label('*') == '*'
+
+
+def test_breakdowns_add_up_to_the_figures(demo):
+    from finance_app.services.provenance import breakdown
+    for s in demo.complete_summaries[-6:]:
+        assert breakdown(demo, 'income', month=s.month).total_cents == s.income_cents
+        assert breakdown(demo, 'expenses', month=s.month).total_cents == s.expense_cents
+        assert breakdown(demo, 'savings', month=s.month).total_cents == s.savings_contrib_cents
+        assert breakdown(demo, 'net', month=s.month).total_cents == s.net_cents
+        for row in demo.budget_report(s.month).rows:
+            if row.actual_cents:
+                assert breakdown(demo, 'category', month=s.month, category=row.category).total_cents == row.actual_cents
